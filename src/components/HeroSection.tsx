@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface HeroSectionProps {
   onNavigate: (path: string) => void;
@@ -118,10 +118,6 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
     setActiveIndex((prev) => (prev + 1) % SLIDES.length);
   }, []);
 
-  const handlePrev = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
-  }, []);
-
   // Automatically advance every 5.5 seconds (pause on hover or reduced motion)
   useEffect(() => {
     if (isPaused || prefersReducedMotion) {
@@ -161,33 +157,20 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
 
       <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl space-y-6">
-          {/* Breadcrumb & Slide Status Badge */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center space-x-2 text-xs font-mono text-[#969DAA]">
-              <a
-                href="/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/');
-                }}
-                className="hover:text-[#00E5E5] transition-colors"
-              >
-                Home
-              </a>
-              <span>&gt;</span>
-              <span className="text-[#C2C6D0]">Industrial Solutions</span>
-            </div>
-
-            {/* Industrial category pill with orange highlight */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-[#050505] border border-[#292D36] text-[#969DAA]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF6B00] animate-pulse" />
-              <span className="text-[#F5F5F7] font-medium">{activeSlide.category}</span>
-              {isPaused && (
-                <span className="text-[10px] text-[#FF6B00] uppercase font-mono tracking-wider ml-1">
-                  (Paused)
-                </span>
-              )}
-            </div>
+          {/* Breadcrumb */}
+          <div className="flex items-center space-x-2 text-xs font-mono text-[#969DAA]">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/');
+              }}
+              className="hover:text-[#00E5E5] transition-colors"
+            >
+              Home
+            </a>
+            <span>&gt;</span>
+            <span className="text-[#C2C6D0]">Industrial Solutions</span>
           </div>
 
           {/* Roller Content Container: Single CSS Grid cell prevents any layout shift */}
@@ -220,8 +203,8 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
             })}
           </div>
 
-          {/* Action Row: Dynamic CTA Button & Tactile Roller Controls */}
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          {/* Action Row: Primary CTA Button */}
+          <div className="pt-2">
             <a
               href={activeSlide.cta.path}
               onClick={(e) => {
@@ -236,53 +219,6 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                 <ArrowRight className="w-3.5 h-3.5 ml-2 text-[#00E5E5] group-hover:translate-x-1 transition-transform" />
               </span>
             </a>
-
-            {/* Pagination Indicators & Manual Step Controls */}
-            <div className="flex items-center space-x-3 bg-[#050505] border border-[#292D36] rounded-full px-3.5 py-2 text-xs font-mono shadow-sm">
-              <button
-                type="button"
-                onClick={handlePrev}
-                className="p-1 text-[#969DAA] hover:text-[#00E5E5] transition-colors focus:outline-none rounded-full"
-                aria-label="Previous slide"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-
-              {/* 3 Pagination indicators */}
-              <div className="flex items-center space-x-1.5" role="tablist" aria-label="Hero carousel pagination">
-                {SLIDES.map((s, sIdx) => {
-                  const isDotActive = sIdx === activeIndex;
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isDotActive}
-                      aria-label={`Go to ${s.badge}`}
-                      onClick={() => setActiveIndex(sIdx)}
-                      className={`transition-all duration-300 rounded-full h-2 focus:outline-none ${
-                        isDotActive
-                          ? 'w-7 bg-gradient-to-r from-[#FF6B00] to-[#00E5E5]'
-                          : 'w-2 bg-[#292D36] hover:bg-[#41434A]'
-                      }`}
-                    />
-                  );
-                })}
-              </div>
-
-              <button
-                type="button"
-                onClick={handleNext}
-                className="p-1 text-[#969DAA] hover:text-[#00E5E5] transition-colors focus:outline-none rounded-full"
-                aria-label="Next slide"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-
-              <span className="text-[11px] text-[#969DAA] pl-1.5 border-l border-[#292D36]">
-                0{activeIndex + 1} / 0{SLIDES.length}
-              </span>
-            </div>
           </div>
 
           {/* Supporting Text Pillars with Colored Industrial Dots */}
