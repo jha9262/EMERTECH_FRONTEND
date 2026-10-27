@@ -227,18 +227,20 @@ export default function App() {
     return <NotFoundPage onNavigate={handleNavigate} />;
   };
 
+  const isHomePage = currentPath === '/' || currentPath === '';
+
   return (
     <div className="min-h-screen flex flex-col bg-[#050505] text-[#F5F5F7] font-sans selection:bg-[#00E5E5] selection:text-black">
       {/* Redesigned Clean Header */}
       <SiteHeader currentPath={currentPath} onNavigate={handleNavigate} />
 
       {/* Main Page Content */}
-      <main className="flex-1">
+      <main className={isHomePage ? 'h-[calc(100vh-72px)] h-[calc(100dvh-72px)] overflow-hidden relative' : 'flex-1'}>
         {renderCurrentPage()}
       </main>
 
       {/* Footer */}
-      <SiteFooter onNavigate={handleNavigate} />
+      {!isHomePage && <SiteFooter onNavigate={handleNavigate} />}
     </div>
   );
 }
