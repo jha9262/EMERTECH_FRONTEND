@@ -4,7 +4,7 @@ import { SectionHeading } from '../components/SectionHeading';
 import { CallToAction } from '../components/CallToAction';
 import { SoftwareProduct } from '../data/software';
 import { getSoftwareIcon } from '../components/IndustrialSoftwareIcons';
-import { SoftwareArchitectureVisual, BatchReportVisual } from '../components/IndustrialVisuals';
+import { SoftwareArchitectureVisual } from '../components/IndustrialVisuals';
 import { ArrowRight, Check, ShieldCheck, Cpu, HardDrive, Layers, ArrowUpRight } from 'lucide-react';
 
 interface SoftwareDetailPageProps {

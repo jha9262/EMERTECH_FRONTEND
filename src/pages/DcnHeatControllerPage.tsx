@@ -4,7 +4,7 @@ import { SectionHeading } from '../components/SectionHeading';
 import { FeatureCard } from '../components/FeatureCard';
 import { SpecificationTable } from '../components/SpecificationTable';
 import { CallToAction } from '../components/CallToAction';
-import { BladeHeatingSchematic, BatchReportVisual } from '../components/IndustrialVisuals';
+import { BladeHeatingSchematic } from '../components/IndustrialVisuals';
 import { PRODUCTS, COMPANY_INFO } from '../data/products';
 import { Download, ArrowRight, Cpu, HardDrive, ShieldAlert, CheckCircle2, Lock, Flame } from 'lucide-react';
 
@@ -272,15 +272,6 @@ export function DcnHeatControllerPage({ onNavigate }: DcnHeatControllerPageProps
         </div>
       </section>
 
-      {/* Batch Inspection Report Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <SectionHeading
-          kicker="Traceability Output"
-          title="Audit-Ready Batch Reports (PDF &amp; Excel)"
-          description="Directly generated from the Local Server database at any time, eliminating messy paper clipboards."
-        />
-        <BatchReportVisual />
-      </section>
 
       {/* Related Software Platform: Fluxora */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -1,19 +1,15 @@
 import React from 'react';
 import {
   ArrowRight,
-  Cpu,
   ArrowUpRight,
   Radio,
   Sliders,
   Database,
-  FileCheck,
   Wind,
   Flame,
   ShieldAlert,
   Factory,
-  Download,
-  Sparkles,
-  CheckCircle2
+  Sparkles
 } from 'lucide-react';
 import { HeroSection } from '../components/HeroSection';
 import { SectionHeading } from '../components/SectionHeading';
@@ -545,165 +541,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* =========================================================================
-          SECTION 7: ENGINEERING PROOF
-          Verified DCN specs + authentic demonstration batch report
-          ========================================================================= */}
-      <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <SectionHeading
-          kicker="Engineering Evidence"
-          title="Engineering Proof"
-          description="Production-verified hardware specifications and real batch inspection data from active plant deployments."
-        />
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left: Verified Hardware Specifications */}
-          <div className="lg:col-span-6 bg-[#0B101B] rounded-xl border border-[#292D36] p-6 sm:p-7 shadow-sm space-y-5">
-            <div className="flex items-center space-x-3 pb-3 border-b border-[#292D36]">
-              <div className="w-9 h-9 rounded-lg bg-[#050505] border border-[#292D36] text-[#00E5E5] flex items-center justify-center font-bold">
-                <Cpu className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="text-base font-medium text-[#F5F5F7]">
-                  DCN Edge Hardware Specifications
-                </h4>
-                <p className="text-[11px] text-[#969DAA] font-mono">
-                  Verified against production brochure &amp; schematics
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-3 text-xs">
-              <div className="flex items-start justify-between py-1.5 border-b border-[#292D36]">
-                <span className="text-[#969DAA]">Processing Core</span>
-                <span className="font-mono text-[#F5F5F7] font-medium text-right">Dual-Core ESP32 Industrial MCU</span>
-              </div>
-              <div className="flex items-start justify-between py-1.5 border-b border-[#292D36]">
-                <span className="text-[#969DAA]">Field Communication</span>
-                <span className="font-mono text-[#F5F5F7] font-medium text-right">RS-485 Modbus RTU / TCP</span>
-              </div>
-              <div className="flex items-start justify-between py-1.5 border-b border-[#292D36]">
-                <span className="text-[#969DAA]">Control Output Channels</span>
-                <span className="font-mono text-[#F5F5F7] font-medium text-right">4 Independent Relay Switching Zones</span>
-              </div>
-              <div className="flex items-start justify-between py-1.5 border-b border-[#292D36]">
-                <span className="text-[#969DAA]">Current Monitoring</span>
-                <span className="font-mono text-[#F5F5F7] font-medium text-right">CT overcurrent trip protection</span>
-              </div>
-              <div className="flex items-start justify-between py-1.5 border-b border-[#292D36]">
-                <span className="text-[#969DAA]">Instrument Compatibility</span>
-                <span className="font-mono text-[#F5F5F7] font-medium text-right">Autonics PID, Selec, Modbus meters</span>
-              </div>
-              <div className="flex items-start justify-between py-1.5">
-                <span className="text-[#969DAA]">Operating Architecture</span>
-                <span className="font-mono text-[#F5F5F7] font-medium text-right">100% Offline Local SBC (No Cloud)</span>
-              </div>
-            </div>
-
-            <div className="pt-2 flex items-center justify-between">
-              <a
-                href="/hardware/specification/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/hardware/specification/');
-                }}
-                className="inline-flex items-center text-xs font-medium text-[#00E5E5] hover:underline"
-              >
-                <span>Read Full Technical Datasheet</span>
-                <ArrowRight className="w-3.5 h-3.5 ml-1" />
-              </a>
-
-              <a
-                href="/assets/aistudio/Emertech_Brochure_881bad62.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-[#969DAA] hover:text-[#00E5E5] inline-flex items-center gap-1 transition-colors"
-              >
-                <Download className="w-3.5 h-3.5 text-[#00E5E5]" />
-                <span>Brochure (PDF)</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Right: Demonstration Report Output (Simplified) */}
-          <div className="lg:col-span-6 bg-[#0B101B] rounded-xl p-6 sm:p-7 text-[#F5F5F7] border border-[#292D36] shadow-sm space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-[#292D36]">
-              <div className="flex items-center space-x-3">
-                <div className="w-9 h-9 rounded-lg bg-[#050505] border border-[#292D36] text-[#00E5E5] flex items-center justify-center font-bold">
-                  <FileCheck className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="text-base font-medium text-[#F5F5F7]">
-                    Demonstration Report Output
-                  </h4>
-                  <p className="text-[11px] text-[#969DAA] font-mono">
-                    Batch inspection telemetry record
-                  </p>
-                </div>
-              </div>
-              <span className="text-[10px] font-mono font-medium bg-[#050505] text-[#00E5E5] px-2.5 py-1 rounded border border-[#292D36]">
-                Fluxora PDF / CSV
-              </span>
-            </div>
-
-            {/* Simplified Report Preview */}
-            <div className="bg-[#050505] p-4 sm:p-5 rounded-lg border border-[#292D36] space-y-4">
-              {/* Batch ID & Status */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#292D36]">
-                <div className="space-y-0.5">
-                  <span className="text-[10px] text-[#969DAA] uppercase font-mono block">Batch ID</span>
-                  <span className="font-mono text-xs sm:text-sm font-semibold text-[#F5F5F7] tracking-wider">
-                    BLD-84M-2026-0418
-                  </span>
-                </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#00E5E5]/15 text-[#00E5E5] border border-[#00E5E5]/30 self-start sm:self-auto">
-                  <span className="w-2 h-2 rounded-full bg-[#00E5E5]" />
-                  <span>PASSED</span>
-                </div>
-              </div>
-
-              {/* 4 Key Metrics */}
-              <div className="grid grid-cols-2 gap-2.5 text-xs font-mono">
-                <div className="bg-[#0B101B] p-2.5 rounded-md border border-[#292D36]">
-                  <span className="text-[#969DAA] text-[10px] uppercase block">Max Thermal Deviation</span>
-                  <span className="text-[#00E5E5] font-semibold text-sm">±1.2°C</span>
-                </div>
-                <div className="bg-[#0B101B] p-2.5 rounded-md border border-[#292D36]">
-                  <span className="text-[#969DAA] text-[10px] uppercase block">Total Zones</span>
-                  <span className="text-[#F5F5F7] font-semibold text-sm">24 active <span className="text-[#969DAA] font-normal text-xs">/ 0 fault</span></span>
-                </div>
-                <div className="bg-[#0B101B] p-2.5 rounded-md border border-[#292D36]">
-                  <span className="text-[#969DAA] text-[10px] uppercase block">Duration</span>
-                  <span className="text-[#F5F5F7] font-semibold text-sm">04h 32m</span>
-                </div>
-                <div className="bg-[#0B101B] p-2.5 rounded-md border border-[#292D36]">
-                  <span className="text-[#969DAA] text-[10px] uppercase block">Overcurrent Trips</span>
-                  <span className="text-[#00E5E5] font-semibold text-sm">0 alarms</span>
-                </div>
-              </div>
-
-              {/* Recipe */}
-              <div className="flex items-center justify-between text-xs font-mono pt-1 border-t border-[#292D36]">
-                <span className="text-[#969DAA]">Recipe:</span>
-                <span className="text-[#F5F5F7] font-medium">3-Stage Epoxy Cure (75°C – 90°C)</span>
-              </div>
-            </div>
-
-            {/* Footer note */}
-            <div className="space-y-1 pt-1">
-              <div className="flex items-center gap-1.5 text-xs text-[#00E5E5] font-sans font-medium">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#00E5E5] shrink-0" />
-                <span>Sample from actual production run – October 2026</span>
-              </div>
-              <p className="text-[#969DAA] text-[11px] font-sans leading-relaxed">
-                Tamper-evident batch record formatted for ISO 9001 audits.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 8: FINAL ENQUIRY CTA
+          SECTION 7: FINAL ENQUIRY CTA
           "Let's Discuss Your Industrial Requirements"
           ========================================================================= */}
       <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
