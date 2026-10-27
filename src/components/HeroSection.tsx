@@ -138,17 +138,6 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
     };
   }, [isPaused, prefersReducedMotion, handleNext]);
 
-  // Keyboard navigation
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      handlePrev();
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      handleNext();
-    }
-  };
-
   const activeSlide = SLIDES[activeIndex];
 
   return (
@@ -156,10 +145,6 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       className="relative bg-[#020610] text-[#F5F5F7] overflow-hidden py-18 sm:py-24 lg:py-28 border-b border-[#292D36]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
-      onBlur={() => setIsPaused(false)}
-      onKeyDown={handleKeyDown}
-      tabIndex={0}
       role="region"
       aria-roledescription="carousel"
       aria-label="Emertech Industrial Capabilities Showcase"
