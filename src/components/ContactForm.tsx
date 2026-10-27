@@ -146,10 +146,14 @@ export function ContactForm({ initialProduct = 'DCN & Heat Controller' }: Contac
     } catch (err: unknown) {
       console.error('EmailJS submission error:', err);
       const errorObj = err as { text?: string; message?: string };
-      const desc =
+      let desc =
         errorObj?.text ||
         errorObj?.message ||
         'Failed to deliver email via EmailJS. Please verify your EmailJS credentials or try again.';
+      if (desc.toLowerCase().includes('template id not found')) {
+        desc =
+          'EmailJS Template ID not found. Please verify that VITE_EMAILJS_TEMPLATE_ID matches the exact Template ID (starts with "template_") from your EmailJS dashboard (https://dashboard.emailjs.com/admin/templates). Note: Do not use the template title/name.';
+      }
       setErrorMessage(desc);
     } finally {
       setIsSubmitting(false);

@@ -17,7 +17,8 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem('emertech-theme');
-    const lightMode = savedTheme === 'light';
+    // Default to light industrial theme unless visitor explicitly toggled to dark
+    const lightMode = savedTheme ? savedTheme === 'light' : true;
     setIsLightMode(lightMode);
     document.documentElement.classList.toggle('theme-light', lightMode);
   }, []);

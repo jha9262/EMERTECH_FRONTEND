@@ -132,3 +132,42 @@ html.theme-light header.sticky [class*="bg-[#0B101B]"] {
 html.theme-light header.sticky [class*="border-[#41434A]"] {
   border-color: #171717 !important;
 }
+
+/* Light Theme Styling for Horizontal Slider Control Bar */
+html.theme-light .control-bar {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: #E2E8F0 !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
+  color: #0F172A !important;
+}
+
+html.theme-light .control-bar button {
+  color: #64748B !important;
+}
+
+html.theme-light .control-bar button:hover {
+  color: #FF5500 !important;
+  background-color: #F8FAFC !important;
+}
+
+html.theme-light .control-bar span[class*="text-[#00E5E5]"] {
+  color: #FF5500 !important;
+}
+
+html.theme-light .control-bar span[class*="text-[#C2C6D0]"] {
+  color: #334155 !important;
+}
+
+html.theme-light .control-bar span[class*="text-[#41434A]"] {
+  color: #CBD5E1 !important;
+}
+
+html.theme-light .control-bar .animate-spin-slow {
+  color: #FF5500 !important;
+}
+
+html.theme-light .control-bar span[class*="bg-[#00E5E5]/10"] {
+  background-color: rgba(255, 85, 0, 0.08) !important;
+  border-color: rgba(255, 85, 0, 0.25) !important;
+  color: #FF5500 !important;
+}

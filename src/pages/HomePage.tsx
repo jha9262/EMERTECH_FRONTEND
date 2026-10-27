@@ -9,7 +9,10 @@ import {
   Flame,
   ShieldAlert,
   Factory,
-  Sparkles
+  Sparkles,
+  ChevronLeft,
+  ChevronRight,
+  Repeat
 } from 'lucide-react';
 import { HeroSection } from '../components/HeroSection';
 import { SectionHeading } from '../components/SectionHeading';
@@ -941,6 +944,82 @@ export function HomePage({ onNavigate }: HomePageProps) {
             )}
           </div>
         ))}
+      </div>
+
+      {/* =========================================================================
+          FLOATING HORIZONTAL PRESENTATION CONTROLS (Bottom Center Pill)
+          Interactive bullets, step buttons, slide titles, and infinite loop badge
+          ========================================================================= */}
+      <div
+        className="control-bar fixed bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center space-x-3 bg-[#050505]/85 backdrop-blur-md border border-[#292D36]/90 px-4 py-2 rounded-full shadow-2xl pointer-events-auto"
+        aria-label="Horizontal Presentation Slider Controls"
+      >
+        {/* Previous Slide Button */}
+        <button
+          type="button"
+          onClick={goToPrev}
+          aria-label="Previous Slide (moves right to left)"
+          className="p-1.5 text-[#969DAA] hover:text-[#00E5E5] transition-colors focus:outline-none rounded-full hover:bg-[#0B101B] cursor-pointer"
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+
+        {/* 7 Interactive Slide Position Bullets */}
+        <div className="flex items-center space-x-1.5" role="tablist" aria-label="Slide indicators">
+          {SLIDE_TITLES.map((title, idx) => {
+            const isActive = idx === realSlideIndex;
+            return (
+              <button
+                key={idx}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`Jump to slide ${idx + 1}: ${title}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goToSlide(idx);
+                }}
+                className="group relative flex items-center justify-center p-1 focus:outline-none rounded-full cursor-pointer"
+              >
+                <span
+                  className={`transition-all duration-300 rounded-full ${
+                    isActive
+                      ? 'w-6 h-2 bg-gradient-to-r from-[#00E5E5] to-[#FF6B00] shadow-[0_0_10px_rgba(0,229,229,0.5)]'
+                      : 'w-2 h-2 bg-[#41434A] group-hover:bg-[#969DAA]'
+                  }`}
+                />
+                {/* Floating Tooltip */}
+                <span className="absolute bottom-full mb-3 px-2.5 py-1 text-[11px] font-mono tracking-wide rounded bg-[#0B101B] border border-[#292D36] text-[#F5F5F7] whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity shadow-lg">
+                  <span className="text-[#00E5E5] mr-1.5 font-bold">0{idx + 1}</span>
+                  {title}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Next Slide Button */}
+        <button
+          type="button"
+          onClick={goToNext}
+          aria-label="Next Slide (moves left to right)"
+          className="p-1.5 text-[#969DAA] hover:text-[#00E5E5] transition-colors focus:outline-none rounded-full hover:bg-[#0B101B] cursor-pointer"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
+
+        {/* Separator */}
+        <span className="text-[#41434A] hidden sm:inline">|</span>
+
+        {/* Current Slide Info & Infinite Loop Badge */}
+        <div className="hidden sm:flex items-center space-x-2 text-xs font-mono">
+          <span className="text-[#00E5E5] font-semibold">0{realSlideIndex + 1} / 0{TOTAL_SLIDES}</span>
+          <span className="text-[#C2C6D0] font-medium">{SLIDE_TITLES[realSlideIndex]}</span>
+          <span className="inline-flex items-center gap-1 text-[10px] text-[#00E5E5] bg-[#00E5E5]/10 border border-[#00E5E5]/30 px-1.5 py-0.5 rounded font-mono">
+            <Repeat className="w-3 h-3 animate-spin-slow" />
+            <span>LOOP</span>
+          </span>
+        </div>
       </div>
     </div>
   );
