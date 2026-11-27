@@ -168,7 +168,7 @@ export function ContactForm({ initialProduct = 'DCN & Heat Controller' }: Contac
             Send an Enquiry
           </h3>
           <p className="text-xs text-[#969DAA] mt-0.5">
-            Directly transmitted to Emertech Electronics engineering desk in Vadodara.
+            Directly transmitted to Emertech Electronics Systems engineering desk in Vadodara.
           </p>
         </div>
         <button

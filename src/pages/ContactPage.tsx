@@ -2,7 +2,7 @@ import React from 'react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ContactForm } from '../components/ContactForm';
 import { COMPANY_INFO } from '../data/products';
-import { MapPin, Mail, Phone, Clock, Download, ShieldCheck } from 'lucide-react';
+import { MapPin, Mail, Phone, Clock } from 'lucide-react';
 
 interface ContactPageProps {
   onNavigate: (path: string) => void;
@@ -94,28 +94,6 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   </div>
                 </div>
               </div>
-
-              <div className="pt-4 border-t border-[#292D36]">
-                <a
-                  href={COMPANY_INFO.brochurePath}
-                  download="Emertech_Fluxora_Brochure.pdf"
-                  className="w-full inline-flex items-center justify-center px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#F5F5F7] hover:text-[#00E5E5] bg-[#050505] hover:bg-[#080D18] border border-[#41434A] hover:border-[#00E5E5] rounded-lg transition-colors"
-                >
-                  <Download className="w-4 h-4 mr-2 text-[#00E5E5]" />
-                  <span>Download Fluxora Brochure (PDF)</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Static Integration Notice Card */}
-            <div className="bg-[#080D18] text-[#F5F5F7] rounded-2xl p-6 border border-[#292D36] space-y-3">
-              <div className="flex items-center space-x-2 text-[#00E5E5] font-bold text-xs uppercase tracking-wider font-mono">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Static Architecture Notice</span>
-              </div>
-              <p className="text-xs text-[#C2C6D0] leading-relaxed font-light">
-                This website is built with a pure static frontend architecture. Submissions generate an RFC-compliant pre-filled email addressed directly to our engineering desk, or post to a designated external CRM webhook without intermediate database logging.
-              </p>
             </div>
           </div>
 

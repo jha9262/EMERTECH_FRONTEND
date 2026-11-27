@@ -385,6 +385,125 @@ export const COMPATIBLE_DEVICES: CompatibleDevice[] = [
     status: 'Verified',
     notes: 'Ambient temperature, humidity, and mould surface probe aggregation.',
   },
+  {
+    deviceType: 'Crane Loadcells (Blade Weighing)',
+    testedModels: 'Industrial Tensile Loadcells & Digital Weight Indicators',
+    protocol: 'RS232 / RS485 → DCN',
+    status: 'Verified',
+    notes: 'Captures live root and tip blade weight during crane lifts for Equipoise.',
+  },
+  {
+    deviceType: 'Inclination Meters (MEMS Tilt)',
+    testedModels: 'MEMS Dual-Axis Tilt Sensors',
+    protocol: 'RS485 or Encrypted Wireless → DCN',
+    status: 'Verified',
+    notes: 'Checks blade angle so weight and momentum are only recorded when tilt is in range.',
+  },
+  {
+    deviceType: 'LIDAR Distance Sensors',
+    testedModels: 'Laser Time-of-Flight Distance Sensors',
+    protocol: 'Wi-Fi → Local Server',
+    status: 'Verified',
+    notes: 'Measures distance by timing reflected laser light and streams directly to the server.',
+  },
+  {
+    deviceType: 'AI Monitoring Cameras',
+    testedModels: 'Networked Industrial AI Cameras',
+    protocol: 'Plant LAN / Wi-Fi → Local Server',
+    status: 'Verified',
+    notes: 'Monitors balancing remotely, captures weight and tilt readings for reports, and cross-checks them.',
+  },
+  {
+    deviceType: 'Balancing Dispenser (BD) Machine',
+    testedModels: 'Automated Liquid Dosing Station',
+    protocol: 'DCN Link (Wi-Fi / SSL-TLS)',
+    status: 'Verified',
+    notes: 'Receives calculated correction volumes from the server and logs every liquid fill.',
+  },
+];
+
+export interface IntegratedDevice {
+  id: string;
+  name: string;
+  category: 'Core Hardware' | 'Equipoise Sensors & Dosing' | 'Heating & Power';
+  connection: string;
+  usedIn: string;
+  summary: string;
+}
+
+export const INTEGRATED_DEVICES: IntegratedDevice[] = [
+  {
+    id: 'dcn-node',
+    name: 'Data Collector Node (DCN)',
+    category: 'Core Hardware',
+    connection: 'RS485 / RS232 in → Encrypted Wi-Fi out',
+    usedIn: 'Fluxora · Equipoise · Clime',
+    summary: 'Rugged ESP32 edge gateway that collects readings from shop-floor sensors, PIDs, and dispensers and buffers up to 48 hours offline.',
+  },
+  {
+    id: 'heat-controller',
+    name: 'Multi-Zone Heat Controller',
+    category: 'Core Hardware',
+    connection: '230V AC / 10A per zone · Modbus RTU',
+    usedIn: 'Fluxora',
+    summary: '4-zone isolated relay controller with per-blanket current sensing and fast overcurrent shutoff to protect moulds and blankets.',
+  },
+  {
+    id: 'local-server',
+    name: 'Local Server (SBC or PC)',
+    category: 'Core Hardware',
+    connection: 'Single Plant Router · CAT 5+ Ethernet APs',
+    usedIn: 'All Emertech Platforms',
+    summary: 'On-premises industrial computer that hosts the database, manages SSL/TLS device keys, and serves the browser UI with zero internet.',
+  },
+  {
+    id: 'loadcell',
+    name: 'Loadcell',
+    category: 'Equipoise Sensors & Dosing',
+    connection: 'RS232 / RS485 → DCN',
+    usedIn: 'Equipoise',
+    summary: 'Measures blade weight from tensile force during crane lifts so root and tip weights are captured accurately.',
+  },
+  {
+    id: 'inclination-meter',
+    name: 'Inclination Meter',
+    category: 'Equipoise Sensors & Dosing',
+    connection: 'RS485 or Encrypted Wireless → DCN',
+    usedIn: 'Equipoise',
+    summary: 'MEMS tilt sensor that tracks blade angle live and ensures weight is only captured when the blade is level.',
+  },
+  {
+    id: 'lidar-sensor',
+    name: 'LIDAR Sensor',
+    category: 'Equipoise Sensors & Dosing',
+    connection: 'Wi-Fi → Local Server',
+    usedIn: 'Equipoise',
+    summary: 'Measures distance using reflected laser light and sends readings straight to the local server over the plant Wi-Fi.',
+  },
+  {
+    id: 'ai-cameras',
+    name: 'AI Cameras',
+    category: 'Equipoise Sensors & Dosing',
+    connection: 'Local Network → Server',
+    usedIn: 'Equipoise',
+    summary: 'Watch balancing remotely, capture weight and tilt readings for QA reports, and cross-check sensor values automatically.',
+  },
+  {
+    id: 'balancing-dispenser',
+    name: 'Balancing Dispenser (BD) Machine',
+    category: 'Equipoise Sensors & Dosing',
+    connection: 'Local Server → DCN → BD Machine',
+    usedIn: 'Equipoise',
+    summary: 'Doses corrective liquid into blade sections to reach the target momentum, with every fill logged against the blade serial number.',
+  },
+  {
+    id: 'pid-blankets',
+    name: 'PID Controllers & Heating Blankets',
+    category: 'Heating & Power',
+    connection: 'RS485 Modbus RTU Daisy-Chain',
+    usedIn: 'Fluxora',
+    summary: 'Connects directly to existing Autonics TK4S/TX4S/TCN4 panels and heating blankets without rewiring your cabinets.',
+  },
 ];
 
 export interface ModelCodeSegment {
@@ -507,7 +626,7 @@ export const HARDWARE_FAQS: HardwareFaq[] = [
   },
   {
     question: 'Can you customize the firmware or protocol for proprietary factory machinery?',
-    answer: 'Yes. Because all embedded firmware and electronics are designed and assembled in-house by Emertech Electronics in Vadodara, we can develop custom protocol drivers, specific baud rates, or custom digital I/O behaviors tailored to your plant machinery.',
+    answer: 'Yes. Because all embedded firmware and electronics are designed and assembled in-house by Emertech Electronics Systems in Vadodara, we can develop custom protocol drivers, specific baud rates, or custom digital I/O behaviors tailored to your plant machinery.',
     badge: 'Customization',
   },
 ];

@@ -242,11 +242,11 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               <div className="w-10 h-10 rounded-lg bg-[#050505] text-[#00E5E5] flex items-center justify-center font-bold mb-4 border border-[#292D36]">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h3 className="text-sm font-bold text-[#F5F5F7] mb-2">
+              <h3 className="text-base font-bold text-[#F5F5F7] mb-2">
                 Non-Intrusive Integration
               </h3>
-              <p className="text-xs text-[#C2C6D0] leading-relaxed">
-                We never require rewiring your safety loops, replacing functional PID controllers, or stopping active production lines. Our hardware taps into existing telemetry signals cleanly and safely.
+              <p className="text-sm text-[#C2C6D0] leading-relaxed">
+                We never require rewiring your safety loops, replacing working PID controllers, or stopping production lines. Our hardware connects to existing panels cleanly and safely.
               </p>
             </div>
 
@@ -254,11 +254,11 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               <div className="w-10 h-10 rounded-lg bg-[#050505] text-[#087BFF] flex items-center justify-center font-bold mb-4 border border-[#292D36]">
                 <Cpu className="w-5 h-5" />
               </div>
-              <h3 className="text-sm font-bold text-[#F5F5F7] mb-2">
+              <h3 className="text-base font-bold text-[#F5F5F7] mb-2">
                 100% Offline-First Architecture
               </h3>
-              <p className="text-xs text-[#C2C6D0] leading-relaxed">
-                Industrial plants cannot tolerate internet dropouts halting heating cycles or batch logs. All software platforms run on local single-board computers (SBC) with full local persistence.
+              <p className="text-sm text-[#C2C6D0] leading-relaxed">
+                Industrial plants cannot let internet dropouts stop heating cycles or batch logs. All our software runs on local industrial computers with full on-site storage.
               </p>
             </div>
 
@@ -266,11 +266,11 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               <div className="w-10 h-10 rounded-lg bg-[#050505] text-[#A855F7] flex items-center justify-center font-bold mb-4 border border-[#292D36]">
                 <FileText className="w-5 h-5" />
               </div>
-              <h3 className="text-sm font-bold text-[#F5F5F7] mb-2">
+              <h3 className="text-base font-bold text-[#F5F5F7] mb-2">
                 Audit-Ready Documentation
               </h3>
-              <p className="text-xs text-[#C2C6D0] leading-relaxed">
-                Every service ends with tangible documentation: controller register tables, wiring blueprints, calibrated threshold logs, and tamper-resistant digital batch export setups.
+              <p className="text-sm text-[#C2C6D0] leading-relaxed">
+                Every project includes clear handover documentation: register tables, wiring diagrams, calibrated threshold logs, and ready-to-use batch report exports.
               </p>
             </div>
           </div>

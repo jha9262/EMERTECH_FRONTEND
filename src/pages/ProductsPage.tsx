@@ -59,37 +59,37 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
             </div>
             <span>Hardware Engineering Highlights</span>
           </div>
-          <p className="text-xs sm:text-sm text-[#C2C6D0] leading-relaxed">
+          <p className="text-sm text-[#C2C6D0] leading-relaxed">
             The DCN &amp; Heat Controller platform combines shop-floor edge nodes with an on-premises Single Board Computer (SBC). Built on the ESP32 microcontroller, DCN units loop multiple PID controllers over RS485 Modbus RTU, providing encrypted wireless data transmission and standalone offline buffer storage.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div className="bg-[#050505] p-4 rounded-xl border border-[#292D36]">
-              <div className="flex items-center space-x-2 text-[#F5F5F7] font-bold text-xs mb-1">
+            <div className="bg-[#050505] p-5 rounded-xl border border-[#292D36]">
+              <div className="flex items-center space-x-2 text-[#F5F5F7] font-bold text-sm mb-1.5">
                 <ShieldCheck className="w-4 h-4 text-[#00E5E5]" />
                 <span>Zero Rewiring</span>
               </div>
-              <p className="text-[11px] text-[#969DAA]">
+              <p className="text-xs sm:text-sm text-[#969DAA] leading-relaxed">
                 Preserves existing Autonics TK4S panels without cabinet rebuilding.
               </p>
             </div>
 
-            <div className="bg-[#050505] p-4 rounded-xl border border-[#292D36]">
-              <div className="flex items-center space-x-2 text-[#F5F5F7] font-bold text-xs mb-1">
+            <div className="bg-[#050505] p-5 rounded-xl border border-[#292D36]">
+              <div className="flex items-center space-x-2 text-[#F5F5F7] font-bold text-sm mb-1.5">
                 <ShieldCheck className="w-4 h-4 text-[#00E5E5]" />
                 <span>Current Guard</span>
               </div>
-              <p className="text-[11px] text-[#969DAA]">
+              <p className="text-xs sm:text-sm text-[#969DAA] leading-relaxed">
                 Active blanket load current monitoring halts heating on abnormal draw.
               </p>
             </div>
 
-            <div className="bg-[#050505] p-4 rounded-xl border border-[#292D36]">
-              <div className="flex items-center space-x-2 text-[#F5F5F7] font-bold text-xs mb-1">
+            <div className="bg-[#050505] p-5 rounded-xl border border-[#292D36]">
+              <div className="flex items-center space-x-2 text-[#F5F5F7] font-bold text-sm mb-1.5">
                 <ShieldCheck className="w-4 h-4 text-[#00E5E5]" />
                 <span>Offline Engine</span>
               </div>
-              <p className="text-[11px] text-[#969DAA]">
+              <p className="text-xs sm:text-sm text-[#969DAA] leading-relaxed">
                 100% on-premises database and SOP recipe locks with zero cloud latency.
               </p>
             </div>

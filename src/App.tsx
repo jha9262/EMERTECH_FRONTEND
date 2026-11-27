@@ -45,7 +45,7 @@ export default function App() {
   // Update dynamic document title and handle scroll to anchor
   useEffect(() => {
     const clean = currentPath.replace(/\/$/, '') || '/';
-    let pageTitle = 'Emertech Electronics — Industrial Hardware & Software Solutions';
+    let pageTitle = 'Emertech Electronics Systems — Industrial Hardware & Software Solutions';
 
     if (
       clean === '/hardware' ||
@@ -54,41 +54,43 @@ export default function App() {
       clean === '/products/hardware' ||
       clean === '/products/hardware-specification'
     ) {
-      pageTitle = 'Industrial Edge Hardware Specifications | Emertech Electronics, Vadodara';
+      pageTitle = 'Industrial Edge Hardware Specifications | Emertech Electronics Systems, Vadodara';
     } else if (clean === '/products' || clean === '/hardware/catalogue') {
-      pageTitle = 'Industrial Hardware Catalogue — Emertech Electronics';
+      pageTitle = 'Industrial Hardware Catalogue — Emertech Electronics Systems';
     } else if (clean === '/hardware/dcn-heat-controller' || clean === '/products/dcn-heat-controller') {
-      pageTitle = 'DCN & Heat Controller — Emertech Electronics';
+      pageTitle = 'DCN & Heat Controller — Emertech Electronics Systems';
+    } else if (clean === '/hardware/central-server' || clean === '/products/central-server') {
+      pageTitle = 'Central Server — Emertech Electronics Systems';
     } else if (clean === '/software') {
-      pageTitle = 'Software That Connects Industrial Operations — Emertech Electronics';
+      pageTitle = 'Software That Connects Industrial Operations — Emertech Electronics Systems';
     } else if (clean.startsWith('/software/')) {
       const softwareSlug = clean.replace('/software/', '');
       const software = getSoftwareBySlug(softwareSlug);
       if (software) {
-        pageTitle = `${software.name} (${software.purpose}) — Emertech Electronics`;
+        pageTitle = `${software.name} (${software.purpose}) — Emertech Electronics Systems`;
       }
     } else if (clean === '/solutions') {
-      pageTitle = 'Industrial Solutions & Applications — Emertech Electronics';
+      pageTitle = 'Industrial Solutions & Applications — Emertech Electronics Systems';
     } else if (clean.startsWith('/solutions/')) {
       const solutionSlug = clean.replace('/solutions/', '');
       const software = getSoftwareBySlug(solutionSlug);
       if (software) {
-        pageTitle = `${software.name} Solution — Emertech Electronics`;
+        pageTitle = `${software.name} Solution — Emertech Electronics Systems`;
       } else {
-        pageTitle = 'Industrial Solution Detail — Emertech Electronics';
+        pageTitle = 'Industrial Solution Detail — Emertech Electronics Systems';
       }
     } else if (clean === '/demo') {
-      pageTitle = 'Software Demo — See Industrial Monitoring in Action | Emertech Electronics';
+      pageTitle = 'Software Demo — See Industrial Monitoring in Action | Emertech Electronics Systems';
     } else if (clean === '/services') {
-      pageTitle = 'Industrial Engineering & Deployment Services — Emertech Electronics';
+      pageTitle = 'Industrial Engineering & Deployment Services — Emertech Electronics Systems';
     } else if (clean === '/industries') {
-      pageTitle = 'Supported Industries — Emertech Electronics';
+      pageTitle = 'Supported Industries — Emertech Electronics Systems';
     } else if (clean === '/about') {
-      pageTitle = 'About Us — Emertech Electronics';
+      pageTitle = 'About Us — Emertech Electronics Systems';
     } else if (clean === '/contact') {
-      pageTitle = 'Contact & Engineering Enquiries — Emertech Electronics';
+      pageTitle = 'Contact & Engineering Enquiries — Emertech Electronics Systems';
     } else if (clean === '/404') {
-      pageTitle = '404 Page Not Found — Emertech Electronics';
+      pageTitle = '404 Page Not Found — Emertech Electronics Systems';
     }
 
     document.title = pageTitle;
@@ -96,6 +98,13 @@ export default function App() {
     // Scroll to top or anchor
     if (window.location.hash && !window.location.hash.startsWith('#/')) {
       const elem = document.querySelector(window.location.hash);
+      if (elem) {
+        elem.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+    if (clean === '/hardware/central-server' || clean === '/products/central-server') {
+      const elem = document.getElementById('central-server');
       if (elem) {
         elem.scrollIntoView({ behavior: 'smooth' });
         return;
@@ -149,8 +158,13 @@ export default function App() {
       return <ProductsPage onNavigate={handleNavigate} />;
     }
 
-    // DCN & Heat Controller Detail (also alias /products/dcn-heat-controller)
-    if (normalized === '/hardware/dcn-heat-controller' || normalized === '/products/dcn-heat-controller') {
+    // DCN & Heat Controller Detail & Central Server (also alias /products/...)
+    if (
+      normalized === '/hardware/dcn-heat-controller' ||
+      normalized === '/products/dcn-heat-controller' ||
+      normalized === '/hardware/central-server' ||
+      normalized === '/products/central-server'
+    ) {
       return <DcnHeatControllerPage onNavigate={handleNavigate} />;
     }
 
@@ -235,7 +249,7 @@ export default function App() {
       <SiteHeader currentPath={currentPath} onNavigate={handleNavigate} />
 
       {/* Main Page Content */}
-      <main className={isHomePage ? 'h-[calc(100vh-72px)] h-[calc(100dvh-72px)] overflow-hidden relative' : 'flex-1'}>
+      <main className={isHomePage ? 'h-[calc(100vh-64px)] h-[calc(100dvh-64px)] overflow-hidden relative' : 'flex-1'}>
         {renderCurrentPage()}
       </main>
 

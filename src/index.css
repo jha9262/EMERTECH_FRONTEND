@@ -2,172 +2,246 @@
 
 @layer base {
   :root {
-    --color-background: #050505;
-    --color-background-secondary: #080D18;
-    --color-background-card: #0B101B;
-
-    --color-text-primary: #F5F5F7;
-    --color-text-secondary: #C2C6D0;
-    --color-text-muted: #969DAA;
-
-    --color-border: #41434A;
-    --color-divider: #292D36;
-
-    --color-cyan: #00E5E5;
-    --color-blue: #087BFF;
-    --color-purple: #A855F7;
-
-    --gradient-accent: linear-gradient(
-      100deg,
-      #00E5E5 0%,
-      #087BFF 55%,
-      #A855F7 100%
-    );
-
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --ui-canvas: #f1f5f9;
+    --ui-panel: #f8fafc;
+    --ui-card: #ffffff;
+    --ui-soft: #e2e8f0;
+    --ui-inset: #f1f5f9;
+    --ui-ink: #0f172a;
+    --ui-copy: #475569;
+    --ui-muted: #64748b;
+    --ui-border: #e2e8f0;
+    --ui-orange: #f97316;
+    --ui-orange-soft: #fff7ed;
+    --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    background-color: #050505;
-    color: #F5F5F7;
+    background: var(--ui-canvas);
+    color: var(--ui-ink);
   }
 
   body {
-    background-color: #050505;
-    color: #F5F5F7;
+    min-width: 320px;
+    background: var(--ui-canvas);
+    color: var(--ui-ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
+
+  ::selection { color: #fff; background: var(--ui-orange); }
+  :focus-visible { outline-color: var(--ui-orange); }
 }
 
-/* EPAM Gradient Text Utility */
+/* The saved light appearance is paper white; the other appearance is still a soft blue. */
+html.theme-light {
+  --ui-canvas: #f7f9f8;
+  --ui-panel: #f6f9fa;
+  --ui-card: #ffffff;
+  --ui-soft: #edf3f5;
+  --ui-inset: #f0f5f7;
+}
+
+/* Replace the legacy dark utility colors with the light industrial palette. */
+html [class~="bg-[#050505]"] { background-color: var(--ui-canvas) !important; }
+html [class~="bg-[#020610]"] { background-color: var(--ui-panel) !important; }
+html [class~="bg-[#0B101B]"] { background-color: var(--ui-card) !important; }
+html [class~="bg-[#080D18]"] { background-color: var(--ui-soft) !important; }
+html [class~="bg-[#111A2E]"] { background-color: var(--ui-inset) !important; }
+html [class~="bg-[#151D2E]"] { background-color: var(--ui-inset) !important; }
+html [class~="bg-[#02040A]"] { background-color: var(--ui-canvas) !important; }
+
+html [class~="bg-[#050505]/95"] { background-color: rgb(255 255 255 / 96%) !important; }
+html [class~="bg-[#0B101B]/90"] { background-color: rgb(255 255 255 / 94%) !important; }
+html [class~="bg-[#0B101B]/95"] { background-color: rgb(255 255 255 / 96%) !important; }
+html [class~="bg-[#080D18]/80"],
+html [class~="bg-[#080D18]/70"] { background-color: rgb(231 240 244 / 88%) !important; }
+
+html [class~="text-[#F5F5F7]"],
+html [class~="text-white"] { color: var(--ui-ink) !important; }
+html [class~="text-[#C2C6D0]"] { color: var(--ui-copy) !important; }
+html [class~="text-[#969DAA]"] { color: var(--ui-muted) !important; }
+html [class~="text-[#00E5E5]"] { color: var(--ui-orange) !important; }
+
+html [class~="border-[#41434A]"],
+html [class~="border-[#292D36]"] { border-color: var(--ui-border) !important; }
+html [class~="border-[#00E5E5]"] { border-color: var(--ui-orange) !important; }
+html [class~="border-[#00E5E5]/20"],
+html [class~="border-[#00E5E5]/30"],
+html [class~="border-[#00E5E5]/40"] { border-color: rgb(239 91 25 / 35%) !important; }
+
+/* Exact class-token matches keep hover variants from painting whole panels. */
+html [class~="bg-[#00E5E5]"] { background-color: var(--ui-orange) !important; }
+html [class~="bg-[#00E5E5]/5"],
+html [class~="bg-[#00E5E5]/10"],
+html [class~="bg-[#00E5E5]/15"],
+html [class~="bg-[#00E5E5]/20"] { background-color: rgb(20 119 184 / 8%) !important; }
+html [class*="hover:bg-[#00E5E5]"]:hover { background-color: var(--ui-orange) !important; }
+html [class*="hover:text-[#00E5E5]"]:hover { color: var(--ui-orange) !important; }
+html [class*="hover:border-[#00E5E5]"]:hover { border-color: var(--ui-orange) !important; }
+html [class*="hover:bg-[#050505]"]:hover { background-color: var(--ui-canvas) !important; }
+html [class*="hover:bg-[#080D18]"]:hover { background-color: var(--ui-soft) !important; }
+html [class*="hover:bg-[#111A2E]"]:hover,
+html [class*="hover:bg-[#151D2E]"]:hover { background-color: var(--ui-inset) !important; }
+html .group:hover [class*="group-hover:bg-[#050505]/70"] { background-color: rgb(255 255 255 / 72%) !important; }
+
 .epam-gradient-text {
-  background: linear-gradient(100deg, #00E5E5 0%, #087BFF 55%, #A855F7 100%);
+  background: linear-gradient(105deg, #ef5b19 0%, #f87922 58%, #ff9630 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* EPAM Gradient Border Utility */
 .epam-gradient-border {
   position: relative;
-  background: #050505;
+  background: #fff;
   background-clip: padding-box;
   border: 1px solid transparent;
 }
 .epam-gradient-border::before {
   content: '';
   position: absolute;
-  top: 0; right: 0; bottom: 0; left: 0;
+  inset: 0;
   z-index: -1;
   margin: -1px;
   border-radius: inherit;
-  background: linear-gradient(100deg, #00E5E5 0%, #087BFF 55%, #A855F7 100%);
+  background: linear-gradient(105deg, #ef5b19, #ff9630);
 }
 
-html.theme-light,
-html.theme-light body {
-  background-color: #FFFFFF;
-  color: #080808;
+/* Primary calls to action use the brochure orange without altering ambient gradients. */
+[class*="bg-gradient-to-r"][class*="from-[#00E5E5]"] {
+  background-image: linear-gradient(105deg, #ef5b19, #ff8528) !important;
+}
+.dark-section {
+  color: var(--ui-ink) !important;
+  background-color: var(--ui-soft) !important;
+  background-image: linear-gradient(135deg, #eaf3f7, #f8fafb) !important;
+  border-color: var(--ui-border) !important;
+}
+.dark-section [class~="bg-[#050505]"] { background-color: #fff !important; }
+.dark-section [class~="bg-gradient-to-r"][class*="from-[#050505]"] {
+  background-image: linear-gradient(110deg, #fff, #f2f7f9) !important;
 }
 
-html.theme-light [class*="bg-[#050505]"]:not(.dark-section):not(.dark-section *) {
-  background-color: #FFFFFF !important;
+/* Home carousel cover uses a pale blue field and a restrained orange highlight. */
+[aria-label="Emertech Industrial Capabilities Showcase"] {
+  color: var(--ui-ink) !important;
+  background-color: #eaf3f7 !important;
+  background-image:
+    radial-gradient(ellipse at 82% 48%, rgb(255 119 44 / 5%), transparent 42%),
+    linear-gradient(115deg, #eaf3f7 0%, #f4f8f9 58%, #e8f2f6 100%) !important;
+  border-color: var(--ui-border) !important;
+}
+[aria-label="Emertech Industrial Capabilities Showcase"] > div.hero-ambient-glow { display: none !important; }
+.hero-media-wrapper { display: block !important; }
+.home-hero-title { color: var(--ui-ink) !important; font-weight: 700 !important; line-height: 1.08 !important; }
+
+/* White navigation and menu surfaces. */
+header.sticky {
+  background: rgb(255 255 255 / 95%) !important;
+  backdrop-filter: blur(8px);
+  border-color: rgb(226 232 240 / 80%) !important;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 5%);
+}
+header.sticky nav a,
+header.sticky nav button { color: #475569 !important; }
+header.sticky nav a:hover,
+header.sticky nav button:hover { color: #0f172a !important; background-color: #f1f5f9 !important; }
+header.sticky nav .nav-link.active { color: #ea580c !important; }
+header.sticky nav svg { color: #64748b !important; }
+header.sticky nav .nav-link.active svg { color: #ea580c !important; }
+header.sticky .brand-wordmark { color: var(--ui-ink) !important; }
+header.sticky .brand-caption { color: #64748b !important; }
+header.sticky .nav-cta { background-color: #f97316 !important; color: #ffffff !important; }
+header.sticky .nav-cta:hover { background-color: #ea580c !important; color: #ffffff !important; }
+[aria-label$="Mega Menu"] { background-color: #fff !important; border-color: #e2e8f0 !important; }
+
+.nav-link {
+  position: relative;
+  padding: 0.5rem 0.875rem;
+  font-size: 14px;
+  font-weight: 500;
+  color: #475569;
+  border-radius: 0.5rem;
+  transition: color 150ms ease, background-color 150ms ease;
 }
 
-html.theme-light [class*="bg-[#020610]"]:not(.dark-section):not(.dark-section *) {
-  background-color: #FFFFFF !important;
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0.875rem;
+  right: 0.875rem;
+  bottom: -13px;
+  height: 2px;
+  background-color: #f97316;
+  border-radius: 9999px;
 }
 
-html.theme-light [class*="bg-[#0B101B]"]:not(.dark-section):not(.dark-section *) {
-  background-color: #FAFAFC !important;
+.brand-mark {
+  background: #f05a18 !important;
+  box-shadow: 0 5px 14px rgb(240 90 24 / 19%);
+}
+.brand-wordmark { color: var(--ui-ink) !important; }
+.brand-caption { color: #647983 !important; }
+.brand-mark span[class~="!text-white"] { color: #fff !important; }
+
+footer:not(.dark-section) { background-color: #e5eef1 !important; color: #263b47 !important; }
+
+/* Keep the image viewer intentionally dark for image contrast. */
+[class*="fixed"][class~="bg-[#050505]/95"] {
+  background-color: rgb(7 27 41 / 96%) !important;
+  color: #f7f8f8 !important;
+}
+[class*="fixed"][class~="bg-[#050505]/95"] [class~="text-[#F5F5F7]"],
+[class*="fixed"][class~="bg-[#050505]/95"] [class~="text-white"] { color: #f7f8f8 !important; }
+[class*="fixed"][class~="bg-[#050505]/95"] [class~="text-[#C2C6D0]"] { color: #c6d2d8 !important; }
+[class*="fixed"][class~="bg-[#050505]/95"] [class~="text-[#969DAA]"] { color: #98aab2 !important; }
+
+html input,
+html select,
+html textarea { color: var(--ui-ink); }
+html input::placeholder,
+html textarea::placeholder { color: var(--ui-muted); }
+
+svg [fill="#00E5E5"],
+svg [class~="fill-[#00E5E5]"],
+svg [class~="fill-[#00E5E5]/20"] { fill: var(--ui-orange-soft) !important; }
+svg [stroke="#00E5E5"],
+svg [class~="stroke-[#00E5E5]"] { stroke: var(--ui-orange) !important; }
+svg text[fill="#00E5E5"] { fill: var(--ui-orange) !important; }
+[style*="background-color: rgb(0, 229, 229)"] { background-color: var(--ui-orange) !important; }
+
+main h1,
+main h2,
+main h3,
+main h4 { letter-spacing: -0.02em; font-weight: 600 !important; }
+main p { line-height: 1.65; }
+main .home-hero-title { font-weight: 700 !important; line-height: 1.08 !important; }
+main [class~="bg-[#0B101B]"][class*="border-[#292D36]"] {
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
 }
 
-html.theme-light [class*="bg-[#080D18]"]:not(.dark-section):not(.dark-section *) {
-  background-color: #F7F7FA !important;
+/* Detail pages keep a clean white canvas, including sections with legacy dark utility classes. */
+main.flex-1 { background: #fff !important; color: var(--ui-ink) !important; }
+main.flex-1 [class~="bg-[#050505]"],
+main.flex-1 [class~="bg-[#020610]"],
+main.flex-1 [class~="bg-[#0B101B]"],
+main.flex-1 [class~="bg-[#080D18]"],
+main.flex-1 [class~="bg-[#111A2E]"] { background-color: #fff !important; }
+main.flex-1 [class~="bg-[#151D2E]"],
+main.flex-1 [class~="bg-[#02040A]"] { background-color: #fff !important; }
+main.flex-1 [class*="bg-gradient-to-r"][class*="from-[#050505]"] {
+  background-image: linear-gradient(110deg, #fff, #f2f7f9) !important;
 }
+main.flex-1 .dark-section { background-color: #fff !important; background-image: none !important; }
+main.flex-1 [class~="bg-[#087BFF]"][class~="text-white"] { color: #fff !important; }
 
-html.theme-light [class*="text-[#F5F5F7]"]:not(.dark-section):not(.dark-section *),
-html.theme-light [class*="text-white"]:not(.dark-section):not(.dark-section *) {
-  color: #080808 !important;
-}
-
-html.theme-light [class*="text-[#C2C6D0]"]:not(.dark-section):not(.dark-section *) {
-  color: #484852 !important;
-}
-
-html.theme-light [class*="text-[#969DAA]"]:not(.dark-section):not(.dark-section *) {
-  color: #72727C !important;
-}
-
-html.theme-light [class*="border-[#41434A]"]:not(.dark-section):not(.dark-section *),
-html.theme-light [class*="border-[#292D36]"]:not(.dark-section):not(.dark-section *) {
-  border-color: #E5E5EA !important;
-}
-
-/* Keep light mode close to the reference's crisp white canvas and restrained chrome. */
-html.theme-light .epam-gradient-text {
-  background-image: linear-gradient(100deg, #1674D1 0%, #303BFF 58%, #9851D8 100%);
-}
-
-html.theme-light .home-hero-title {
-  font-size: clamp(3rem, 5.2vw, 4.8rem) !important;
-  line-height: 1.2 !important;
-  color: #080808 !important;
-}
-
-html.theme-light header.sticky {
-  background-color: #FFFFFF !important;
-  border-color: #E5E5EA !important;
-}
-
-html.theme-light header.sticky [class*="text-[#00E5E5]"] {
-  color: #3157E8 !important;
-}
-
-html.theme-light header.sticky [class*="bg-[#0B101B]"] {
-  background-color: #FFFFFF !important;
-}
-
-html.theme-light header.sticky [class*="border-[#41434A]"] {
-  border-color: #171717 !important;
-}
-
-/* Light Theme Styling for Horizontal Slider Control Bar */
-html.theme-light .control-bar {
-  background-color: rgba(255, 255, 255, 0.95) !important;
-  border-color: #E2E8F0 !important;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
-  color: #0F172A !important;
-}
-
-html.theme-light .control-bar button {
-  color: #64748B !important;
-}
-
-html.theme-light .control-bar button:hover {
-  color: #FF5500 !important;
-  background-color: #F8FAFC !important;
-}
-
-html.theme-light .control-bar span[class*="text-[#00E5E5]"] {
-  color: #FF5500 !important;
-}
-
-html.theme-light .control-bar span[class*="text-[#C2C6D0]"] {
-  color: #334155 !important;
-}
-
-html.theme-light .control-bar span[class*="text-[#41434A]"] {
-  color: #CBD5E1 !important;
-}
-
-html.theme-light .control-bar .animate-spin-slow {
-  color: #FF5500 !important;
-}
-
-html.theme-light .control-bar span[class*="bg-[#00E5E5]/10"] {
-  background-color: rgba(255, 85, 0, 0.08) !important;
-  border-color: rgba(255, 85, 0, 0.25) !important;
-  color: #FF5500 !important;
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }

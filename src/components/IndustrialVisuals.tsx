@@ -232,32 +232,88 @@ export function SoftwareArchitectureVisual({ slug }: { slug: string }) {
       return <BladeHeatingSchematic />;
     case 'equipoise':
       return (
-        <div className="rounded-2xl bg-[#0B101B] p-6 sm:p-8 text-[#F5F5F7] border border-[#292D36] shadow-xl">
-          <div className="flex items-center justify-between pb-3 border-b border-[#292D36] mb-4">
+        <div className="rounded-2xl bg-[#0B101B] p-6 sm:p-8 text-[#F5F5F7] border border-[#292D36] shadow-xl space-y-6">
+          {/* Header */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#292D36]">
             <span className="text-xs font-mono uppercase tracking-wider text-[#00E5E5] font-semibold">
-              Rotor Balancing Matrix
+              Equipoise Industrial IoT Architecture · Measure · Balance · Trace
             </span>
             <span className="text-[11px] font-mono text-[#969DAA] bg-[#050505] px-2.5 py-0.5 rounded border border-[#292D36]">
-              3-Blade Matching Engine
+              100% Offline Local Network (No Internet Needed)
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-            <div className="p-3 bg-[#050505] rounded-lg border border-[#292D36]">
-              <span className="text-[11px] text-[#969DAA] block">Blade A (Root: 0°)</span>
-              <span className="text-sm font-bold font-mono text-[#00E5E5]">12,450 kg · 21.4m CG</span>
-            </div>
-            <div className="p-3 bg-[#050505] rounded-lg border border-[#292D36]">
-              <span className="text-[11px] text-[#969DAA] block">Blade B (120°)</span>
-              <span className="text-sm font-bold font-mono text-[#00E5E5]">12,448 kg · 21.4m CG</span>
-            </div>
-            <div className="p-3 bg-[#050505] rounded-lg border border-[#292D36]">
-              <span className="text-[11px] text-[#969DAA] block">Blade C (240°)</span>
-              <span className="text-sm font-bold font-mono text-[#00E5E5]">12,452 kg · 21.4m CG</span>
+
+          {/* Field Devices at the Crane */}
+          <div>
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#969DAA] block mb-2.5">
+              Field Devices at the Crane &amp; Balancing Station
+            </span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {[
+                { name: 'Loadcell', detail: 'Tensile blade weight during lift → DCN over RS232 / RS485' },
+                { name: 'Inclination Meter', detail: 'MEMS tilt angle → DCN via RS485 or encrypted wireless' },
+                { name: 'LIDAR Sensor', detail: 'Laser distance measurement → Local server over Wi-Fi' },
+                { name: 'AI Cameras', detail: 'Remote monitoring, capture & cross-check weight/tilt for reports' },
+                { name: 'Balancing Dispenser', detail: 'Doses corrective liquid into blade sections; every fill logged' },
+              ].map((dev) => (
+                <div key={dev.name} className="p-3 bg-[#050505] rounded-lg border border-[#292D36]">
+                  <span className="text-xs font-bold text-[#00E5E5] block mb-1">{dev.name}</span>
+                  <p className="text-[11px] text-[#C2C6D0] leading-relaxed">{dev.detail}</p>
+                </div>
+              ))}
             </div>
           </div>
-          <div className="p-3 bg-[#050505] border border-[#00E5E5]/40 rounded-lg text-[#00E5E5] text-xs flex items-center justify-between">
-            <span>Rotor Imbalance Differential: <strong>&lt;0.08%</strong></span>
-            <span className="font-mono uppercase font-semibold">Status: Balanced Set Passed</span>
+
+          {/* Signal & Network Pipeline */}
+          <div className="p-4 bg-[#050505] rounded-xl border border-[#292D36] space-y-2">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#00E5E5] font-semibold block">
+              Plant Wi-Fi &amp; Local Server Pipeline
+            </span>
+            <p className="text-xs font-mono text-[#F5F5F7]">
+              Field Devices → Data Collector Node (DCN) → Single Router / CAT 5+ APs (~100 m max) → Local Server (SBC or PC, SSL/TLS) → BD Machine
+            </p>
+            <p className="text-[11px] text-[#969DAA]">
+              Browser-accessible from any PC, laptop, or tablet on the local network with no software to install and multi-device control.
+            </p>
+          </div>
+
+          {/* Range Balancing & Set Balancing Workflows */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="p-4 bg-[#050505] rounded-xl border border-[#292D36] space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-[#F5F5F7]">Range Balancing Workflow</span>
+                <span className="text-[10px] font-mono text-[#00E5E5] bg-[#0B101B] px-2 py-0.5 rounded border border-[#292D36]">
+                  One Blade at a Time
+                </span>
+              </div>
+              <ol className="space-y-1.5 text-[11px] text-[#C2C6D0] list-decimal list-inside">
+                <li>Log in and select the blade serial number.</li>
+                <li>Crane lifts blade; root/tip weight and tilt show live.</li>
+                <li>Adjust crane until tilt is in range and weight is stable.</li>
+                <li>Capture records weight, tilt, and momentum for that blade.</li>
+                <li>Correction is recommended and stored; Send passes it to BD machine.</li>
+                <li>Re-measure after filling; blade marked &ldquo;Ready to be mounted&rdquo;.</li>
+              </ol>
+            </div>
+
+            <div className="p-4 bg-[#050505] rounded-xl border border-[#292D36] space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-[#F5F5F7]">Set Balancing Workflow</span>
+                <span className="text-[10px] font-mono text-[#00E5E5] bg-[#0B101B] px-2 py-0.5 rounded border border-[#292D36]">
+                  Group of 3 Blades
+                </span>
+              </div>
+              <ol className="space-y-1.5 text-[11px] text-[#C2C6D0] list-decimal list-inside">
+                <li>Log in and choose Set Balancing on the home screen.</li>
+                <li>Pick a suggested group of three blades, or group manually.</li>
+                <li>Server stores updated correction volumes against reference blade.</li>
+                <li>Repeat range balancing on each blade; all marked &ldquo;Ready to be mounted&rdquo;.</li>
+              </ol>
+              <div className="pt-2 border-t border-[#292D36] flex items-center justify-between text-[11px] text-[#00E5E5]">
+                <span>User Management &amp; Blade Config</span>
+                <span className="font-mono uppercase font-semibold">Full Serial Traceability</span>
+              </div>
+            </div>
           </div>
         </div>
       );

@@ -207,7 +207,7 @@ export const HARDWARE_PRODUCTS: ProductFamily[] = [DCN_HEAT_CONTROLLER];
 export const PRODUCTS = HARDWARE_PRODUCTS;
 
 export const COMPANY_INFO = {
-  name: "Emertech Electronics",
+  name: "Emertech Electronics Systems",
   brandMark: "EMERTECH",
   tagline: "Industrial Hardware & Software Solutions",
   location: "Vadodara, Gujarat, India",

@@ -124,7 +124,7 @@ export function SoftwareDetailPage({ software, onNavigate }: SoftwareDetailPageP
               <h3 className="text-xl font-bold text-[#F5F5F7] mb-3">
                 The Problem It Addresses
               </h3>
-              <p className="text-xs sm:text-sm text-[#C2C6D0] leading-relaxed">
+              <p className="text-sm text-[#C2C6D0] leading-relaxed">
                 {software.problem}
               </p>
             </div>
@@ -143,7 +143,7 @@ export function SoftwareDetailPage({ software, onNavigate }: SoftwareDetailPageP
               <h3 className="text-xl font-bold text-[#F5F5F7] mb-3">
                 How It Works
               </h3>
-              <p className="text-xs sm:text-sm text-[#C2C6D0] leading-relaxed">
+              <p className="text-sm text-[#C2C6D0] leading-relaxed">
                 {software.howItWorks}
               </p>
             </div>
@@ -205,10 +205,10 @@ export function SoftwareDetailPage({ software, onNavigate }: SoftwareDetailPageP
                       Step {st.step}
                     </span>
                   </div>
-                  <h4 className="text-sm font-bold text-[#F5F5F7] mb-2">
+                  <h4 className="text-base font-bold text-[#F5F5F7] mb-2">
                     {st.title}
                   </h4>
-                  <p className="text-xs text-[#969DAA] leading-relaxed">
+                  <p className="text-sm text-[#969DAA] leading-relaxed">
                     {st.description}
                   </p>
                 </div>
@@ -235,10 +235,10 @@ export function SoftwareDetailPage({ software, onNavigate }: SoftwareDetailPageP
               <span className="text-[10px] font-mono uppercase text-[#00E5E5] font-semibold block mb-1">
                 {app.industry}
               </span>
-              <h4 className="text-sm font-bold text-[#F5F5F7] mb-2">
+              <h4 className="text-base font-bold text-[#F5F5F7] mb-2">
                 {app.title}
               </h4>
-              <p className="text-xs text-[#C2C6D0] leading-relaxed">
+              <p className="text-sm text-[#C2C6D0] leading-relaxed">
                 {app.details}
               </p>
             </div>
@@ -306,10 +306,10 @@ export function SoftwareDetailPage({ software, onNavigate }: SoftwareDetailPageP
                   <span className="text-[10px] font-mono uppercase text-[#00E5E5] font-semibold block mb-1">
                     {rel.type === 'hardware' ? 'Hardware System' : 'Software Solution'}
                   </span>
-                  <h4 className="text-sm font-bold text-[#F5F5F7] mb-1">
+                  <h4 className="text-base font-bold text-[#F5F5F7] mb-1">
                     {rel.name}
                   </h4>
-                  <p className="text-xs text-[#969DAA] leading-relaxed">
+                  <p className="text-sm text-[#969DAA] leading-relaxed">
                     {rel.purpose}
                   </p>
                 </div>

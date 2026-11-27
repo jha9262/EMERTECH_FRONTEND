@@ -36,6 +36,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import {
   HARDWARE_PRODUCTS_DATA,
   COMPATIBLE_DEVICES,
+  INTEGRATED_DEVICES,
   HARDWARE_DOWNLOADS,
   HARDWARE_FAQS,
   HardwareProduct,
@@ -131,6 +132,13 @@ export function HardwareSpecPage({ onNavigate }: HardwareSpecPageProps) {
 
   // Compatibility Search
   const [compatQuery, setCompatQuery] = useState('');
+  const [deviceCategory, setDeviceCategory] = useState<
+    'All' | 'Core Hardware' | 'Equipoise Sensors & Dosing' | 'Heating & Power'
+  >('All');
+  const filteredIntegratedDevices =
+    deviceCategory === 'All'
+      ? INTEGRATED_DEVICES
+      : INTEGRATED_DEVICES.filter((d) => d.category === deviceCategory);
   const filteredDevices = COMPATIBLE_DEVICES.filter((d) => {
     const q = compatQuery.toLowerCase();
     return (
@@ -153,7 +161,7 @@ export function HardwareSpecPage({ onNavigate }: HardwareSpecPageProps) {
       const sections = [
         'overview',
         'key-specs',
-        'spec-table',
+        'devices',
         'architecture',
         'compatibility',
         'software-pairing',
@@ -212,11 +220,11 @@ export function HardwareSpecPage({ onNavigate }: HardwareSpecPageProps) {
             'Industrial RS485 Modbus RTU edge data collector with Dual-Core ESP32 processor, 48h offline buffer, and plant-floor DIN-rail enclosure.',
           brand: {
             '@type': 'Brand',
-            name: 'Emertech Electronics',
+            name: 'Emertech Electronics Systems',
           },
           manufacturer: {
             '@type': 'Organization',
-            name: 'Emertech Electronics',
+            name: 'Emertech Electronics Systems',
             address: {
               '@type': 'PostalAddress',
               addressLocality: 'Vadodara',
@@ -228,7 +236,7 @@ export function HardwareSpecPage({ onNavigate }: HardwareSpecPageProps) {
         },
         {
           '@type': 'Organization',
-          name: 'Emertech Electronics',
+          name: 'Emertech Electronics Systems',
           url: 'https://emertechelectronics.in',
           contactPoint: {
             '@type': 'ContactPoint',
@@ -252,7 +260,7 @@ export function HardwareSpecPage({ onNavigate }: HardwareSpecPageProps) {
   );
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#F5F5F7] selection:bg-[#00E5E5] selection:text-black">
+    <div className="min-h-screen pb-24 bg-[#050505] text-[#F5F5F7] selection:bg-[#00E5E5] selection:text-black">
       {/* 1. HERO SECTION (Dark ~85vh, industrial background) */}
       <section
         id="overview"
@@ -313,30 +321,20 @@ export function HardwareSpecPage({ onNavigate }: HardwareSpecPageProps) {
 
               {/* Subtext */}
               <p className="text-base sm:text-lg text-[#C2C6D0] max-w-2xl leading-relaxed">
-                Plug-in edge nodes and controllers that connect your existing equipment, with{' '}
+                Compact edge nodes and controllers that plug straight into your existing plant equipment—with{' '}
                 <strong className="text-[#F5F5F7] font-semibold">no panel rewiring</strong> and{' '}
-                <strong className="text-[#F5F5F7] font-semibold">no cloud dependency</strong>.
+                <strong className="text-[#F5F5F7] font-semibold">no internet required</strong>.
               </p>
 
-              {/* Action Buttons: 1 Cyan Primary + 1 Outline */}
+              {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-                <a
-                  href="/assets/aistudio/Emertech_Brochure_881bad62.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-6 py-3.5 bg-[#00E5E5] hover:bg-[#00E5E5]/90 text-black text-xs font-bold uppercase tracking-wider rounded-lg transition-colors shadow-lg shadow-[#00E5E5]/20 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5E5]"
-                >
-                  <Download className="w-4 h-4 mr-2 group-hover:translate-y-0.5 transition-transform" />
-                  <span>Download Datasheet (PDF)</span>
-                </a>
-
                 <button
                   type="button"
                   onClick={() => openQuoteForProduct('DCN Edge Node (DCN-4R-W-24V)')}
-                  className="inline-flex items-center justify-center px-6 py-3.5 border border-[#41434A] hover:border-[#00E5E5] text-[#F5F5F7] hover:text-[#00E5E5] bg-[#050505] hover:bg-[#080D18] text-xs font-bold uppercase tracking-wider rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5E5]"
+                  className="inline-flex items-center justify-center px-6 py-3.5 bg-[#00E5E5] hover:bg-[#00E5E5]/90 text-black text-xs font-bold uppercase tracking-wider rounded-lg transition-colors shadow-lg shadow-[#00E5E5]/20 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5E5]"
                 >
                   <span>Request a Quote</span>
-                  <ArrowRight className="w-4 h-4 ml-2" />
+                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-0.5 transition-transform" />
                 </button>
               </div>
 
@@ -358,22 +356,14 @@ export function HardwareSpecPage({ onNavigate }: HardwareSpecPageProps) {
               </div>
             </div>
 
-            {/* Right Hero Visual (5 Cols) with Floating DCN render & 3 Glass Chips */}
+            {/* Right Hero Visual (5 Cols) with DCN Hardware Visual & 3 Glass Chips */}
             <div className="lg:col-span-5 relative flex items-center justify-center">
               {/* Subtle backlight glow */}
               <div className="absolute w-72 h-72 bg-[#00E5E5]/10 rounded-full blur-2xl pointer-events-none" />
 
-              {/* Floating Hardware Image container with 6s CSS float */}
+              {/* Floating Hardware Visual */}
               <div className="relative z-10 w-full max-w-md animate-[float_6s_ease-in-out_infinite]">
-                <div className="relative rounded-2xl overflow-hidden border border-[#292D36] bg-[#0B101B] p-3 shadow-2xl backdrop-blur-md">
-                  <img
-                    src="/assets/aistudio/image_d6d2a19a.png"
-                    alt="Emertech DCN Edge Node Industrial Hardware"
-                    className="w-full h-auto object-cover rounded-xl shadow-inner brightness-95 contrast-105"
-                  />
-                  {/* Subtle edge highlight */}
-                  <div className="absolute inset-0 rounded-2xl border border-[#00E5E5]/20 pointer-events-none" />
-                </div>
+                <DcnHardwareVisual />
 
                 {/* 3 Glassmorphism Feature Chips */}
                 {/* Chip 1: Top-Left */}
@@ -389,7 +379,7 @@ export function HardwareSpecPage({ onNavigate }: HardwareSpecPageProps) {
                 </div>
 
                 {/* Chip 3: Right Side */}
-                <div className="absolute top-1/2 -right-4 -translate-y-1/2 bg-[#0B101B]/90 backdrop-blur-md border border-[#292D36] rounded-xl px-3.5 py-2 shadow-lg flex items-center space-x-2 text-xs text-[#F5F5F7]">
+                <div className="hidden sm:flex absolute top-1/2 -right-4 -translate-y-1/2 bg-[#0B101B]/90 backdrop-blur-md border border-[#292D36] rounded-xl px-3.5 py-2 shadow-lg items-center space-x-2 text-xs text-[#F5F5F7]">
                   <Layers className="w-3.5 h-3.5 text-[#00E5E5]" />
                   <span className="font-mono font-semibold">35mm DIN-Rail</span>
                 </div>
@@ -469,7 +459,7 @@ export function HardwareSpecPage({ onNavigate }: HardwareSpecPageProps) {
 
       {/* 2. STICKY SUB-NAV (Scroll-Spy) */}
       <nav
-        className={`sticky top-20 z-40 bg-[#050505]/95 backdrop-blur-md border-b border-[#292D36] transition-all duration-200 ${
+        className={`sticky top-16 z-40 bg-[#050505]/95 backdrop-blur-md border-b border-[#292D36] transition-all duration-200 ${
           isSubNavSticky ? 'shadow-sm' : ''
         }`}
         aria-label="Hardware page sections"
@@ -481,7 +471,7 @@ export function HardwareSpecPage({ onNavigate }: HardwareSpecPageProps) {
               {[
                 { id: 'overview', label: 'Overview' },
                 { id: 'key-specs', label: 'Key Specs' },
-                { id: 'spec-table', label: 'Datasheet' },
+                { id: 'devices', label: 'Devices' },
                 { id: 'architecture', label: 'Architecture' },
                 { id: 'compatibility', label: 'Compatibility' },
                 { id: 'software-pairing', label: 'Software' },
@@ -585,16 +575,16 @@ export function HardwareSpecPage({ onNavigate }: HardwareSpecPageProps) {
         </div>
       </section>
 
-      {/* 4. KEY SPECS GRID ("5-second scan") */}
+      {/* 4. KEY SPECS GRID ("At a glance") */}
       <section id="key-specs" className="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="space-y-1">
           <span className="text-xs font-mono uppercase tracking-widest text-[#00E5E5] font-semibold block">
-            5-SECOND ENGINEERING SCAN
+            AT A GLANCE
           </span>
           <h2 className="text-2xl sm:text-3xl font-light text-[#F5F5F7] tracking-tight">
-            Key Specifications · <span className="epam-gradient-text font-normal">{activeProduct.name}</span>
+            Key Specs · <span className="epam-gradient-text font-normal">{activeProduct.name}</span>
           </h2>
-          <p className="text-xs sm:text-sm text-[#C2C6D0] max-w-2xl">
+          <p className="text-xs sm:text-sm text-[#C2C6D0] max-w-2xl leading-relaxed">
             {activeProduct.shortDescription}
           </p>
         </div>
@@ -630,14 +620,83 @@ export function HardwareSpecPage({ onNavigate }: HardwareSpecPageProps) {
         </div>
       </section>
 
-      {/* 5. FULL SPECIFICATION TABLE (Core Datasheet) */}
+      {/* 4B. INTEGRATED DEVICES SECTION */}
+      <section id="devices" className="py-12 bg-[#080D18] border-t border-[#292D36]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#00E5E5] font-semibold block">
+                FIELD HARDWARE &amp; SENSORS
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-light text-[#F5F5F7] tracking-tight">
+                Devices We <span className="epam-gradient-text font-normal">Connect &amp; Integrate</span>
+              </h2>
+              <p className="text-xs sm:text-sm text-[#C2C6D0] max-w-2xl leading-relaxed">
+                Every sensor, controller, and dispenser that feeds live data into our local server—built to work together on the plant floor.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5 bg-[#050505] p-1 rounded-xl border border-[#292D36]">
+              {(
+                ['All', 'Core Hardware', 'Equipoise Sensors & Dosing', 'Heating & Power'] as const
+              ).map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setDeviceCategory(cat)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                    deviceCategory === cat
+                      ? 'bg-[#00E5E5] text-black'
+                      : 'text-[#C2C6D0] hover:text-[#F5F5F7]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filteredIntegratedDevices.map((dev) => (
+              <div
+                key={dev.id}
+                className="p-5 rounded-xl border border-[#292D36] bg-[#0B101B] hover:border-[#00E5E5]/60 transition-colors flex flex-col justify-between space-y-4"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#00E5E5] bg-[#050505] px-2 py-0.5 rounded border border-[#292D36]">
+                      {dev.category}
+                    </span>
+                    <span className="text-[10px] font-mono text-[#969DAA]">{dev.usedIn}</span>
+                  </div>
+                  <h3 className="text-base font-bold text-[#F5F5F7]">{dev.name}</h3>
+                  <p className="text-xs text-[#C2C6D0] leading-relaxed">{dev.summary}</p>
+                </div>
+
+                <div className="pt-3 border-t border-[#292D36] flex items-center justify-between gap-2 text-[11px]">
+                  <span className="font-mono text-[#00E5E5] truncate">{dev.connection}</span>
+                  <button
+                    type="button"
+                    onClick={() => openQuoteForProduct(dev.name, `Integration inquiry: ${dev.name}`)}
+                    className="text-[#F5F5F7] hover:text-[#00E5E5] font-semibold shrink-0 cursor-pointer"
+                  >
+                    Inquire →
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. FULL SPECIFICATION TABLE */}
       <section id="spec-table" className="py-12 bg-[#050505] border-y border-[#292D36]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           {/* Header & Controls */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#292D36] pb-6">
             <div>
               <span className="text-xs font-mono uppercase tracking-widest text-[#00E5E5] font-semibold block">
-                ENGINEERING DATASHEET
+                TECHNICAL SPECIFICATIONS
               </span>
               <h2 className="text-2xl sm:text-3xl font-light text-[#F5F5F7] tracking-tight mt-1">
                 Full Technical <span className="epam-gradient-text font-normal">Specifications</span>
@@ -662,14 +721,6 @@ export function HardwareSpecPage({ onNavigate }: HardwareSpecPageProps) {
               >
                 Collapse All
               </button>
-              <a
-                href="/assets/aistudio/Emertech_Brochure_881bad62.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-bold text-[#00E5E5] hover:text-[#00E5E5]/80 flex items-center pl-2"
-              >
-                <span>Full Spec PDF →</span>
-              </a>
             </div>
           </div>
 
@@ -798,13 +849,13 @@ export function HardwareSpecPage({ onNavigate }: HardwareSpecPageProps) {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#292D36] pb-6">
             <div>
               <span className="text-xs font-mono uppercase tracking-widest text-[#00E5E5] font-semibold block">
-                INTEROPERABILITY &amp; INTEGRATION MATRIX
+                TESTED EQUIPMENT
               </span>
               <h2 className="text-2xl sm:text-3xl font-light text-[#F5F5F7] tracking-tight mt-1">
                 Equipment &amp; Protocol <span className="epam-gradient-text font-normal">Compatibility</span>
               </h2>
-              <p className="text-xs sm:text-sm text-[#C2C6D0] mt-1 max-w-2xl">
-                Tested and verified shop-floor instruments, PID controllers, and energy meters supported out-of-the-box.
+              <p className="text-xs sm:text-sm text-[#C2C6D0] mt-1 max-w-2xl leading-relaxed">
+                Shop-floor controllers, sensors, meters, and dispensers verified to work out of the box.
               </p>
             </div>
 
@@ -971,12 +1022,12 @@ export function HardwareSpecPage({ onNavigate }: HardwareSpecPageProps) {
             Downloads &amp; <span className="epam-gradient-text font-normal">Engineering Resources</span>
           </h2>
           <p className="text-xs sm:text-sm text-[#C2C6D0] max-w-2xl">
-            Access genuine datasheets, wiring diagrams, register maps, and dimensional drawings.
+            Access genuine wiring diagrams, register maps, and dimensional drawings.
           </p>
         </div>
 
         <div className="rounded-xl border border-[#292D36] bg-[#0B101B] overflow-hidden shadow-xs divide-y divide-[#292D36] text-xs">
-          {HARDWARE_DOWNLOADS.map((doc) => (
+          {HARDWARE_DOWNLOADS.filter((doc) => doc.id !== 'datasheet').map((doc) => (
             <div
               key={doc.id}
               className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#080D18] transition-colors"
@@ -1041,13 +1092,13 @@ export function HardwareSpecPage({ onNavigate }: HardwareSpecPageProps) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="text-center space-y-1">
             <span className="text-xs font-mono uppercase tracking-widest text-[#00E5E5] font-semibold block">
-              PRACTICAL SHOP-FLOOR CLARIFICATIONS
+              COMMON QUESTIONS
             </span>
             <h2 className="text-2xl sm:text-3xl font-light text-[#F5F5F7] tracking-tight">
               Frequently Asked <span className="epam-gradient-text font-normal">Questions</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#C2C6D0]">
-              Clear engineering answers for plant managers, maintenance heads, and procurement teams.
+              Straightforward answers for plant managers, maintenance teams, and procurement.
             </p>
           </div>
 

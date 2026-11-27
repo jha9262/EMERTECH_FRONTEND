@@ -127,8 +127,8 @@ test('validateContactForm rejects invalid inputs and accepts valid data', () => 
   assert.equal(Object.keys(validValidation.errors).length, 0);
 });
 
-test('COMPANY_INFO has updated company name Emertech Electronics', () => {
-  assert.equal(COMPANY_INFO.name, 'Emertech Electronics');
+test('COMPANY_INFO has updated company name Emertech Electronics Systems', () => {
+  assert.equal(COMPANY_INFO.name, 'Emertech Electronics Systems');
 });
 
 test('TEAM_MEMBERS contains exactly the 6 specified members and 15 total team size', () => {

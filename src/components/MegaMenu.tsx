@@ -36,7 +36,7 @@ const MEGA_MENUS_DATA: Record<Exclude<MegaMenuType, null>, MenuData> = {
           category: 'Hardware Products',
           items: [
             { label: 'DCN & Heat Controller', route: '/hardware/dcn-heat-controller/' },
-            { label: 'Hardware Specifications', route: '/hardware/specification/' },
+            { label: 'Central Server', route: '/hardware/central-server/' },
           ],
         },
       ],
@@ -62,8 +62,6 @@ const MEGA_MENUS_DATA: Record<Exclude<MegaMenuType, null>, MenuData> = {
         {
           category: 'Product Resources',
           items: [
-            { label: 'Hardware Specifications & Pinouts', route: '/hardware/specification/' },
-            { label: 'Product Brochure (PDF)', route: '/assets/aistudio/Emertech_Brochure_881bad62.pdf', isExternal: true },
             { label: 'Software Demo Gallery', route: '/demo/' },
             { label: 'All Software Suite (9 Modules)', route: '/software/' },
             { label: 'Commercial RFQ & Quotes', route: '/contact/' },

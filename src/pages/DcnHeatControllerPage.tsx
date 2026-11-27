@@ -127,7 +127,7 @@ export function DcnHeatControllerPage({ onNavigate }: DcnHeatControllerPageProps
       </section>
 
       {/* Edge Hardware: DCN & Local Server SBC (Brochure Page 5 & 6) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <section id="central-server" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <SectionHeading
           kicker="Hardware &amp; Server"
           title="Secure, Plant-Ready Edge Hardware and Local Server"
@@ -306,7 +306,7 @@ export function DcnHeatControllerPage({ onNavigate }: DcnHeatControllerPageProps
         <SectionHeading
           kicker="Technical Specifications"
           title="System Architecture Specifications"
-          description="All parameters below are drawn directly from Emertech Electronics official engineering documentation."
+          description="All parameters below are drawn directly from Emertech Electronics Systems official engineering documentation."
         />
 
         <SpecificationTable sections={product.specifications} />

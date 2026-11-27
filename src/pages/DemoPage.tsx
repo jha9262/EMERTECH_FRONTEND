@@ -281,7 +281,7 @@ export function DemoPage({ onNavigate }: DemoPageProps) {
           </h2>
 
           <p className="text-sm sm:text-base text-[#C2C6D0] max-w-2xl mx-auto leading-relaxed font-light">
-            Contact Emertech Electronics to discuss your industrial monitoring and process requirements. Our engineering team in Vadodara configures custom register maps, PID gateways, and thermal cure reports.
+            Contact Emertech Electronics Systems to discuss your industrial monitoring and process requirements. Our engineering team in Vadodara configures custom register maps, PID gateways, and thermal cure reports.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Search, ChevronDown, X, Moon, Sun } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import { MegaMenu, MegaMenuType } from './MegaMenu';
 import { BrandLogo } from './BrandLogo';
 
@@ -11,24 +11,8 @@ interface SiteHeaderProps {
 export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
   const [activeMegaMenu, setActiveMegaMenu] = useState<MegaMenuType>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isLightMode, setIsLightMode] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-  useEffect(() => {
-    const savedTheme = window.localStorage.getItem('emertech-theme');
-    // Default to light industrial theme unless visitor explicitly toggled to dark
-    const lightMode = savedTheme ? savedTheme === 'light' : true;
-    setIsLightMode(lightMode);
-    document.documentElement.classList.toggle('theme-light', lightMode);
-  }, []);
-
-  const toggleTheme = () => {
-    const nextIsLightMode = !isLightMode;
-    setIsLightMode(nextIsLightMode);
-    window.localStorage.setItem('emertech-theme', nextIsLightMode ? 'light' : 'dark');
-    document.documentElement.classList.toggle('theme-light', nextIsLightMode);
-  };
 
   // Close mega menu when clicking outside or pressing Escape
   useEffect(() => {
@@ -90,30 +74,42 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
     currentPath.startsWith('/software') ||
     currentPath.startsWith('/products');
 
+  const isHomeActive =
+    isCurrent('/') &&
+    !currentPath.startsWith('/solutions') &&
+    !currentPath.startsWith('/hardware') &&
+    !currentPath.startsWith('/software') &&
+    !currentPath.startsWith('/products') &&
+    !currentPath.startsWith('/demo') &&
+    !currentPath.startsWith('/services') &&
+    !currentPath.startsWith('/industries') &&
+    !currentPath.startsWith('/about') &&
+    !currentPath.startsWith('/contact');
+
   return (
     <header 
       ref={headerRef}
-      className="sticky top-0 z-50 bg-[#050505] border-b border-[#41434A] transition-all duration-200"
+      className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm transition-all duration-200"
       onMouseLeave={handleMenuMouseLeave}
     >
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-[72px] gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="flex items-center justify-between h-16 gap-4">
           {/* Left: Mobile/Drawer Toggle & Emertech Brand Logo */}
-          <div className="flex items-center space-x-4 sm:space-x-5">
-            {/* Minimal EPAM-style two-bar hamburger */}
+          <div className="flex items-center space-x-3 sm:space-x-4">
+            {/* Minimal two-bar hamburger */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-white hover:text-[#00E5E5] transition-colors focus:outline-none focus:ring-1 focus:ring-[#00E5E5]"
+              className="lg:hidden p-2 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors focus:outline-none focus:ring-1 focus:ring-orange-500"
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? (
-                <X className="w-5 h-5 text-white" />
+                <X className="w-5 h-5 text-slate-800" />
               ) : (
                 <div className="w-5 flex flex-col space-y-1.5 py-1">
-                  <span className="block h-[2px] w-5 bg-white" />
-                  <span className="block h-[2px] w-3.5 bg-white" />
+                  <span className="block h-[2px] w-5 bg-slate-800" />
+                  <span className="block h-[2px] w-3.5 bg-slate-800" />
                 </div>
               )}
             </button>
@@ -121,30 +117,23 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
             <a
               href="/"
               onClick={(e) => handleLinkClick(e, '/')}
-              className="flex items-center space-x-3 group shrink-0"
-              aria-label="Emertech Electronics Home"
+              className="flex items-center gap-2.5 group shrink-0"
+              aria-label="Emertech Electronics Systems Home"
             >
               <BrandLogo />
             </a>
           </div>
 
-          {/* Desktop Navigation Links — Exact Order Requested: Home, Products, Services, Solutions, Demo, Industries, About Us, Contact */}
-          <nav className="hidden lg:flex items-center space-x-8 text-[13px] font-medium tracking-wide">
+          {/* Desktop Navigation Links */}
+          <nav className="hidden lg:flex items-center gap-1">
             {/* 1. Home */}
             <a
               href="/"
               onClick={(e) => handleLinkClick(e, '/')}
               onMouseEnter={() => setActiveMegaMenu(null)}
-              className={`whitespace-nowrap transition-colors py-2 relative ${
-                isCurrent('/') && !currentPath.startsWith('/solutions') && !currentPath.startsWith('/hardware') && !currentPath.startsWith('/software') && !currentPath.startsWith('/products') && !currentPath.startsWith('/demo') && !currentPath.startsWith('/services') && !currentPath.startsWith('/industries') && !currentPath.startsWith('/about') && !currentPath.startsWith('/contact')
-                  ? 'text-[#00E5E5] font-semibold'
-                  : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-              }`}
+              className={`nav-link whitespace-nowrap ${isHomeActive ? 'active' : ''}`}
             >
               Home
-              {isCurrent('/') && !currentPath.startsWith('/solutions') && !currentPath.startsWith('/hardware') && !currentPath.startsWith('/software') && !currentPath.startsWith('/products') && !currentPath.startsWith('/demo') && !currentPath.startsWith('/services') && !currentPath.startsWith('/industries') && !currentPath.startsWith('/about') && !currentPath.startsWith('/contact') && (
-                <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#00E5E5]" />
-              )}
             </a>
 
             {/* 2. Products (Mega Menu Trigger) */}
@@ -153,19 +142,14 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
                 type="button"
                 onClick={() => setActiveMegaMenu(activeMegaMenu === 'products' ? null : 'products')}
                 onMouseEnter={() => handleMenuMouseEnter('products')}
-                className={`flex items-center space-x-1 whitespace-nowrap transition-colors py-2 relative cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#00E5E5] rounded px-1 ${
-                  isProductsActive || activeMegaMenu === 'products'
-                    ? 'text-[#00E5E5] font-semibold'
-                    : 'text-[#F5F5F7] hover:text-[#00E5E5]'
+                className={`nav-link flex items-center gap-1 whitespace-nowrap cursor-pointer focus:outline-none ${
+                  isProductsActive || activeMegaMenu === 'products' ? 'active' : ''
                 }`}
                 aria-expanded={activeMegaMenu === 'products'}
                 aria-haspopup="true"
               >
                 <span>Products</span>
-                <ChevronDown className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${activeMegaMenu === 'products' ? 'rotate-180 text-[#00E5E5]' : ''}`} />
-                {isProductsActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#00E5E5]" />
-                )}
+                <ChevronDown className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${activeMegaMenu === 'products' ? 'rotate-180' : ''}`} />
               </button>
             </div>
 
@@ -175,19 +159,14 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
                 type="button"
                 onClick={() => setActiveMegaMenu(activeMegaMenu === 'services' ? null : 'services')}
                 onMouseEnter={() => handleMenuMouseEnter('services')}
-                className={`flex items-center space-x-1 whitespace-nowrap transition-colors py-2 relative cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#00E5E5] rounded px-1 ${
-                  isCurrent('/services') || activeMegaMenu === 'services'
-                    ? 'text-[#00E5E5] font-semibold'
-                    : 'text-[#F5F5F7] hover:text-[#00E5E5]'
+                className={`nav-link flex items-center gap-1 whitespace-nowrap cursor-pointer focus:outline-none ${
+                  isCurrent('/services') || activeMegaMenu === 'services' ? 'active' : ''
                 }`}
                 aria-expanded={activeMegaMenu === 'services'}
                 aria-haspopup="true"
               >
                 <span>Services</span>
-                <ChevronDown className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${activeMegaMenu === 'services' ? 'rotate-180 text-[#00E5E5]' : ''}`} />
-                {isCurrent('/services') && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#00E5E5]" />
-                )}
+                <ChevronDown className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${activeMegaMenu === 'services' ? 'rotate-180' : ''}`} />
               </button>
             </div>
 
@@ -197,19 +176,14 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
                 type="button"
                 onClick={() => setActiveMegaMenu(activeMegaMenu === 'solutions' ? null : 'solutions')}
                 onMouseEnter={() => handleMenuMouseEnter('solutions')}
-                className={`flex items-center space-x-1 whitespace-nowrap transition-colors py-2 relative cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#00E5E5] rounded px-1 ${
-                  isCurrent('/solutions') || activeMegaMenu === 'solutions'
-                    ? 'text-[#00E5E5] font-semibold'
-                    : 'text-[#F5F5F7] hover:text-[#00E5E5]'
+                className={`nav-link flex items-center gap-1 whitespace-nowrap cursor-pointer focus:outline-none ${
+                  isCurrent('/solutions') || activeMegaMenu === 'solutions' ? 'active' : ''
                 }`}
                 aria-expanded={activeMegaMenu === 'solutions'}
                 aria-haspopup="true"
               >
                 <span>Solutions</span>
-                <ChevronDown className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${activeMegaMenu === 'solutions' ? 'rotate-180 text-[#00E5E5]' : ''}`} />
-                {isCurrent('/solutions') && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#00E5E5]" />
-                )}
+                <ChevronDown className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${activeMegaMenu === 'solutions' ? 'rotate-180' : ''}`} />
               </button>
             </div>
 
@@ -218,37 +192,25 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
               href="/demo/"
               onClick={(e) => handleLinkClick(e, '/demo/')}
               onMouseEnter={() => setActiveMegaMenu(null)}
-              className={`whitespace-nowrap transition-colors py-2 relative ${
-                isCurrent('/demo')
-                  ? 'text-[#00E5E5] font-semibold'
-                  : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-              }`}
+              className={`nav-link whitespace-nowrap ${isCurrent('/demo') ? 'active' : ''}`}
             >
               Demo
-              {isCurrent('/demo') && (
-                <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#00E5E5]" />
-              )}
             </a>
 
-            {/* 6. Industries (Mega Menu Trigger — Matches EPAM Reference Screenshot 1) */}
+            {/* 6. Industries (Mega Menu Trigger) */}
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setActiveMegaMenu(activeMegaMenu === 'industries' ? null : 'industries')}
                 onMouseEnter={() => handleMenuMouseEnter('industries')}
-                className={`flex items-center space-x-1 whitespace-nowrap transition-colors py-2 relative cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#00E5E5] rounded px-1 ${
-                  isCurrent('/industries') || activeMegaMenu === 'industries'
-                    ? 'text-[#00E5E5] font-semibold'
-                    : 'text-[#F5F5F7] hover:text-[#00E5E5]'
+                className={`nav-link flex items-center gap-1 whitespace-nowrap cursor-pointer focus:outline-none ${
+                  isCurrent('/industries') || activeMegaMenu === 'industries' ? 'active' : ''
                 }`}
                 aria-expanded={activeMegaMenu === 'industries'}
                 aria-haspopup="true"
               >
                 <span>Industries</span>
-                <ChevronDown className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${activeMegaMenu === 'industries' ? 'rotate-180 text-[#00E5E5]' : ''}`} />
-                {isCurrent('/industries') && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#00E5E5]" />
-                )}
+                <ChevronDown className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${activeMegaMenu === 'industries' ? 'rotate-180' : ''}`} />
               </button>
             </div>
 
@@ -257,16 +219,9 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
               href="/about/"
               onClick={(e) => handleLinkClick(e, '/about/')}
               onMouseEnter={() => setActiveMegaMenu(null)}
-              className={`whitespace-nowrap transition-colors py-2 relative ${
-                isCurrent('/about')
-                  ? 'text-[#00E5E5] font-semibold'
-                  : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-              }`}
+              className={`nav-link whitespace-nowrap ${isCurrent('/about') ? 'active' : ''}`}
             >
               About Us
-              {isCurrent('/about') && (
-                <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#00E5E5]" />
-              )}
             </a>
 
             {/* 8. Contact */}
@@ -274,46 +229,21 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
               href="/contact/"
               onClick={(e) => handleLinkClick(e, '/contact/')}
               onMouseEnter={() => setActiveMegaMenu(null)}
-              className={`whitespace-nowrap transition-colors py-2 relative ${
-                isCurrent('/contact')
-                  ? 'text-[#00E5E5] font-semibold'
-                  : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-              }`}
+              className={`nav-link whitespace-nowrap ${isCurrent('/contact') ? 'active' : ''}`}
             >
               Contact
-              {isCurrent('/contact') && (
-                <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#00E5E5]" />
-              )}
             </a>
           </nav>
 
-          {/* Right Controls: EPAM-style Theme Pill & Search Icon (No Request a Quote button) */}
-          <div className="flex items-center space-x-4 shrink-0">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="hidden sm:flex items-center w-11 h-6 rounded-full border border-[#41434A] bg-[#0B101B] p-0.5 transition-colors hover:border-[#00E5E5] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#00E5E5]"
-              title={isLightMode ? 'Switch to dark mode' : 'Switch to light mode'}
-              aria-label={isLightMode ? 'Switch to dark mode' : 'Switch to light mode'}
-              aria-pressed={isLightMode}
+          {/* Right side actions: Primary CTA */}
+          <div className="flex items-center gap-3 shrink-0">
+            <a
+              href="/demo/"
+              onClick={(e) => handleLinkClick(e, '/demo/')}
+              className="nav-cta hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-[#F97316] hover:bg-[#ea580c] text-white text-sm font-medium rounded-lg transition shadow-sm whitespace-nowrap"
             >
-              <span className={`flex items-center justify-center w-4 h-4 rounded-full bg-[#00E5E5] text-[#050505] shadow-xs transition-transform ${isLightMode ? 'translate-x-5' : ''}`}>
-                {isLightMode ? <Sun className="w-2.5 h-2.5" /> : <Moon className="w-2.5 h-2.5" />}
-              </span>
-            </button>
-
-            {/* Search Icon */}
-            <button
-              type="button"
-              onClick={() => {
-                const elem = document.getElementById('products');
-                if (elem) elem.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="text-[#C2C6D0] hover:text-[#00E5E5] transition-colors p-1.5 focus:outline-none"
-              aria-label="Search catalogue"
-            >
-              <Search className="w-4 h-4" />
-            </button>
+              Request Demo
+            </a>
           </div>
         </div>
       </div>

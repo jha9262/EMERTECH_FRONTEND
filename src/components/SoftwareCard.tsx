@@ -36,7 +36,7 @@ export function SoftwareCard({ software, onNavigate }: SoftwareCardProps) {
         </div>
 
         {/* Short Description */}
-        <p className="text-xs sm:text-sm text-[#C2C6D0] leading-relaxed">
+        <p className="text-sm text-[#C2C6D0] leading-relaxed">
           {software.shortDescription}
         </p>
       </div>

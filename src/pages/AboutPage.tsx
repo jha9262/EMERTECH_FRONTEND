@@ -28,10 +28,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               CORPORATE OVERVIEW
             </span>
             <h1 className="text-3xl sm:text-4xl font-light tracking-tight text-[#F5F5F7]">
-              About Emertech Electronics
+              About Emertech Electronics Systems
             </h1>
             <p className="mt-2 text-sm sm:text-base text-[#C2C6D0] leading-relaxed font-light">
-              Based in the industrial manufacturing hub of Vadodara, Gujarat, Emertech Electronics is an industrial hardware and software company delivering specialized hardware products and connected operational intelligence.
+              Based in the industrial manufacturing hub of Vadodara, Gujarat, Emertech Electronics Systems is an industrial hardware and software company delivering specialized hardware products and connected operational intelligence.
             </p>
           </div>
         </div>
@@ -45,7 +45,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               Engineering Hardware. Connecting Intelligence.
             </h2>
             <p className="text-sm text-[#C2C6D0] leading-relaxed">
-              At Emertech Electronics, we focus on engineering hardware and software that solves real manufacturing friction. Founded with deep domain experience in industrial electronics, edge computing, and process automation, we believe in straightforward technology that works reliably without fragile external dependencies.
+              At Emertech Electronics Systems, we focus on engineering hardware and software that solves real manufacturing friction. Founded with deep domain experience in industrial electronics, edge computing, and process automation, we believe in straightforward technology that works reliably without fragile external dependencies.
             </p>
             <p className="text-sm text-[#C2C6D0] leading-relaxed">
               Our engineering portfolio bridges two major business capabilities: <strong className="text-[#F5F5F7] font-semibold">Industrial Hardware</strong> centered on the DCN &amp; Heat Controller platform (featuring rugged ESP32 edge nodes and on-premises Single Board Computer servers), and <strong className="text-[#F5F5F7] font-semibold">Industrial Software Solutions</strong> spanning 9 dedicated platforms including Fluxora (IoT blade heating), Equipoise (blade balancing), Smolder (fire &amp; siren control), Postern (emergency door control), Clime (energy monitoring), Manifest (asset tracking), Foundry (production ERP), Herald (long-range gateway), and Census (video analytics).
@@ -53,20 +53,20 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
             <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-5 bg-[#0B101B] rounded-xl border border-[#292D36]">
-                <span className="text-xs font-mono font-bold text-[#00E5E5] uppercase block mb-1">
+                <span className="text-xs font-mono font-bold text-[#00E5E5] uppercase block mb-1.5">
                   Offline-First Architecture
                 </span>
-                <p className="text-xs text-[#C2C6D0] leading-relaxed">
-                  Shop-floor systems cannot halt when external networks fluctuate. Our local servers and DCN nodes run 100% autonomously on your plant LAN.
+                <p className="text-sm text-[#C2C6D0] leading-relaxed">
+                  Shop-floor systems cannot stop when external networks fluctuate. Our local servers and DCN nodes run 100% independently on your plant network.
                 </p>
               </div>
 
               <div className="p-5 bg-[#0B101B] rounded-xl border border-[#292D36]">
-                <span className="text-xs font-mono font-bold text-[#00E5E5] uppercase block mb-1">
+                <span className="text-xs font-mono font-bold text-[#00E5E5] uppercase block mb-1.5">
                   Non-Invasive Integration
                 </span>
-                <p className="text-xs text-[#C2C6D0] leading-relaxed">
-                  We design edge hardware that interfaces with existing plant PID controllers without requiring costly rewiring or scrap of working panels.
+                <p className="text-sm text-[#C2C6D0] leading-relaxed">
+                  We build edge hardware that connects to your existing PID controllers without rewiring or replacing working panels.
                 </p>
               </div>
             </div>
@@ -77,7 +77,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <div className="flex items-center space-x-3">
               <BrandLogo compact />
               <div>
-                <h3 className="font-bold text-base text-[#F5F5F7]">Emertech Electronics</h3>
+                <h3 className="font-bold text-base text-[#F5F5F7]">Emertech Electronics Systems</h3>
                 <span className="text-xs font-mono text-[#969DAA]">Engineering &amp; Manufacturing Center</span>
               </div>
             </div>
@@ -102,11 +102,11 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             </div>
 
             <div className="pt-4 border-t border-[#292D36] space-y-2 text-xs">
-              <span className="text-[#00E5E5] font-mono text-[11px] uppercase tracking-wide block">
+              <span className="text-[#00E5E5] font-mono text-xs uppercase tracking-wide block">
                 Engineering Approach
               </span>
-              <p className="text-[#969DAA] leading-relaxed text-[11px]">
-                Grounding every specification in verified engineering performance, avoiding vendor lock-in, and delivering production-ready hardware and software.
+              <p className="text-[#969DAA] leading-relaxed text-xs sm:text-sm">
+                Every specification is backed by tested shop-floor performance—no vendor lock-in, just reliable hardware and software ready for production.
               </p>
             </div>
           </div>
@@ -179,7 +179,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   </div>
                 ) : (
                   <div className="mt-5 pt-4 border-t border-[#292D36] flex items-center text-[11px] text-[#969DAA] font-mono">
-                    <span>Emertech Electronics</span>
+                    <span>Emertech Electronics Systems</span>
                   </div>
                 )}
               </div>

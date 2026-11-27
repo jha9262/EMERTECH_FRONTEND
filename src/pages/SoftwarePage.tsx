@@ -94,27 +94,27 @@ export function SoftwarePage({ onNavigate }: SoftwarePageProps) {
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-[#C2C6D0] leading-relaxed max-w-3xl">
-            Emertech's software platforms are designed for the realities of industrial plants. Where cloud connectivity can be unpredictable or prohibited due to data sovereignty, platforms like Fluxora run on local, ruggedized Single Board Computers (SBC) directly on your plant LAN—guaranteeing continuous operation, zero latency, and local cryptographic security.
+          <p className="text-sm text-[#C2C6D0] leading-relaxed max-w-3xl">
+            Emertech's software platforms are built for real plant-floor conditions. Because factory internet can be unreliable or restricted, our platforms run locally on rugged industrial computers right on your plant network—giving you continuous operation, instant response, and local security.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-xs">
-            <div className="bg-[#050505] p-4 rounded-xl border border-[#292D36]">
-              <div className="flex items-center space-x-2 text-[#00E5E5] font-bold mb-1">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 text-sm">
+            <div className="bg-[#050505] p-5 rounded-xl border border-[#292D36]">
+              <div className="flex items-center space-x-2 text-[#00E5E5] font-bold mb-1.5">
                 <ShieldCheck className="w-4 h-4 text-[#00E5E5]" />
                 <span>Zero Cloud Dependency</span>
               </div>
-              <p className="text-[#969DAA] text-[11px] leading-relaxed">
-                Local database and application runtime ensure 100% manufacturing uptime during internet outages.
+              <p className="text-[#969DAA] text-xs sm:text-sm leading-relaxed">
+                Local database and application engine keep production running even during internet outages.
               </p>
             </div>
-            <div className="bg-[#050505] p-4 rounded-xl border border-[#292D36]">
-              <div className="flex items-center space-x-2 text-[#00E5E5] font-bold mb-1">
+            <div className="bg-[#050505] p-5 rounded-xl border border-[#292D36]">
+              <div className="flex items-center space-x-2 text-[#00E5E5] font-bold mb-1.5">
                 <ShieldCheck className="w-4 h-4 text-[#00E5E5]" />
                 <span>Role-Based Permissions</span>
               </div>
-              <p className="text-[#969DAA] text-[11px] leading-relaxed">
-                Operator, Supervisor, and Maintenance tiers with password-protected recipe and override authority.
+              <p className="text-[#969DAA] text-xs sm:text-sm leading-relaxed">
+                Operator, supervisor, and manager access levels with full action traceability.
               </p>
             </div>
             <div className="bg-[#050505] p-4 rounded-xl border border-[#292D36]">

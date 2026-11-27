@@ -121,75 +121,75 @@ export const SOFTWARE_PRODUCTS: SoftwareProduct[] = [
     id: "equipoise",
     slug: "equipoise",
     name: "Equipoise",
-    purpose: "Blade Weight and Moment Balancing Software",
-    tagline: "Precision Blade Matching & Center-of-Gravity Balance for Wind Rotors",
-    shortDescription: "Calculates blade weight and moment to help match wind turbine blade sets for balanced rotor assemblies.",
-    fullDescription: "Equipoise is Emertech's specialized analytical software designed for wind turbine blade manufacturing plants. By acquiring calibrated load-cell measurements across blade root, pivot, and tip stations, Equipoise calculates exact static weight, longitudinal center-of-gravity (CG), and static moment. It then algorithmically pairs manufactured blades into aerodynamically and mechanically matched trios to eliminate rotor vibration.",
+    purpose: "Industrial IoT System for Windmill Blade Weighing & Auto-Balancing",
+    tagline: "Measure · Balance · Trace — From First Crane Lift to \"Ready to Be Mounted\"",
+    shortDescription: "One connected platform of sensors, controllers, and software that weighs, tilt-checks, and auto-balances every windmill blade.",
+    fullDescription: "Equipoise by Emertech is an Industrial IoT system for windmill blade weighing and auto-balancing. Connecting crane-mounted loadcells, MEMS inclination meters, LIDAR distance sensors, and AI cameras through Data Collector Nodes (DCNs) to an on-premises Local Server (SBC or PC), Equipoise captures stable root and tip weights, computes blade momentum, recommends corrective liquid fills, and dispatches dosing commands directly to the Balancing Dispenser (BD) machine over an encrypted local Wi-Fi network.",
     route: "/software/equipoise/",
-    problem: "During composite infusion and curing of wind turbine blades, slight variations in resin absorption and fiberglass consolidation cause weight and moment discrepancies between individual blades. Installing mismatched blades onto a three-bladed wind turbine rotor induces severe cyclic centrifugal unbalance, causing high bearing fatigue, yaw strain, and catastrophic gearbox wear.",
+    problem: "Weighing and balancing 70m–100m+ windmill blades manually across crane lifts and balancing stations introduces tilt-angle errors, duplicate or mistyped serial numbers, unlogged liquid fills, and mismatched 3-blade rotor sets. Without automated sensor verification and traceable dosing, blades risk cyclic imbalance, bearing fatigue, and failed quality audits.",
     coreCapabilities: [
-      "Precision static weight and longitudinal center-of-mass moment calculation",
-      "Three-blade rotor set pairing optimization to minimize aerodynamic and mass imbalance",
-      "Counterweight correction guidance: calculates exact tip or root mass adjustment required",
-      "Automated balance certificate generation documenting blade serials and moment differentials",
-      "Comprehensive digital archive of historical blade geometry, weight distribution, and pairing logs",
-      "Direct digital integration with industrial weighing scales and load-cell indicators"
+      "Crane-side field telemetry: Loadcell (RS232/RS485), MEMS Inclination Meter (RS485 / encrypted wireless), LIDAR (Wi-Fi), and AI cameras for remote cross-check",
+      "Range Balancing (single blade): live root/tip weight and tilt monitoring with automatic capture once tilt is in range and weight is stable",
+      "Automated Balancing Dispenser (BD) integration: calculates corrective liquid distribution and sends fill commands via DCN with every fill logged",
+      "Set Balancing (3-blade rotor): finds groups of three blades requiring minimum correction and stores adjusted volumes against a reference blade",
+      "Blade Configuration & User Management: unique blade IDs, length, and target momentum with role-based rights (operators, production managers)",
+      "100% offline Local Server (SBC/PC) with SSL/TLS-encrypted DCN links, accessible from any plant PC, laptop, or tablet via a standard browser"
     ],
-    howItWorks: "Equipoise receives certified mass inputs from calibrated digital load-cell weighing fixtures located at designated blade root and pivot stations. The software executes static equilibrium equations to compute overall mass, longitudinal center of gravity, and moment about the rotor flange, outputting pairing recommendations for factory assembly.",
+    howItWorks: "As the crane lifts a blade, the loadcell and MEMS inclination meter send readings to a Data Collector Node (DCN), while the LIDAR sensor streams distance over Wi-Fi. DCNs and LIDAR reach the Local Server (SBC or PC) through a single dedicated plant router and CAT 5+ Ethernet access points (~100 m spacing, no internet required). When tilt is in range and weight is stable, the server records root/tip weight and momentum against the blade serial number, calculates the corrective fill, and sends it to the Balancing Dispenser (BD) machine through its DCN.",
     workflow: [
       {
         step: "01",
-        title: "Calibrated Weight Acquisition",
-        description: "Manufactured blade is positioned on certified balance weigh fixtures. Digital load-cell readings are ingested directly into Equipoise."
+        title: "Crane Lift & Tilt-Check",
+        description: "Operator logs in and selects the blade serial number. As the crane lifts, live root/tip weight (loadcell) and angle (inclination meter) display until tilt is in range and weight is stable."
       },
       {
         step: "02",
-        title: "Center-of-Gravity & Moment Computation",
-        description: "The software calculates exact total blade mass, distance from root chord to center of gravity, and the resulting static moment."
+        title: "Capture & Momentum Calculation",
+        description: "Capture records root/tip weight, tilt, and momentum for that blade serial number, while AI cameras cross-check and log weight and tilt readings for the report."
       },
       {
         step: "03",
-        title: "Rotor Trio Matching Optimization",
-        description: "Equipoise cross-references the batch inventory of cured blades to find the optimum 3-blade combination with the lowest moment spread."
+        title: "Calculate & Auto-Dose (BD Machine)",
+        description: "The server recommends and stores the corrective liquid distribution, then Send passes the volume to the Balancing Dispenser (BD) machine via its DCN. Every fill is logged."
       },
       {
         step: "04",
-        title: "Correction & Certification Sign-Off",
-        description: "Outputs required counterweight additions (if any) and produces the final wind turbine rotor balance inspection certificate."
+        title: "Re-Measure & Set Balancing",
+        description: "Re-measure after filling to mark the blade \"Ready to be mounted\". For 3-blade rotor sets, Set Balancing groups blades for minimal correction and repeats range balancing on each."
       }
     ],
     applications: [
       {
-        title: "Wind Turbine Blade Manufacturing",
-        industry: "Renewable Energy Equipment",
-        details: "End-of-line blade quality control, moment calculation, and matched set grouping before site dispatch."
+        title: "Windmill Blade Weighing & Auto-Balancing",
+        industry: "Renewable Energy & Wind Power",
+        details: "End-of-line crane weighing, tilt verification, automated Balancing Dispenser liquid dosing, and 3-blade rotor set matching."
       },
       {
-        title: "Rotor Assembly & Hub Installation",
+        title: "Rotor Assembly & Hub Commissioning",
         industry: "Wind Farm Erection & Commissioning",
-        details: "Verifying balanced blade trios to ensure smooth turbine operation and extended bearing life."
+        details: "Verifying matched 3-blade rotor trios with full serial-number momentum traceability before site dispatch."
       },
       {
-        title: "Blade Refurbishment & Balancing",
+        title: "Blade Repair & Re-Balancing",
         industry: "Wind Asset Maintenance & Repair",
-        details: "Recalibrating blade moment after structural repairs, leading-edge tape replacement, or re-coating."
+        details: "Role-tracked repair events, re-weighing, and corrective dosing to restore blade momentum after structural refurbishment."
       }
     ],
-    hardwareIntegration: "Interfaces with industrial digital weighing indicators, precision load-cell benches, serial RS232/RS485 scale consoles, and plant Ethernet networks.",
+    hardwareIntegration: "Field Devices (Loadcell via RS232/RS485, MEMS Inclination Meter via RS485/encrypted wireless, LIDAR over Wi-Fi, AI Cameras, Balancing Dispenser machine) → Data Collector Nodes (DCNs) → Single Plant Router & CAT 5+ Ethernet APs (~100 m max spacing, no internet needed) → Industrial Local Server (SBC or PC) with SSL/TLS device authentication.",
     technicalSpecifications: [
-      { label: "Deployment Mode", value: "Local Quality Station PC / Plant Intranet Server" },
-      { label: "Data Input", value: "Direct Load-Cell Serial / Ethernet / Manual QA Override" },
-      { label: "Calculated Outputs", value: "Total Mass (kg), Center of Gravity (mm), Static Moment (kNm)" },
-      { label: "Pairing Logic", value: "3-Blade Rotor Set Optimization with Minimum Moment Differential" },
-      { label: "Documentation", value: "Standardized Rotor Balancing QA Inspection Sheet (PDF/Excel)" },
-      { label: "Audit Traceability", value: "Blade Serial Number, Mold ID, Infusion Batch ID" }
+      { label: "Field Sensors", value: "Loadcell (RS232/RS485), MEMS Inclination Meter (RS485 / encrypted wireless), LIDAR (Wi-Fi), AI Cameras" },
+      { label: "Actuation & Dosing", value: "Balancing Dispenser (BD) machine via DCN with per-fill logging" },
+      { label: "Local Server & Security", value: "Industrial SBC or PC, on-premises DB, SSL/TLS DCN certificates & device auth" },
+      { label: "Plant Wi-Fi Network", value: "Single router + CAT 5+ Ethernet APs (~100 m spacing), 100% offline (no internet needed)" },
+      { label: "Client Access", value: "Browser-based UI from any PC, laptop, or tablet on local network (multi-device control)" },
+      { label: "Balancing Modes & Traceability", value: "Range Balancing (6-step single blade) & Set Balancing (3-blade group), role-based user rights" }
     ],
     relatedProducts: [
+      { name: "DCN & Heat Controller", route: "/hardware/dcn-heat-controller/", type: "hardware", purpose: "Data Collector Node (DCN) & Local SBC Server Platform" },
       { name: "Fluxora", route: "/software/fluxora/", type: "software", purpose: "Industrial IoT Blade Heating System" },
-      { name: "Foundry", route: "/software/foundry/", type: "software", purpose: "Production ERP" },
-      { name: "Manifest", route: "/software/manifest/", type: "software", purpose: "Asset Tracking Solutions" }
+      { name: "Foundry", route: "/software/foundry/", type: "software", purpose: "Production ERP" }
     ],
-    brochureReference: "Emertech Industrial Solutions Portfolio"
+    brochureReference: "Equipoise by Emertech — Windmill Blade Weighing & Auto-Balancing Brochure"
   },
   {
     id: "smolder",

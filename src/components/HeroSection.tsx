@@ -15,7 +15,7 @@ interface SlideData {
     title: string;
     color: string;
   }[];
-  cta: {
+  cta?: {
     label: string;
     path: string;
   };
@@ -90,10 +90,6 @@ const SLIDES: SlideData[] = [
       { title: 'Process Visibility', color: '#087BFF' },
       { title: 'Digital Traceability', color: '#FF6B00' },
     ],
-    cta: {
-      label: 'See Demo',
-      path: '/demo/',
-    },
   },
 ];
 
@@ -138,7 +134,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
 
   return (
     <section
-      className="relative bg-[#020610] text-[#F5F5F7] overflow-hidden py-18 sm:py-24 lg:py-28 border-b border-[#292D36]"
+      className="relative bg-[#020610] text-[#F5F5F7] overflow-hidden py-12 sm:py-16 lg:py-20"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       role="region"
@@ -147,16 +143,49 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
     >
       {/* Background ambient glows with industrial orange and cyan accents */}
       <div
-        className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-[#00E5E5]/15 via-[#087BFF]/15 to-[#FF6B00]/10 rounded-full blur-[130px] pointer-events-none"
+        className="hero-ambient-glow absolute top-1/2 right-1/4 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-[#00E5E5]/15 via-[#087BFF]/15 to-[#FF6B00]/10 rounded-full blur-[130px] pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#00E5E5]/10 rounded-full blur-[110px] pointer-events-none"
+        className="hero-ambient-glow absolute top-0 right-0 w-[400px] h-[400px] bg-[#00E5E5]/10 rounded-full blur-[110px] pointer-events-none"
         aria-hidden="true"
       />
 
+      {/* Right 50% Hero Background Image (Industrial Heating Blanket) */}
+      <div
+        className="hero-media-wrapper absolute inset-y-0 right-0 w-full lg:w-1/2 pointer-events-none overflow-hidden z-0"
+      >
+        <img
+          src="/assets/hero-industrial-heating.png"
+          alt=""
+          role="presentation"
+          className="w-full h-full object-cover transition-opacity duration-300 opacity-20 sm:opacity-30 lg:opacity-100"
+          style={{
+            objectPosition: 'center 60%',
+            maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 12%, black 28%, black 100%)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 12%, black 28%, black 100%)',
+          }}
+        />
+
+        {/* Desktop Left-Edge Blend: Soft gradient dissolving image into the left pale blue-gray panel */}
+        <div
+          className="hidden lg:block absolute inset-y-0 left-0 w-32 xl:w-48 pointer-events-none"
+          style={{
+            background: 'linear-gradient(to right, #eaf3f7 0%, rgba(234, 243, 247, 0.5) 45%, rgba(234, 243, 247, 0) 100%)',
+          }}
+        />
+
+        {/* Mobile / Tablet Overlay: Ensures 100% text readability and prevents visual collision */}
+        <div
+          className="lg:hidden absolute inset-0 pointer-events-none"
+          style={{
+            background: 'linear-gradient(to right, #eaf3f7 35%, rgba(234, 243, 247, 0.85) 75%, rgba(234, 243, 247, 0.55) 100%)',
+          }}
+        />
+      </div>
+
       <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl space-y-6">
+        <div className="max-w-4xl lg:max-w-xl xl:max-w-2xl space-y-6">
           {/* Breadcrumb */}
           <div className="flex items-center space-x-2 text-xs font-mono text-[#969DAA]">
             <a
@@ -169,7 +198,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
             >
               Home
             </a>
-            <span>&gt;</span>
+            <span className="text-[#41434A]">/</span>
             <span className="text-[#C2C6D0]">Industrial Solutions</span>
           </div>
 
@@ -180,7 +209,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
               return (
                 <div
                   key={slide.id}
-                  className={`col-start-1 row-start-1 space-y-5 transition-all duration-500 ease-in-out ${
+                  className={`col-start-1 row-start-1 space-y-4 transition-all duration-500 ease-in-out ${
                     isActive
                       ? 'opacity-100 translate-x-0 pointer-events-auto z-10'
                       : 'opacity-0 pointer-events-none z-0 ' +
@@ -189,13 +218,13 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
                   aria-hidden={!isActive}
                 >
                   <h1
-                    className="home-hero-title text-4xl sm:text-5xl lg:text-[54px] font-light tracking-tight text-white leading-[1.14] min-h-[140px] sm:min-h-[175px] lg:min-h-[195px] flex flex-col justify-start"
+                    className="home-hero-title text-4xl sm:text-5xl lg:text-[54px] font-light tracking-tight text-white leading-[1.12] min-h-[120px] sm:min-h-[150px] lg:min-h-[175px] flex flex-col justify-start"
                     style={{ textWrap: 'balance' }}
                   >
                     {slide.headline}
                   </h1>
 
-                  <p className="text-base sm:text-[17px] text-[#C2C6D0] leading-relaxed font-normal max-w-xl min-h-[52px]">
+                  <p className="text-base sm:text-[17px] text-[#C2C6D0] leading-relaxed font-normal max-w-2xl min-h-[48px]">
                     {slide.description}
                   </p>
                 </div>
@@ -204,32 +233,34 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           </div>
 
           {/* Action Row: Primary CTA Button */}
-          <div className="pt-2">
-            <a
-              href={activeSlide.cta.path}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate(activeSlide.cta.path);
-              }}
-              className="group relative inline-flex items-center justify-center p-[1px] rounded-full overflow-hidden transition-all duration-300 shadow-lg hover:shadow-[#00E5E5]/20"
-            >
-              <span className="absolute inset-0 bg-gradient-to-r from-[#00E5E5] via-[#087BFF] to-[#FF6B00] transition-all duration-300 group-hover:opacity-90" />
-              <span className="relative flex items-center justify-center px-7 py-3 rounded-full bg-[#050505] group-hover:bg-[#050505]/60 text-xs font-medium uppercase tracking-wider text-white transition-colors duration-200">
-                <span>{activeSlide.cta.label}</span>
-                <ArrowRight className="w-3.5 h-3.5 ml-2 text-[#00E5E5] group-hover:translate-x-1 transition-transform" />
-              </span>
-            </a>
-          </div>
+          {activeSlide.cta && (
+            <div className="pt-1">
+              <a
+                href={activeSlide.cta.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(activeSlide.cta!.path);
+                }}
+                className="group relative inline-flex items-center justify-center p-[1px] rounded-full overflow-hidden transition-all duration-300 shadow-md hover:shadow-[#00E5E5]/20"
+              >
+                <span className="absolute inset-0 bg-gradient-to-r from-[#00E5E5] via-[#087BFF] to-[#FF6B00] transition-all duration-300 group-hover:opacity-90" />
+                <span className="relative flex items-center justify-center px-7 py-3 rounded-full bg-[#050505] group-hover:bg-[#050505]/60 text-xs font-medium uppercase tracking-wider text-white transition-colors duration-200">
+                  <span>{activeSlide.cta.label}</span>
+                  <ArrowRight className="w-3.5 h-3.5 ml-2 text-[#00E5E5] group-hover:translate-x-1 transition-transform" />
+                </span>
+              </a>
+            </div>
+          )}
 
           {/* Supporting Text Pillars with Colored Industrial Dots */}
-          <div className="pt-8 border-t border-[#292D36] grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div className="pt-6 border-t border-[#292D36]/70 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             {activeSlide.supporting.map((item, itemIdx) => (
-              <div key={itemIdx} className="flex items-center space-x-2 transition-opacity duration-300">
+              <div key={itemIdx} className="flex items-center space-x-2.5 transition-opacity duration-300">
                 <span
-                  className="w-1.5 h-1.5 rounded-full shrink-0 transition-colors duration-300"
+                  className="w-2 h-2 rounded-full shrink-0 transition-colors duration-300 shadow-xs"
                   style={{ backgroundColor: item.color }}
                 />
-                <span className="font-medium text-[#F5F5F7]">{item.title}</span>
+                <span className="font-medium text-[#F5F5F7] tracking-tight">{item.title}</span>
               </div>
             ))}
           </div>
