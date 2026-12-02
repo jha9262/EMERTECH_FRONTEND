@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Phone, MapPin, Download, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
 import { COMPANY_INFO } from '../data/products';
 import { formatPhoneForHref } from '../utils/product-utils';
 import { BrandLogo } from './BrandLogo';
@@ -58,17 +58,6 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
               </div>
             </div>
 
-            <div className="pt-2">
-              <a
-                href={COMPANY_INFO.brochurePath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 text-xs font-medium text-[#00E5E5] hover:text-white transition-colors bg-[#0B101B] hover:bg-[#111A2E] px-4 py-2.5 rounded-full border border-[#292D36]"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Download Fluxora Brochure (PDF)</span>
-              </a>
-            </div>
           </div>
 
           {/* Column 2: Products */}
@@ -98,15 +87,6 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
                       className="text-[#969DAA] hover:text-[#00E5E5] transition-colors"
                     >
                       Datasheet &amp; Specs
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="/hardware/"
-                      onClick={(e) => handleLinkClick(e, '/hardware/')}
-                      className="text-[#969DAA] hover:text-[#00E5E5] transition-colors"
-                    >
-                      All Hardware Catalogue
                     </a>
                   </li>
                 </ul>
