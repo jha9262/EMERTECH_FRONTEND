@@ -18,7 +18,7 @@ export function SolutionsPage({ onNavigate }: SolutionsPageProps) {
       softwareSlug: 'fluxora',
       softwareName: 'Fluxora & DCN Hardware',
       route: '/software/fluxora/',
-      hardwareLink: '/hardware/dcn-heat-controller/',
+      hardwareLink: '/hardware/dcn-process-controller/',
       problem: 'In composite manufacturing, heating blankets across long moulds require precise ramp, soak, and cooling curves. Manual PID adjustments cause cure defects, while unmonitored blanket currents risk costly mold burns.',
       howItWorks: 'DCN edge nodes poll Autonics PID controllers over RS485 Modbus RTU without panel rewiring. Fluxora locks PID keypads, halts heating immediately upon abnormal current draw, and exports audit-ready PDF/Excel certificates.'
     },

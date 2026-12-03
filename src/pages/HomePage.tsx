@@ -1,351 +1,282 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   ArrowRight,
-  ArrowUpRight,
-  Radio,
-  Sliders,
-  Database,
+  RadioTower,
+  SlidersHorizontal,
+  LineChart,
   Wind,
   Flame,
   ShieldAlert,
   Factory,
-  Sparkles
+  Check,
+  Search,
+  Cable,
+  Activity,
+  TrendingUp,
+  Thermometer,
+  Scale,
+  DoorOpen,
+  Zap,
+  Package
 } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { HeroSection } from '../components/HeroSection';
 import { SectionHeading } from '../components/SectionHeading';
-import { getSoftwareIcon } from '../components/IndustrialSoftwareIcons';
 import { SiteFooter } from '../components/SiteFooter';
+import { DcnHardwareVisual } from '../components/hardware/DcnHardwareVisual';
+import { HARDWARE_PRODUCTS_DATA } from '../data/hardware-specs';
+import { WIRELESS_DATA_GATEWAY } from '../data/products';
+
+const AERO_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+const SECTION_INTRO_VARIANTS = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: AERO_EASE },
+  },
+};
+
+const HARDWARE_CARDS = {
+  dcnProcessController: {
+    id: 'dcn-process-controller',
+    category: 'Industrial Controllers',
+    badge: 'Industrial Hardware',
+    name: 'DCN & Process Controller',
+    description:
+      'Industrial monitoring and control platform linking existing PID temperature controllers to local edge infrastructure with SOP-locked recipes and overheat protection.',
+    highlights: [
+      'Zero PID rewiring (Autonics TK4S / Modbus RTU)',
+      'SOP-locked profiles & keypad lockout',
+      'Active blanket-level overheat protection',
+      '100% offline local server & PDF/Excel reports',
+    ],
+    route: '/hardware/dcn-process-controller/',
+    imageUrl: '/assets/hero-industrial-heating.png',
+    imageAlt: 'DCN & Process Controller industrial blade heating installation',
+    imagePosition: 'object-center',
+  },
+  dcnEdgeNode: {
+    id: 'dcn-edge-node',
+    category: 'Industrial Edge Gateways',
+    badge: HARDWARE_PRODUCTS_DATA.dcn.modelCode,
+    name: HARDWARE_PRODUCTS_DATA.dcn.name,
+    description:
+      'Industrial edge gateway that collects telemetry from PID controllers and energy meters over RS-485 Modbus RTU, caching data locally for continuous operation.',
+    highlights: [
+      'RS-485 Modbus RTU communication',
+      'Multi-drop connectivity (up to 32 devices)',
+      'Industrial 2.4 GHz Wi-Fi connectivity',
+      '48h local telemetry buffer · 24V DC power',
+    ],
+    route: '/hardware/specification/',
+  },
+  wirelessDataGateway: {
+    id: 'wireless-data-gateway',
+    category: 'Industrial Edge Gateways',
+    badge: WIRELESS_DATA_GATEWAY.model || 'DCN Series',
+    name: 'Wireless Data Gateway – DCN Series',
+    description: WIRELESS_DATA_GATEWAY.shortDescription,
+    highlights: [
+      'Wi-Fi, Optional GPRS, Ethernet & Optional BLE 5.0',
+      'Up to 4 RS-485 Ports, RS-232 & Digital I/O',
+      '64 GB Local Storage',
+      'TLS & AES-256 Security · OTA Updates',
+    ],
+    route: '/hardware/wireless-data-gateway/',
+    imageUrl: WIRELESS_DATA_GATEWAY.imageUrl,
+    imageAlt: WIRELESS_DATA_GATEWAY.imageAlt || 'Wireless Data Gateway – DCN Series',
+    imagePosition: 'object-[88%_center]',
+  },
+};
+
+const INDUSTRIES_SECTORS = [
+  {
+    title: 'Industrial Connectivity & Edge Gateways',
+    description:
+      'Connect industrial equipment, sensors and controllers, and securely deliver field data to cloud or SCADA platforms.',
+    icon: RadioTower,
+    circleClass:
+      'bg-gradient-to-br from-[#9F67FF] to-[#7C3AED] shadow-[0_10px_20px_rgba(124,58,237,0.28)]',
+    glowClass: 'bg-[#8B5CF6]/35',
+    dividerClass: 'bg-[#8B5CF6]',
+  },
+  {
+    title: 'Discrete Manufacturing',
+    description:
+      'Tool calibration tracking, batch traceability, energy submetering, and loading-bay camera analytics.',
+    icon: Factory,
+    circleClass:
+      'bg-gradient-to-br from-[#FF8C42] to-[#F97316] shadow-[0_10px_20px_rgba(249,115,22,0.28)]',
+    glowClass: 'bg-[#F97316]/35',
+    dividerClass: 'bg-[#F97316]',
+  },
+  {
+    title: 'Wind Blade Composites',
+    description:
+      'Multi-zone mould heating, cure tracking, and automated 3-blade weighing & balancing for precision composites.',
+    icon: Wind,
+    circleClass:
+      'bg-gradient-to-br from-[#38BDF8] to-[#2563EB] shadow-[0_10px_20px_rgba(37,99,235,0.28)]',
+    glowClass: 'bg-[#3B82F6]/35',
+    dividerClass: 'bg-[#3B82F6]',
+  },
+  {
+    title: 'Thermal & Process Heating',
+    description:
+      'Direct connection to existing Autonics PID panels with live overcurrent protection on every heating blanket.',
+    icon: Flame,
+    circleClass:
+      'bg-gradient-to-br from-[#FF8C42] to-[#F97316] shadow-[0_10px_20px_rgba(249,115,22,0.28)]',
+    glowClass: 'bg-[#F97316]/35',
+    dividerClass: 'bg-[#F97316]',
+  },
+  {
+    title: 'Plant Safety & Egress',
+    description:
+      'Centralized fire-alarm siren staging, automated ventilation cutoffs, and fail-safe emergency door release.',
+    icon: ShieldAlert,
+    circleClass:
+      'bg-gradient-to-br from-[#10E09A] to-[#059669] shadow-[0_10px_20px_rgba(5,150,105,0.26)]',
+    glowClass: 'bg-[#10B981]/35',
+    dividerClass: 'bg-[#10B981]',
+  },
+];
+
+const HOW_WE_WORK_HEADING_VARIANTS = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: AERO_EASE },
+  },
+};
+
+const CORE_CAPABILITIES = [
+  {
+    title: 'Industrial Connectivity',
+    description:
+      'Connect machines, sensors, controllers and industrial equipment through reliable communication systems.',
+    icon: RadioTower,
+    circleClass:
+      'bg-gradient-to-br from-[#9F67FF] to-[#7C3AED] shadow-[0_12px_24px_rgba(124,58,237,0.32)]',
+    glowClass: 'bg-[#8B5CF6]/35',
+    dividerClass: 'bg-[#8B5CF6]',
+  },
+  {
+    title: 'Monitoring & Control',
+    description:
+      'Monitor equipment, manage processes and control industrial operations through intuitive dashboards.',
+    icon: SlidersHorizontal,
+    circleClass:
+      'bg-gradient-to-br from-[#FF7849] to-[#F97316] shadow-[0_12px_24px_rgba(249,115,22,0.32)]',
+    glowClass: 'bg-[#F97316]/35',
+    dividerClass: 'bg-[#F97316]',
+  },
+  {
+    title: 'Operational Intelligence',
+    description:
+      'Turn operational data into useful insights through reports, trends and performance analysis.',
+    icon: LineChart,
+    circleClass:
+      'bg-gradient-to-br from-[#2EE59D] to-[#10B981] shadow-[0_12px_24px_rgba(16,185,129,0.30)]',
+    glowClass: 'bg-[#10B981]/35',
+    dividerClass: 'bg-[#10B981]',
+  },
+];
+
+const HOW_WE_WORK_STAGES = [
+  {
+    number: '01',
+    title: 'DISCOVER',
+    description:
+      'Understand client processes, equipment and operational requirements.',
+    icon: Search,
+    ringClass: 'border-[#F97316]',
+    iconClass: 'text-[#EA580C]',
+    badgeBgClass: 'bg-[#F97316]',
+  },
+  {
+    number: '02',
+    title: 'INTEGRATE',
+    description:
+      'Connect industrial machines, controllers, sensors and existing systems.',
+    icon: Cable,
+    ringClass: 'border-[#3B82F6]/60',
+    iconClass: 'text-[#2563EB]',
+    badgeBgClass: 'bg-[#2563EB]',
+  },
+  {
+    number: '03',
+    title: 'MONITOR',
+    description:
+      'Access live operational data, track performance and manage connected equipment.',
+    icon: Activity,
+    ringClass: 'border-[#8B5CF6]/60',
+    iconClass: 'text-[#7C3AED]',
+    badgeBgClass: 'bg-[#7C3AED]',
+  },
+  {
+    number: '04',
+    title: 'IMPROVE',
+    description:
+      'Use reports, historical data and operational insights to improve decisions.',
+    icon: TrendingUp,
+    ringClass: 'border-[#10B981]/60',
+    iconClass: 'text-[#059669]',
+    badgeBgClass: 'bg-[#059669]',
+  },
+];
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
 }
 
-const TOTAL_SLIDES = 7;
-
 export function HomePage({ onNavigate }: HomePageProps) {
-  // Visual index ranges from 0 to TOTAL_SLIDES + 1 (0 = Clone of Last, 1..7 = Real Slides, 8 = Clone of First)
-  const [currentIndex, setCurrentIndex] = useState(1);
-  const [isTransitioning, setIsTransitioning] = useState(true);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-
-  const containerRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const lastTransitionRef = useRef(0);
-  const resetTimerRef = useRef<NodeJS.Timeout | null>(null);
-
-  // Derive active real slide index (0 to 6)
-  const realSlideIndex = (currentIndex - 1 + TOTAL_SLIDES) % TOTAL_SLIDES;
-
-  // Check reduced motion accessibility
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(mediaQuery.matches);
-
-    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
-    mediaQuery.addEventListener('change', handler);
-    return () => mediaQuery.removeEventListener('change', handler);
-  }, []);
-
-  // Wrap-around handler when arriving at clones (infinite loop in both directions)
-  const handleTransitionEnd = useCallback(() => {
-    if (currentIndex === TOTAL_SLIDES + 1) {
-      // Reached Clone of Slide 0 (moving forward from Slide 6) -> Teleport to Real Slide 0 (visual index 1)
-      setIsTransitioning(false);
-      setCurrentIndex(1);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setIsTransitioning(true);
-        });
-      });
-    } else if (currentIndex === 0) {
-      // Reached Clone of Slide 6 (moving backward from Slide 0) -> Teleport to Real Slide 6 (visual index 7)
-      setIsTransitioning(false);
-      setCurrentIndex(TOTAL_SLIDES);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setIsTransitioning(true);
-        });
-      });
-    }
-  }, [currentIndex]);
-
-  // Fallback safety timer for wrap-around
-  useEffect(() => {
-    if (currentIndex === 0 || currentIndex === TOTAL_SLIDES + 1) {
-      if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
-      resetTimerRef.current = setTimeout(() => {
-        handleTransitionEnd();
-      }, 750);
-    }
-    return () => {
-      if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
-    };
-  }, [currentIndex, handleTransitionEnd]);
-
-  // Navigate forward (left-to-right presentation: next slide enters from right)
-  const goToNext = useCallback(() => {
-    const now = Date.now();
-    if (now - lastTransitionRef.current < 750) return;
-    lastTransitionRef.current = now;
-    setIsTransitioning(true);
-    setCurrentIndex((prev) => prev + 1);
-  }, []);
-
-  // Navigate backward (previous slide enters from left)
-  const goToPrev = useCallback(() => {
-    const now = Date.now();
-    if (now - lastTransitionRef.current < 750) return;
-    lastTransitionRef.current = now;
-    setIsTransitioning(true);
-    setCurrentIndex((prev) => prev - 1);
-  }, []);
-
-  // Navigate directly to a specific real slide (0 to 6)
-  const goToSlide = useCallback((targetRealIndex: number) => {
-    if (targetRealIndex < 0 || targetRealIndex >= TOTAL_SLIDES) return;
-    const now = Date.now();
-    if (now - lastTransitionRef.current < 750) return;
-    lastTransitionRef.current = now;
-    setIsTransitioning(true);
-    setCurrentIndex(targetRealIndex + 1);
-  }, []);
-
-  // Check anchor hash on initial load
-  useEffect(() => {
-    if (typeof window !== 'undefined' && window.location.hash) {
-      if (window.location.hash === '#products') {
-        goToSlide(2);
-      }
-    }
-  }, [goToSlide]);
-
-  // Reset internal vertical scroll of active slide on transition
-  useEffect(() => {
-    const el = slideRefs.current[currentIndex];
-    if (el) {
-      el.scrollTo({ top: 0, behavior: 'instant' });
-    }
-  }, [currentIndex]);
-
-  // Mouse wheel navigation: scroll down moves to next slide; scroll up moves to previous slide
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const handleWheel = (e: WheelEvent) => {
-      // Determine dominant direction
-      const isHorizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-      const delta = isHorizontal ? e.deltaX : e.deltaY;
-
-      // Ignore minimal trackpad noise
-      if (Math.abs(delta) < 16) return;
-
-      const now = Date.now();
-      // Block rapid gestures during transition animation
-      if (now - lastTransitionRef.current < 800) {
-        e.preventDefault();
-        return;
-      }
-
-      const activeEl = slideRefs.current[currentIndex];
-      if (activeEl && !isHorizontal) {
-        const { scrollTop, scrollHeight, clientHeight } = activeEl;
-        const maxScroll = scrollHeight - clientHeight;
-        const isScrollable = maxScroll > 12;
-
-        if (delta > 0) {
-          // Scrolling down
-          if (isScrollable && scrollTop < maxScroll - 8) {
-            // Still scrolling through overflowing content within the slide
-            return;
-          }
-
-          // If on the final slide (realSlideIndex === 6), do not unexpectedly move to first slide!
-          if (realSlideIndex === TOTAL_SLIDES - 1) {
-            return;
-          }
-
-          // At bottom of slide -> advance forward horizontally
-          e.preventDefault();
-          goToNext();
-        } else if (delta < 0) {
-          // Scrolling up
-          if (isScrollable && scrollTop > 8) {
-            // Still scrolling through overflowing content within the slide
-            return;
-          }
-          // At top of slide -> navigate backward horizontally
-          e.preventDefault();
-          goToPrev();
-        }
-      } else {
-        // Horizontal scroll gesture
-        e.preventDefault();
-        if (delta > 0) {
-          if (realSlideIndex === TOTAL_SLIDES - 1 && activeEl) {
-            const { scrollTop, scrollHeight, clientHeight } = activeEl;
-            if (scrollHeight - clientHeight > 12 && scrollTop < scrollHeight - clientHeight - 8) {
-              return;
-            }
-          }
-          goToNext();
-        } else {
-          goToPrev();
-        }
-      }
-    };
-
-    container.addEventListener('wheel', handleWheel, { passive: false });
-    return () => container.removeEventListener('wheel', handleWheel);
-  }, [currentIndex, goToNext, goToPrev]);
-
-  // Keyboard navigation
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement;
-      if (
-        target instanceof HTMLInputElement ||
-        target instanceof HTMLTextAreaElement ||
-        target.isContentEditable ||
-        target.closest('input, textarea, select')
-      ) {
-        return;
-      }
-
-      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        goToNext();
-      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'ArrowUp') {
-        e.preventDefault();
-        goToPrev();
-      } else if (e.key === 'Home') {
-        e.preventDefault();
-        goToSlide(0);
-      } else if (e.key === 'End') {
-        e.preventDefault();
-        goToSlide(TOTAL_SLIDES - 1);
-      } else if (e.key === ' ' || e.key === 'Spacebar') {
-        if (!target.closest('a, button, [role="button"]')) {
-          e.preventDefault();
-          goToNext();
-        }
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [goToNext, goToPrev, goToSlide]);
-
-  // Touch swipe navigation (horizontal swipe gesture)
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    let startX = 0;
-    let startY = 0;
-    let startTime = 0;
-
-    const handleTouchStart = (e: TouchEvent) => {
-      if (e.touches.length !== 1) return;
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      startTime = Date.now();
-    };
-
-    const handleTouchEnd = (e: TouchEvent) => {
-      if (e.changedTouches.length !== 1) return;
-      const endX = e.changedTouches[0].clientX;
-      const endY = e.changedTouches[0].clientY;
-      const deltaX = startX - endX;
-      const deltaY = startY - endY;
-      const elapsed = Date.now() - startTime;
-
-      // Horizontal swipe gesture detection
-      if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2 && elapsed < 800) {
-        if (deltaX > 0) {
-          // Swiped left -> advance forward to next slide
-          goToNext();
-        } else {
-          // Swiped right -> navigate backward to previous slide
-          goToPrev();
-        }
-      }
-    };
-
-    container.addEventListener('touchstart', handleTouchStart, { passive: true });
-    container.addEventListener('touchend', handleTouchEnd, { passive: true });
-
-    return () => {
-      container.removeEventListener('touchstart', handleTouchStart);
-      container.removeEventListener('touchend', handleTouchEnd);
-    };
-  }, [goToNext, goToPrev]);
-
-  // Mouse click navigation (left side goes backward, right side/center advances forward; ignores interactive elements)
-  const handleSlideClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    // If text was selected by user, do not advance
-    const selection = window.getSelection();
-    if (selection && selection.toString().length > 0) {
-      return;
-    }
-
-    const target = e.target as HTMLElement;
-    // Don't intercept clicks on links, buttons, form controls, dropdowns, or navbar
-    const isInteractive = target.closest(
-      'a, button, input, select, textarea, [role="button"], [role="tab"], [role="link"], [role="menuitem"], label, .interactive, nav, header, aside'
-    );
-    if (isInteractive) {
-      return;
-    }
-
-    const clickX = e.clientX;
-    const width = window.innerWidth;
-
-    if (clickX < width * 0.35) {
-      // Left 35% -> previous slide
-      goToPrev();
-    } else {
-      // Right 65% / center -> next slide
-      goToNext();
-    }
-  };
-
-  // 4 Featured Solutions
+  const shouldReduceMotion = useReducedMotion();
   const featuredSolutions = [
     {
-      challenge: "Blade Mould Heating & Thermal Uniformity",
-      symptom: "Eliminate hot-spots and uneven resin cure. Closed-loop multi-zone control stops heater burnout and delivers consistent composite quality every cycle.",
-      solution: "Fluxora",
-      purpose: "Industrial IoT Blade Heating System",
-      route: "/software/fluxora/",
-      slug: "fluxora"
+      title: 'Fluxora — Blade Mould Heating',
+      description:
+        'Monitors, controls, and records blade-heating cycles with SOP-locked profiles and active overheat protection.',
+      route: '/software/fluxora/',
+      icon: Thermometer,
     },
     {
-      challenge: "Rotor Blade Weight & Center-of-Gravity",
-      symptom: "Catch 3-blade imbalance before it reaches the hub. Reduce vibration, bearing wear, and aerodynamic risk.",
-      solution: "Equipoise",
-      purpose: "Blade Balancing & Mass Distribution",
-      route: "/software/equipoise/",
-      slug: "equipoise"
+      title: 'Equipoise — Blade Weight & Balancing',
+      description:
+        'Weighs, tilt-checks, and auto-balances windmill blades while matching balanced 3-blade rotor sets.',
+      route: '/software/equipoise/',
+      icon: Scale,
     },
     {
-      challenge: "Factory Fire Alarm Integration & Siren Staging",
-      symptom: "Coordinate smoke detection, staged sirens, emergency lighting, and ventilation cutoffs from one reliable system.",
-      solution: "Smolder",
-      purpose: "Fire Alarm & Siren Automation",
-      route: "/software/smolder/",
-      slug: "smolder"
+      title: 'Smolder — Fire & Siren Control',
+      description:
+        'Coordinates smoke detection, staged evacuation sirens, and automated emergency alerts from one central panel.',
+      route: '/software/smolder/',
+      icon: Flame,
     },
     {
-      challenge: "Peak Power & Power-Factor Control",
-      symptom: "Monitor heavy induction loads in real time. Avoid peak-demand penalties and recover avoidable energy losses.",
-      solution: "Clime",
-      purpose: "Plant Energy Monitoring & Demand Analytics",
-      route: "/software/clime/",
-      slug: "clime"
-    }
+      title: 'Postern — Emergency Door Control',
+      description:
+        'Releases emergency exit doors automatically during fire or disaster events while restricting normal access.',
+      route: '/software/postern/',
+      icon: DoorOpen,
+    },
+    {
+      title: 'Clime — Energy Monitoring',
+      description:
+        'Monitors heavy induction loads in real time to avoid peak-demand penalties and optimise energy use.',
+      route: '/software/clime/',
+      icon: Zap,
+    },
+    {
+      title: 'Manifest — Asset Tracking',
+      description:
+        'Tracks equipment, tools, and calibration status across the plant from physical location to full history.',
+      route: '/software/manifest/',
+      icon: Package,
+    },
   ];
 
   // Render individual slide content by real section index
@@ -356,239 +287,292 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       case 1:
         return (
-          <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8 w-full">
+          <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10 w-full">
             <div className="max-w-3xl space-y-2.5">
               <span className="text-xs font-mono font-medium uppercase tracking-widest text-[#00E5E5] block">
                 Core Capabilities
               </span>
               <h2
-                className="text-2xl sm:text-3xl lg:text-[38px] font-semibold tracking-tight text-[#F5F5F7] leading-tight"
+                className="text-2xl sm:text-3xl lg:text-[38px] font-semibold tracking-tight text-[#0F172A] leading-tight"
                 style={{ textWrap: 'balance' }}
               >
                 Connecting Industrial Equipment with Intelligent Operations
               </h2>
-              <p className="text-sm sm:text-base text-[#C2C6D0] leading-relaxed font-normal">
+              <p className="text-sm sm:text-base text-[#475569] leading-relaxed font-normal">
                 We bring industrial hardware and software together to support process visibility, control, reporting, and operational workflows.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-              <div className="bg-[#0B101B] rounded-xl border border-[#292D36] p-6 sm:p-7 shadow-sm hover:border-[#00E5E5]/40 hover:shadow-md transition-all duration-200 space-y-3.5 flex flex-col justify-start group">
-                <div className="w-10 h-10 rounded-xl bg-[#050505] border border-[#292D36] flex items-center justify-center text-[#00E5E5] group-hover:border-[#00E5E5]/40 transition-colors shrink-0 shadow-xs">
-                  <Radio className="w-5 h-5" />
-                </div>
-                <h3 className="text-base sm:text-lg font-semibold text-[#F5F5F7] group-hover:text-[#00E5E5] transition-colors tracking-tight">
-                  Industrial Connectivity
-                </h3>
-                <p className="text-xs sm:text-sm text-[#C2C6D0] leading-relaxed font-normal">
-                  Connect plant-floor machinery, Modbus RTU sensors, and legacy PID instruments reliably across harsh industrial environments without rewiring.
-                </p>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              {CORE_CAPABILITIES.map((cap) => {
+                const Icon = cap.icon;
+                return (
+                  <article
+                    key={cap.title}
+                    className="bg-white rounded-[20px] border border-[#E2E8F0]/80 p-8 sm:p-10 shadow-[0_10px_30px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_40px_rgba(15,23,42,0.09)] hover:-translate-y-1 transition-all duration-200 flex flex-col justify-start h-full group"
+                  >
+                    <div className="relative w-16 h-16 shrink-0">
+                      <span
+                        className={`absolute -inset-1.5 rounded-full blur-lg opacity-45 group-hover:opacity-65 transition-opacity duration-200 pointer-events-none ${cap.glowClass}`}
+                        aria-hidden="true"
+                      />
+                      <div
+                        className={`relative w-16 h-16 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform duration-200 ${cap.circleClass}`}
+                      >
+                        <Icon className="w-7 h-7 text-[#FFFFFF]" strokeWidth={1.8} />
+                      </div>
+                    </div>
 
-              <div className="bg-[#0B101B] rounded-xl border border-[#292D36] p-6 sm:p-7 shadow-sm hover:border-[#087BFF]/40 hover:shadow-md transition-all duration-200 space-y-3.5 flex flex-col justify-start group">
-                <div className="w-10 h-10 rounded-xl bg-[#050505] border border-[#292D36] flex items-center justify-center text-[#087BFF] group-hover:border-[#087BFF]/40 transition-colors shrink-0 shadow-xs">
-                  <Sliders className="w-5 h-5" />
-                </div>
-                <h3 className="text-base sm:text-lg font-semibold text-[#F5F5F7] group-hover:text-[#087BFF] transition-colors tracking-tight">
-                  Monitoring &amp; Control
-                </h3>
-                <p className="text-xs sm:text-sm text-[#C2C6D0] leading-relaxed font-normal">
-                  Equip operators with responsive browser HMIs, multi-zone temperature regulation, recipe locks, and automated emergency alarm triggers.
-                </p>
-              </div>
+                    <h3 className="mt-8 text-xl font-bold tracking-tight text-[#0F172A]">
+                      {cap.title}
+                    </h3>
 
-              <div className="bg-[#0B101B] rounded-xl border border-[#292D36] p-6 sm:p-7 shadow-sm hover:border-[#A855F7]/40 hover:shadow-md transition-all duration-200 space-y-3.5 flex flex-col justify-start group">
-                <div className="w-10 h-10 rounded-xl bg-[#050505] border border-[#292D36] flex items-center justify-center text-[#A855F7] group-hover:border-[#A855F7]/40 transition-colors shrink-0 shadow-xs">
-                  <Database className="w-5 h-5" />
-                </div>
-                <h3 className="text-base sm:text-lg font-semibold text-[#F5F5F7] group-hover:text-[#A855F7] transition-colors tracking-tight">
-                  Operational Information
-                </h3>
-                <p className="text-xs sm:text-sm text-[#C2C6D0] leading-relaxed font-normal">
-                  Self-hosted, 100% offline edge processing that logs telemetry at 1-second intervals and generates audit-ready PDF batch records.
-                </p>
-              </div>
+                    <span
+                      className={`mt-4 mb-5 block w-10 h-[2.5px] rounded-full ${cap.dividerClass}`}
+                      aria-hidden="true"
+                    />
+
+                    <p className="text-sm sm:text-[15px] text-[#64748B] leading-relaxed font-normal">
+                      {cap.description}
+                    </p>
+                  </article>
+                );
+              })}
             </div>
           </section>
         );
 
-      case 2:
-        return (
-          <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8 w-full" id="products">
-            <div className="[&_div.mb-10]:mb-0">
-              <SectionHeading
-                kicker="Field Hardware"
-                title="Featured Industrial Hardware"
-                description="Production-tested edge nodes and control hardware built for high-reliability factory deployment."
-              />
-            </div>
-
-            <div className="bg-[#0B101B] rounded-2xl border border-[#292D36] p-6 sm:p-8 lg:p-9 shadow-sm hover:border-[#41434A] transition-all">
-              <div className="space-y-5 sm:space-y-6">
-                <div>
-                  <div className="inline-flex items-center gap-2 text-xs font-mono font-medium tracking-wider text-[#00E5E5] bg-[#00E5E5]/10 px-2.5 py-1 rounded-md border border-[#00E5E5]/20 uppercase mb-3">
-                    <span>MODEL: EM-DCN-01</span>
-                    <span className="text-[#41434A]">|</span>
-                    <span>DUAL-CORE ESP32</span>
+      case 2: {
+        const renderHardwareCard = (
+          card: typeof HARDWARE_CARDS.dcnProcessController | typeof HARDWARE_CARDS.dcnEdgeNode,
+          delayIndex: number,
+          desktopGridPosClass: string,
+        ) => {
+          const hasImage = 'imageUrl' in card && Boolean(card.imageUrl);
+          return (
+            <motion.a
+              key={card.id}
+              href={card.route}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(card.route);
+              }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.58,
+                delay: 0.1 + delayIndex * 0.1,
+                ease: AERO_EASE,
+              }}
+              whileHover={
+                shouldReduceMotion
+                  ? undefined
+                  : { y: -5, transition: { duration: 0.22, ease: AERO_EASE } }
+              }
+              className={`${desktopGridPosClass} bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_6px_24px_rgba(15,23,42,0.05)] hover:border-[#F97316]/45 hover:shadow-[0_18px_40px_rgba(15,23,42,0.10)] transition-[border-color,box-shadow] duration-200 overflow-hidden flex flex-col h-full group cursor-pointer`}
+            >
+              {/* Product Photograph or Actual Hardware Render */}
+              <div className="relative h-48 sm:h-52 w-full overflow-hidden border-b border-[#E2E8F0] bg-gradient-to-br from-[#0F172A] via-[#172542] to-[#0B1120] shrink-0 flex items-center justify-center">
+                {hasImage ? (
+                  <img
+                    src={(card as typeof HARDWARE_CARDS.dcnProcessController).imageUrl}
+                    alt={(card as typeof HARDWARE_CARDS.dcnProcessController).imageAlt}
+                    className={`w-full h-full object-cover ${
+                      (card as typeof HARDWARE_CARDS.dcnProcessController).imagePosition
+                    } group-hover:scale-[1.04] transition-transform duration-500 ease-out`}
+                  />
+                ) : (
+                  <div className="scale-[0.38] sm:scale-[0.41] origin-center shrink-0 pointer-events-none group-hover:scale-[0.40] sm:group-hover:scale-[0.43] transition-transform duration-500 ease-out">
+                    <DcnHardwareVisual />
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-semibold text-[#F5F5F7] tracking-tight">
-                    DCN &amp; Heat Controller
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#C2C6D0] leading-relaxed mt-2.5 font-normal max-w-4xl">
-                    Ruggedized edge telemetry gateway and multi-zone heating blanket controller. Taps directly into existing Autonics PID controllers over RS-485 Modbus RTU without panel rewiring, providing 4 independent 250V/10A relay channels and CT overcurrent protection.
+                )}
+              </div>
+
+              {/* Card Body */}
+              <div className="p-6 sm:p-7 flex flex-col flex-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#64748B]">
+                    {card.category}
+                  </span>
+                  <span className="inline-flex items-center text-[11px] font-mono font-bold tracking-wide text-[#EA580C] bg-[#FFF7ED] border border-[#FED7AA] rounded-md px-2.5 py-0.5 uppercase">
+                    {card.badge}
+                  </span>
+                </div>
+
+                <h4 className="text-lg sm:text-xl font-bold tracking-tight text-[#0F172A] leading-snug">
+                  {card.name}
+                </h4>
+
+                <p className="mt-2.5 text-sm text-[#475569] leading-relaxed">
+                  {card.description}
+                </p>
+
+                {/* Four Specification Highlights */}
+                <div className="mt-5 pt-4 border-t border-[#E2E8F0]">
+                  <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#64748B] mb-2.5">
+                    Key Specifications
                   </p>
+                  <ul className="space-y-2">
+                    {card.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 text-xs sm:text-[13px] font-medium text-[#334155] leading-snug"
+                      >
+                        <Check className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                  <div className="bg-[#050505] p-3.5 rounded-xl border border-[#292D36] flex flex-col justify-center space-y-1">
-                    <span className="text-[#969DAA] text-[10px] uppercase font-mono tracking-wider block">Processing</span>
-                    <span className="font-semibold text-sm text-[#F5F5F7]">ESP32 240MHz</span>
-                  </div>
-                  <div className="bg-[#050505] p-3.5 rounded-xl border border-[#292D36] flex flex-col justify-center space-y-1">
-                    <span className="text-[#969DAA] text-[10px] uppercase font-mono tracking-wider block">Switching</span>
-                    <span className="font-semibold text-sm text-[#F5F5F7]">4x 250V / 10A</span>
-                  </div>
-                  <div className="bg-[#050505] p-3.5 rounded-xl border border-[#292D36] flex flex-col justify-center space-y-1">
-                    <span className="text-[#969DAA] text-[10px] uppercase font-mono tracking-wider block">Bus Protocol</span>
-                    <span className="font-semibold text-sm text-[#F5F5F7]">Modbus RTU</span>
-                  </div>
-                  <div className="bg-[#050505] p-3.5 rounded-xl border border-[#292D36] flex flex-col justify-center space-y-1">
-                    <span className="text-[#969DAA] text-[10px] uppercase font-mono tracking-wider block">Network Mode</span>
-                    <span className="font-semibold text-sm text-[#F5F5F7]">100% Offline</span>
-                  </div>
+                {/* Action Link */}
+                <div className="mt-auto pt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#EA580C]">
+                  <span>View Full Specifications</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+                </div>
+              </div>
+            </motion.a>
+          );
+        };
+
+        return (
+          <section
+            className="bg-[#EDF3F5] border-y border-[#E2E8F0] py-12 sm:py-16 w-full"
+            id="products"
+          >
+            <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+              {/* Section Introduction */}
+              <motion.header
+                className="max-w-3xl space-y-2.5"
+                initial={shouldReduceMotion ? false : 'hidden'}
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.25 }}
+                variants={SECTION_INTRO_VARIANTS}
+              >
+                <p className="text-xs font-mono font-bold tracking-[0.14em] text-[#EA580C] uppercase">
+                  INDUSTRIAL HARDWARE
+                </p>
+                <h2
+                  className="text-2xl sm:text-3xl lg:text-[38px] font-semibold tracking-tight text-[#0F172A] leading-tight"
+                  style={{ textWrap: 'balance' }}
+                >
+                  Industrial Hardware for Connected Operations
+                </h2>
+                <p className="text-sm sm:text-base text-[#475569] leading-relaxed font-normal">
+                  Purpose-built controllers and industrial gateways for equipment integration, process control and reliable data communication.
+                </p>
+              </motion.header>
+
+              {/* Category-Grouped Responsive Grid: 3 Columns on Desktop, Category Blocks on Tablet/Mobile */}
+              <div className="lg:grid lg:grid-cols-3 lg:gap-x-6 lg:gap-y-4 lg:items-stretch">
+                {/* Category A: Industrial Controllers */}
+                <div className="space-y-4 lg:contents">
+                  <motion.div
+                    className="lg:col-start-1 lg:row-start-1 flex items-center gap-2.5 pb-1"
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.5, ease: AERO_EASE }}
+                  >
+                    <span className="w-1 h-5 rounded-full bg-[#F97316] shrink-0" aria-hidden="true" />
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-[#0F172A]">
+                      Category A · Industrial Controllers
+                    </h3>
+                  </motion.div>
+
+                  {renderHardwareCard(HARDWARE_CARDS.dcnProcessController, 0, 'lg:col-start-1 lg:row-start-2')}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-[#292D36]/60">
-                  <a
-                    href="/hardware/dcn-heat-controller/"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('/hardware/dcn-heat-controller/');
-                    }}
-                    className="group relative inline-flex items-center justify-center p-[1px] rounded-full overflow-hidden transition-all duration-300 shadow-sm hover:shadow-[#00E5E5]/20"
+                {/* Category B: Industrial Edge Gateways */}
+                <div className="space-y-4 mt-10 lg:mt-0 lg:contents">
+                  <motion.div
+                    className="lg:col-start-2 lg:col-span-2 lg:row-start-1 flex items-center gap-2.5 pb-1"
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.5, delay: 0.08, ease: AERO_EASE }}
                   >
-                    <span className="absolute inset-0 bg-gradient-to-r from-[#00E5E5] via-[#087BFF] to-[#A855F7]" />
-                    <span className="relative flex items-center justify-center px-6 py-2.5 rounded-full bg-[#050505] group-hover:bg-[#050505]/70 text-xs font-medium uppercase tracking-wider text-white transition-colors duration-200">
-                      <span>View Product Details</span>
-                      <ArrowRight className="w-3.5 h-3.5 ml-2 text-[#00E5E5]" />
-                    </span>
-                  </a>
+                    <span className="w-1 h-5 rounded-full bg-[#F97316] shrink-0" aria-hidden="true" />
+                    <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-[#0F172A]">
+                      Category B · Industrial Edge Gateways
+                    </h3>
+                  </motion.div>
 
-                  <a
-                    href="/contact/"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('/contact/');
-                    }}
-                    className="text-xs text-[#969DAA] hover:text-[#00E5E5] transition-colors flex items-center"
-                  >
-                    <span>Inquire for Custom Hardware (Water/Fuel/Sensors) →</span>
-                  </a>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:contents">
+                    {renderHardwareCard(HARDWARE_CARDS.dcnEdgeNode, 1, 'lg:col-start-2 lg:row-start-2')}
+                    {renderHardwareCard(HARDWARE_CARDS.wirelessDataGateway, 2, 'lg:col-start-3 lg:row-start-2')}
+                  </div>
                 </div>
               </div>
             </div>
           </section>
         );
+      }
 
       case 3:
         return (
-          <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8 w-full">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 [&_div.mb-10]:mb-0">
-              <SectionHeading
-                kicker="FEATURED SOLUTIONS"
-                title="Solve specific plant-floor challenges"
-                description="Purpose-built edge systems for the problems that actually cost you time and money."
-              />
+          <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 w-full">
+            <SectionHeading
+              kicker="FEATURED SOLUTIONS"
+              title="Solve specific plant-floor challenges"
+              description="Purpose-built edge systems for the problems that actually cost you time and money."
+              align="center"
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {featuredSolutions.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.route}
+                    href={item.route}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(item.route);
+                    }}
+                    className="bg-white rounded-xl border border-[#E2E8F0] px-7 py-9 sm:px-8 sm:py-10 shadow-[0_4px_20px_rgba(15,23,42,0.04)] hover:border-[#CBD5E1] hover:shadow-[0_14px_32px_rgba(15,23,42,0.08)] hover:-translate-y-1 transition-all duration-200 flex flex-col items-center text-center h-full group cursor-pointer"
+                  >
+                    <div className="mb-5 flex items-center justify-center">
+                      <Icon
+                        className="w-10 h-10 text-[#F97316] group-hover:text-[#EA580C] group-hover:scale-105 transition-all duration-200"
+                        strokeWidth={1.6}
+                      />
+                    </div>
+
+                    <h3 className="text-lg font-semibold tracking-tight text-[#0F172A] leading-snug">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm text-[#64748B] leading-relaxed max-w-[280px]">
+                      {item.description}
+                    </p>
+
+                    <div className="mt-auto pt-7 inline-flex items-center gap-2.5">
+                      <span className="w-6 h-6 rounded-full border border-[#CBD5E1] text-[#0F172A] flex items-center justify-center group-hover:border-[#F97316] group-hover:bg-[#F97316] group-hover:text-[#FFFFFF] transition-colors duration-200">
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
+                      </span>
+                      <span className="text-[13px] font-semibold text-[#0F172A] group-hover:text-[#EA580C] transition-colors duration-200">
+                        Learn more
+                      </span>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+
+            <div className="flex justify-center pt-1">
               <a
                 href="/solutions/"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/solutions/');
                 }}
-                className="text-xs font-mono font-semibold uppercase tracking-wider text-[#00E5E5] hover:underline flex items-center space-x-1 shrink-0 pb-1"
+                className="text-xs font-mono font-semibold uppercase tracking-wider text-[#EA580C] hover:underline inline-flex items-center gap-1.5"
               >
                 <span>Explore all 9 solutions</span>
-                <ArrowRight className="w-4 h-4 ml-1" />
+                <ArrowRight className="w-4 h-4" />
               </a>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {featuredSolutions.map((item) => (
-                <div
-                  key={item.challenge}
-                  className="bg-[#0B101B] rounded-2xl border border-[#292D36] p-6 sm:p-7 shadow-[0_4px_24px_rgba(15,23,42,0.06)] hover:border-[#00E5E5]/40 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] transition-all duration-200 flex flex-col justify-between group"
-                >
-                  <div className="space-y-3.5">
-                    <div className="flex items-center justify-between">
-                      <div className="w-11 h-11 rounded-xl bg-[#00E5E5]/10 border border-[#00E5E5]/20 text-[#00E5E5] flex items-center justify-center shrink-0">
-                        {getSoftwareIcon(item.slug, 'w-5 h-5')}
-                      </div>
-                      <span className="text-xs font-mono font-semibold text-[#00E5E5] bg-[#00E5E5]/10 px-2.5 py-1 rounded-md border border-[#00E5E5]/30">
-                        {item.solution}
-                      </span>
-                    </div>
-
-                    <h3 className="text-lg sm:text-[19px] font-semibold text-[#F5F5F7] group-hover:text-[#00E5E5] transition-colors leading-snug">
-                      {item.challenge}
-                    </h3>
-
-                    <p className="text-[14.5px] text-[#C2C6D0] leading-relaxed font-normal">
-                      {item.symptom}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 mt-5 border-t border-[#292D36] flex items-center justify-between gap-3 text-xs sm:text-[13px]">
-                    <span className="text-[#969DAA] truncate font-medium">
-                      {item.purpose}
-                    </span>
-                    <a
-                      href={item.route}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onNavigate(item.route);
-                      }}
-                      className="inline-flex items-center text-[#00E5E5] hover:underline font-semibold shrink-0"
-                    >
-                      <span>View details</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="bg-[#080D18] rounded-xl border border-[#292D36] p-5 sm:p-6 text-[#F5F5F7] flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-              <div className="space-y-1 text-center sm:text-left">
-                <h4 className="text-sm font-semibold text-white flex items-center justify-center sm:justify-start gap-2">
-                  <Sparkles className="w-4 h-4 text-[#00E5E5] shrink-0" />
-                  <span>Looking for the complete industrial software catalogue?</span>
-                </h4>
-                <p className="text-xs text-[#969DAA]">
-                  Explore all 9 modular software platforms including Postern (Doors), Manifest (Tooling), and Census (Edge Video).
-                </p>
-              </div>
-              <div className="flex items-center gap-3 shrink-0">
-                <a
-                  href="/demo/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/demo/');
-                  }}
-                  className="px-4 py-2 text-xs font-medium uppercase tracking-wider text-[#C2C6D0] hover:text-white bg-[#0B101B] hover:bg-[#111A2E] rounded-full border border-[#41434A] transition-colors"
-                >
-                  See Demo
-                </a>
-                <a
-                  href="/software/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/software/');
-                  }}
-                  className="px-4 py-2 text-xs font-medium uppercase tracking-wider text-white bg-gradient-to-r from-[#00E5E5]/80 to-[#087BFF]/80 hover:from-[#00E5E5] hover:to-[#087BFF] rounded-full transition-colors shadow-sm"
-                >
-                  All Software (9) →
-                </a>
-              </div>
             </div>
           </section>
         );
@@ -596,7 +580,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
       case 4:
         return (
           <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8 w-full">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 [&_div.mb-10]:mb-0">
+            <motion.div
+              variants={SECTION_INTRO_VARIANTS}
+              initial={shouldReduceMotion ? false : 'hidden'}
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="flex flex-col md:flex-row md:items-end justify-between gap-4 [&_div.mb-10]:mb-0"
+            >
               <SectionHeading
                 kicker="SUPPORTED SECTORS"
                 title="Industries We Support"
@@ -613,187 +603,171 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <span>View All Industries</span>
                 <ArrowRight className="w-4 h-4 ml-1" />
               </a>
-            </div>
+            </motion.div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="bg-[#0B101B] rounded-2xl p-6 sm:p-7 border border-[#292D36] shadow-[0_4px_24px_rgba(15,23,42,0.06)] hover:border-[#00E5E5]/40 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] transition-all duration-200 flex flex-col justify-between group">
-                <div className="space-y-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-[#00E5E5]/10 border border-[#00E5E5]/20 text-[#00E5E5] flex items-center justify-center shrink-0">
-                    <Wind className="w-5 h-5" />
-                  </div>
-                  <h4 className="text-lg font-semibold text-[#F5F5F7] group-hover:text-[#00E5E5] transition-colors tracking-tight">
-                    Wind Blade Composites
-                  </h4>
-                  <p className="text-[14.5px] text-[#C2C6D0] leading-relaxed font-normal">
-                    Multi-zone mould heating, cure tracking, and automated 3-blade weighing &amp; balancing for precision composite production.
-                  </p>
-                </div>
-                <div className="mt-5 pt-4 border-t border-[#292D36]">
-                  <a
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+              {INDUSTRIES_SECTORS.map((sector, idx) => {
+                const Icon = sector.icon;
+                return (
+                  <motion.a
+                    key={sector.title}
                     href="/industries/"
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate('/industries/');
                     }}
-                    className="text-xs font-semibold text-[#00E5E5] hover:underline inline-flex items-center"
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { duration: 0.5, ease: AERO_EASE, delay: idx * 0.07 }
+                    }
+                    whileHover={
+                      shouldReduceMotion
+                        ? undefined
+                        : { y: -3, transition: { duration: 0.2, ease: AERO_EASE } }
+                    }
+                    className="bg-white rounded-[18px] border border-[#E2E8F0]/85 p-5 sm:p-6 shadow-[0_8px_24px_rgba(15,23,42,0.045)] hover:shadow-[0_14px_32px_rgba(15,23,42,0.08)] hover:border-[#CBD5E1] transition-[border-color,box-shadow] duration-200 flex flex-col justify-start h-full group cursor-pointer"
                   >
-                    <span>Learn More</span>
-                    <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                  </a>
-                </div>
-              </div>
+                    <div className="relative w-12 h-12 shrink-0">
+                      <span
+                        className={`absolute -inset-1 rounded-full blur-md opacity-40 group-hover:opacity-65 group-hover:scale-110 transition-all duration-200 pointer-events-none ${sector.glowClass}`}
+                        aria-hidden="true"
+                      />
+                      <div
+                        className={`relative w-12 h-12 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform duration-200 ${sector.circleClass}`}
+                      >
+                        <Icon className="w-[22px] h-[22px] text-[#FFFFFF]" strokeWidth={1.85} />
+                      </div>
+                    </div>
 
-              <div className="bg-[#0B101B] rounded-2xl p-6 sm:p-7 border border-[#292D36] shadow-[0_4px_24px_rgba(15,23,42,0.06)] hover:border-[#087BFF]/40 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] transition-all duration-200 flex flex-col justify-between group">
-                <div className="space-y-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-[#00E5E5]/10 border border-[#00E5E5]/20 text-[#087BFF] flex items-center justify-center shrink-0">
-                    <Flame className="w-5 h-5" />
-                  </div>
-                  <h4 className="text-lg font-semibold text-[#F5F5F7] group-hover:text-[#087BFF] transition-colors tracking-tight">
-                    Thermal &amp; Process Heating
-                  </h4>
-                  <p className="text-[14.5px] text-[#C2C6D0] leading-relaxed font-normal">
-                    Direct connection to existing Autonics PID panels with live overcurrent protection on every heating blanket.
-                  </p>
-                </div>
-                <div className="mt-5 pt-4 border-t border-[#292D36]">
-                  <a
-                    href="/industries/"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('/industries/');
-                    }}
-                    className="text-xs font-semibold text-[#00E5E5] hover:underline inline-flex items-center"
-                  >
-                    <span>Learn More</span>
-                    <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                  </a>
-                </div>
-              </div>
+                    <h3 className="mt-5 text-[17px] font-bold tracking-tight leading-snug text-[#0F172A] group-hover:text-[#0F172A] transition-colors duration-200">
+                      {sector.title}
+                    </h3>
 
-              <div className="bg-[#0B101B] rounded-2xl p-6 sm:p-7 border border-[#292D36] shadow-[0_4px_24px_rgba(15,23,42,0.06)] hover:border-[#A855F7]/40 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] transition-all duration-200 flex flex-col justify-between group">
-                <div className="space-y-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-[#00E5E5]/10 border border-[#00E5E5]/20 text-[#A855F7] flex items-center justify-center shrink-0">
-                    <ShieldAlert className="w-5 h-5" />
-                  </div>
-                  <h4 className="text-lg font-semibold text-[#F5F5F7] group-hover:text-[#A855F7] transition-colors tracking-tight">
-                    Plant Safety &amp; Egress
-                  </h4>
-                  <p className="text-[14.5px] text-[#C2C6D0] leading-relaxed font-normal">
-                    Centralized fire-alarm siren staging, automated ventilation cutoffs, and fail-safe emergency door release.
-                  </p>
-                </div>
-                <div className="mt-5 pt-4 border-t border-[#292D36]">
-                  <a
-                    href="/industries/"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('/industries/');
-                    }}
-                    className="text-xs font-semibold text-[#00E5E5] hover:underline inline-flex items-center"
-                  >
-                    <span>Learn More</span>
-                    <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                  </a>
-                </div>
-              </div>
+                    <span
+                      className={`mt-2.5 mb-3 block w-9 h-[2.5px] rounded-full transition-colors duration-200 ${sector.dividerClass}`}
+                      aria-hidden="true"
+                    />
 
-              <div className="bg-[#0B101B] rounded-2xl p-6 sm:p-7 border border-[#292D36] shadow-[0_4px_24px_rgba(15,23,42,0.06)] hover:border-[#00E5E5]/40 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(15,23,42,0.09)] transition-all duration-200 flex flex-col justify-between group">
-                <div className="space-y-3.5">
-                  <div className="w-11 h-11 rounded-xl bg-[#00E5E5]/10 border border-[#00E5E5]/20 text-[#00E5E5] flex items-center justify-center shrink-0">
-                    <Factory className="w-5 h-5" />
-                  </div>
-                  <h4 className="text-lg font-semibold text-[#F5F5F7] group-hover:text-[#00E5E5] transition-colors tracking-tight">
-                    Discrete Manufacturing
-                  </h4>
-                  <p className="text-[14.5px] text-[#C2C6D0] leading-relaxed font-normal">
-                    Tool calibration tracking, batch traceability, energy submetering, and loading-bay camera analytics.
-                  </p>
-                </div>
-                <div className="mt-5 pt-4 border-t border-[#292D36]">
-                  <a
-                    href="/industries/"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('/industries/');
-                    }}
-                    className="text-xs font-semibold text-[#00E5E5] hover:underline inline-flex items-center"
-                  >
-                    <span>Learn More</span>
-                    <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                  </a>
-                </div>
-              </div>
+                    <p className="text-[14.5px] text-[#64748B] leading-relaxed font-normal">
+                      {sector.description}
+                    </p>
+                  </motion.a>
+                );
+              })}
             </div>
           </section>
         );
 
       case 5:
         return (
-          <section className="bg-[#080D18] border-y border-[#292D36] py-10 sm:py-14 w-full">
-            <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-              <SectionHeading
-                kicker="The Operational Journey"
-                title="How We Work"
-                description="A clear four-step process that connects your shop-floor machines to live dashboards and audit reports."
-                align="center"
-              />
+          <section className="bg-[#080D18] border-y border-[#292D36] py-12 sm:py-16 w-full">
+            <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+              <motion.div
+                initial={shouldReduceMotion ? false : 'hidden'}
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.25 }}
+                variants={HOW_WE_WORK_HEADING_VARIANTS}
+              >
+                <SectionHeading
+                  kicker="The Operational Journey"
+                  title="How We Work"
+                  description="A clear four-step process that connects your shop-floor machines to live dashboards and audit reports."
+                  align="center"
+                />
+              </motion.div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div className="bg-[#0B101B] rounded-xl p-6 border border-[#292D36] shadow-sm hover:border-[#00E5E5]/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between group">
-                  <div>
-                    <span className="text-xs font-mono font-medium text-[#00E5E5] bg-[#00E5E5]/10 px-2.5 py-1 rounded-md border border-[#00E5E5]/20 inline-block mb-3">
-                      Stage 01
-                    </span>
-                    <h3 className="text-lg font-semibold text-[#F5F5F7] group-hover:text-[#00E5E5] transition-colors mb-2 tracking-tight">
-                      Understand Operation
-                    </h3>
-                    <p className="text-sm text-[#C2C6D0] leading-relaxed font-normal">
-                      Map your process requirements, field sensors, and machine panels across the plant floor.
-                    </p>
-                  </div>
+              <div className="relative">
+                {/* Desktop: Continuous Horizontal Connecting Line (spans exact centers of markers 01 to 04) */}
+                <div
+                  className="hidden lg:block absolute top-7 left-[12.5%] right-[12.5%] h-[2px] bg-[#CBD5E1]/70 rounded-full overflow-hidden z-0 pointer-events-none"
+                  aria-hidden="true"
+                >
+                  <motion.div
+                    className="h-full w-full bg-gradient-to-r from-[#F97316] via-[#FB923C] to-[#F97316]/80 origin-left"
+                    initial={shouldReduceMotion ? false : { scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.95, delay: 0.15, ease: AERO_EASE }}
+                  />
                 </div>
 
-                <div className="bg-[#0B101B] rounded-xl p-6 border border-[#292D36] shadow-sm hover:border-[#087BFF]/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between group">
-                  <div>
-                    <span className="text-xs font-mono font-medium text-[#087BFF] bg-[#087BFF]/10 px-2.5 py-1 rounded-md border border-[#087BFF]/20 inline-block mb-3">
-                      Stage 02
-                    </span>
-                    <h3 className="text-lg font-semibold text-[#F5F5F7] group-hover:text-[#087BFF] transition-colors mb-2 tracking-tight">
-                      Connect Equipment
-                    </h3>
-                    <p className="text-sm text-[#C2C6D0] leading-relaxed font-normal">
-                      Install plug-in RS485 edge nodes and sensors directly onto existing panels with zero rewiring.
-                    </p>
-                  </div>
-                </div>
+                {/* Connected Workflow Nodes: Horizontal on Desktop, Vertical on Mobile */}
+                <ol className="grid grid-cols-1 lg:grid-cols-4 lg:gap-0">
+                  {HOW_WE_WORK_STAGES.map((stage, idx) => {
+                    const Icon = stage.icon;
+                    const isLast = idx === HOW_WE_WORK_STAGES.length - 1;
+                    const nodeDelay = 0.12 + idx * 0.22;
 
-                <div className="bg-[#0B101B] rounded-xl p-6 border border-[#292D36] shadow-sm hover:border-[#A855F7]/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between group">
-                  <div>
-                    <span className="text-xs font-mono font-medium text-[#A855F7] bg-[#A855F7]/10 px-2.5 py-1 rounded-md border border-[#A855F7]/20 inline-block mb-3">
-                      Stage 03
-                    </span>
-                    <h3 className="text-lg font-semibold text-[#F5F5F7] group-hover:text-[#A855F7] transition-colors mb-2 tracking-tight">
-                      Monitor &amp; Manage
-                    </h3>
-                    <p className="text-sm text-[#C2C6D0] leading-relaxed font-normal">
-                      View live data from any plant browser, lock SOP recipes, and control connected equipment locally.
-                    </p>
-                  </div>
-                </div>
+                    return (
+                      <li
+                        key={stage.number}
+                        className={`relative flex flex-row items-start gap-5 lg:flex-col lg:items-center lg:text-center lg:px-5 ${
+                          isLast ? 'pb-0' : 'pb-9 lg:pb-0'
+                        }`}
+                      >
+                        {/* Mobile: Vertical Connecting Line Segment between current and next marker */}
+                        {!isLast && (
+                          <div
+                            className="lg:hidden absolute left-[27px] top-7 -bottom-7 w-[2px] bg-[#CBD5E1]/70 overflow-hidden z-0 pointer-events-none"
+                            aria-hidden="true"
+                          >
+                            <motion.div
+                              className="w-full h-full bg-gradient-to-b from-[#F97316] to-[#FB923C]/80 origin-top"
+                              initial={shouldReduceMotion ? false : { scaleY: 0 }}
+                              whileInView={{ scaleY: 1 }}
+                              viewport={{ once: true, amount: 0.2 }}
+                              transition={{
+                                duration: 0.4,
+                                delay: nodeDelay + 0.08,
+                                ease: AERO_EASE,
+                              }}
+                            />
+                          </div>
+                        )}
 
-                <div className="bg-[#0B101B] rounded-xl p-6 border border-[#292D36] shadow-sm hover:border-[#00E5E5]/40 hover:shadow-md transition-all duration-200 flex flex-col justify-between group">
-                  <div>
-                    <span className="text-xs font-mono font-medium text-[#00E5E5] bg-[#00E5E5]/10 px-2.5 py-1 rounded-md border border-[#00E5E5]/20 inline-block mb-3">
-                      Stage 04
-                    </span>
-                    <h3 className="text-lg font-semibold text-[#F5F5F7] group-hover:text-[#00E5E5] transition-colors mb-2 tracking-tight">
-                      Act on Information
-                    </h3>
-                    <p className="text-sm text-[#C2C6D0] leading-relaxed font-normal">
-                      Export clear PDF and Excel batch reports, quality certificates, and full audit logs in one click.
-                    </p>
-                  </div>
-                </div>
+                        <motion.div
+                          className="relative z-10 flex flex-row items-start gap-5 lg:flex-col lg:items-center lg:gap-0 group w-full"
+                          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, amount: 0.2 }}
+                          transition={{
+                            duration: 0.55,
+                            delay: nodeDelay,
+                            ease: AERO_EASE,
+                          }}
+                        >
+                          {/* Circular Icon + Number Marker */}
+                          <div className="relative shrink-0">
+                            <div
+                              className={`w-14 h-14 rounded-full bg-white border-2 ${stage.ringClass} shadow-[0_6px_18px_rgba(15,23,42,0.08)] flex items-center justify-center transition-transform duration-300 group-hover:scale-105`}
+                            >
+                              <Icon className={`w-5 h-5 ${stage.iconClass}`} />
+                            </div>
+                            <span
+                              className={`absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full ${stage.badgeBgClass} text-[#FFFFFF] text-[10px] font-mono font-bold flex items-center justify-center shadow-sm ring-2 ring-[#EDF3F5]`}
+                            >
+                              {stage.number}
+                            </span>
+                          </div>
+
+                          {/* Heading & Description Underneath Marker (beside on mobile) */}
+                          <div className="pt-0.5 lg:pt-0 lg:mt-6">
+                            <h3 className="text-base sm:text-[17px] font-semibold tracking-tight text-[#0F172A]">
+                              {stage.number} — {stage.title}
+                            </h3>
+                            <p className="mt-2 text-sm text-[#475569] leading-relaxed lg:max-w-[260px] lg:mx-auto">
+                              {stage.description}
+                            </p>
+                          </div>
+                        </motion.div>
+                      </li>
+                    );
+                  })}
+                </ol>
               </div>
             </div>
           </section>
@@ -824,31 +798,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       Whether you need to retrofit composite mould heating, connect factory telemetry, or pilot a localized software platform, our engineering team in Vadodara is ready to help.
                     </p>
 
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-3">
+                    <div className="flex justify-center pt-3">
                       <a
                         href="/contact/"
                         onClick={(e) => {
                           e.preventDefault();
                           onNavigate('/contact/');
                         }}
-                        className="group relative inline-flex items-center justify-center p-[1px] rounded-full overflow-hidden transition-all duration-300 shadow-sm hover:shadow-[#00E5E5]/20"
+                        className="group inline-flex items-center justify-center w-full sm:w-auto px-8 py-3.5 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-[#FFFFFF] text-xs font-semibold uppercase tracking-wider shadow-sm hover:shadow-md transition-all duration-200"
                       >
-                        <span className="absolute inset-0 bg-gradient-to-r from-[#00E5E5] via-[#087BFF] to-[#A855F7]" />
-                        <span className="relative flex items-center justify-center px-8 py-3 rounded-full bg-[#050505] group-hover:bg-[#050505]/70 text-xs font-medium uppercase tracking-wider text-white transition-colors duration-200">
-                          <span>Request a Quote</span>
-                          <ArrowRight className="w-3.5 h-3.5 ml-2 text-[#00E5E5] group-hover:translate-x-1 transition-transform" />
-                        </span>
-                      </a>
-
-                      <a
-                        href="/contact/"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onNavigate('/contact/');
-                        }}
-                        className="inline-flex items-center justify-center px-7 py-3 text-xs font-medium uppercase tracking-wider text-[#C2C6D0] hover:text-white bg-[#050505] hover:bg-[#111A2E] border border-[#41434A] rounded-full transition-colors"
-                      >
-                        <span>Talk to Our Team</span>
+                        <span>TALK TO OUR TEAM</span>
+                        <ArrowRight className="w-3.5 h-3.5 ml-2 group-hover:translate-x-1 transition-transform" />
                       </a>
                     </div>
                   </div>
@@ -865,63 +825,18 @@ export function HomePage({ onNavigate }: HomePageProps) {
     }
   };
 
-  // Render 9 visual slides: 1 clone before, 7 real slides, 1 clone after
-  const visualSlides = [
-    { id: 'clone-last', realIndex: 6, isClone: true },
-    { id: 'slide-0', realIndex: 0, isClone: false },
-    { id: 'slide-1', realIndex: 1, isClone: false },
-    { id: 'slide-2', realIndex: 2, isClone: false },
-    { id: 'slide-3', realIndex: 3, isClone: false },
-    { id: 'slide-4', realIndex: 4, isClone: false },
-    { id: 'slide-5', realIndex: 5, isClone: false },
-    { id: 'slide-6', realIndex: 6, isClone: false },
-    { id: 'clone-first', realIndex: 0, isClone: true },
-  ];
-
   return (
-    <div
-      ref={containerRef}
-      className="relative w-full h-full overflow-hidden bg-[#050505] text-[#F5F5F7] select-none-when-navigating"
-    >
-      {/* =========================================================================
-          HORIZONTAL PRESENTATION SLIDER TRACK (Continuous Infinite Loop)
-          Translates horizontally along X-axis: transform: translate3d(-X%, 0, 0)
-          ========================================================================= */}
-      <div
-        ref={trackRef}
-        onTransitionEnd={handleTransitionEnd}
-        className="w-full h-full flex flex-row"
-        style={{
-          transform: `translate3d(-${currentIndex * 100}%, 0, 0)`,
-          transition:
-            isTransitioning && !prefersReducedMotion
-              ? 'transform 700ms cubic-bezier(0.25, 1, 0.5, 1)'
-              : 'none',
-        }}
-      >
-        {visualSlides.map((item, visualIndex) => (
-          <div
-            key={item.id}
-            ref={(el) => {
-              slideRefs.current[visualIndex] = el;
-            }}
-            onClick={handleSlideClick}
-            className="w-full min-w-full max-w-full h-full min-h-full max-h-full flex-shrink-0 overflow-y-auto overflow-x-hidden"
-            style={{ scrollbarWidth: 'thin' }}
-            aria-hidden={item.isClone}
-          >
-            {item.realIndex === 6 ? (
-              <div className="w-full min-h-full flex flex-col justify-start">
-                {renderSlideContent(item.realIndex)}
-              </div>
-            ) : (
-              <div className="min-h-full flex flex-col justify-start sm:justify-center py-6 sm:py-10">
-                {renderSlideContent(item.realIndex)}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
+    <div className="relative w-full bg-[#050505] text-[#F5F5F7]">
+      {Array.from({ length: 7 }, (_, realIndex) => (
+        <div
+          key={realIndex}
+          className={`w-full min-h-[calc(100vh-64px)] min-h-[calc(100dvh-64px)] flex flex-col justify-center py-6 sm:py-10 ${
+            realIndex === 0 ? 'home-hero-background' : ''
+          }`}
+        >
+          {renderSlideContent(realIndex)}
+        </div>
+      ))}
     </div>
   );
 }

@@ -14,10 +14,13 @@ export interface ProductFamily {
   name: string;
   slug: string;
   category: string;
+  model?: string;
   badge?: string;
   tagline: string;
   shortDescription: string;
   longDescription: string;
+  imageUrl?: string;
+  imageAlt?: string;
   brochureUrl?: string;
   brochureLabel?: string;
   publicationStatus: 'published' | 'development' | 'archived';
@@ -47,13 +50,13 @@ export interface ProductFamily {
 }
 
 export const DCN_HEAT_CONTROLLER: ProductFamily = {
-  name: "DCN & Heat Controller",
-  slug: "dcn-heat-controller",
+  name: "DCN & Process Controller",
+  slug: "dcn-process-controller",
   category: "Industrial IoT & Process Automation",
   badge: "Industrial Hardware",
   tagline: "Industrial IoT Blade Heating Monitoring & Control System",
   shortDescription: "An industrial data collection and heating-control system designed for supported blade-heating applications.",
-  longDescription: "The Emertech DCN & Heat Controller is an industrial monitoring and automation solution engineered specifically for wind turbine blade heating moulds and precision composite thermal processing. It seamlessly connects shop-floor PID temperature controllers to a localized industrial edge infrastructure—delivering real-time multi-zone temperature tracking, standard operating procedure (SOP) locked profiles, automated overheat current protection, and audit-ready batch inspection certificates without rewiring existing PID panels.",
+  longDescription: "The Emertech DCN & Process Controller is an industrial monitoring and automation solution engineered specifically for wind turbine blade heating moulds and precision composite thermal processing. It seamlessly connects shop-floor PID temperature controllers to a localized industrial edge infrastructure—delivering real-time multi-zone temperature tracking, standard operating procedure (SOP) locked profiles, automated overheat current protection, and audit-ready batch inspection certificates without rewiring existing PID panels.",
   brochureUrl: "/assets/aistudio/Emertech_Brochure_881bad62.pdf",
   brochureLabel: "Download Fluxora Technical Brochure (PDF)",
   publicationStatus: "published",
@@ -201,7 +204,54 @@ export const DCN_HEAT_CONTROLLER: ProductFamily = {
   ]
 };
 
-export const HARDWARE_PRODUCTS: ProductFamily[] = [DCN_HEAT_CONTROLLER];
+export const WIRELESS_DATA_GATEWAY: ProductFamily = {
+  name: "Wireless Data Gateway",
+  slug: "wireless-data-gateway",
+  category: "Industrial IoT",
+  model: "DCN Series",
+  badge: "DCN Series",
+  tagline: "Industrial IoT · DCN Series",
+  shortDescription: "Collect data from industrial field devices and securely deliver it to your cloud or SCADA platform.",
+  longDescription: "The Emertech DCN Wireless Data Gateway connects energy meters, PLCs, sensors and switches to cloud or SCADA platforms. It collects industrial field data through multiple communication interfaces, stores readings locally and securely transmits them to your monitoring platform.",
+  imageUrl: "/assets/industrial-iot-factory-background.png",
+  imageAlt: "Emertech Wireless Data Gateway – DCN Series mounted on an industrial DIN rail",
+  publicationStatus: "published",
+  heroHighlights: [
+    "Wi-Fi standard, optional GPRS, Ethernet and BLE 5.0",
+    "Up to 4 RS-485 ports, 1 RS-232 port and 16 digital I/O",
+    "64 GB industrial-grade local storage with TLS and AES-256"
+  ],
+  features: [
+    {
+      title: "Wireless Connectivity",
+      description: "Wi-Fi standard, optional GPRS, Ethernet and BLE 5.0."
+    },
+    {
+      title: "Industrial Interfaces",
+      description: "Up to 4 RS-485 ports, 1 RS-232 port and 16 digital I/O."
+    },
+    {
+      title: "Local Data Storage",
+      description: "64 GB industrial-grade storage for data retention during network outages."
+    },
+    {
+      title: "Secure Communication",
+      description: "TLS, AES-256 encryption and secure boot."
+    },
+    {
+      title: "Protocol Support",
+      description: "Modbus, PROFIBUS, MQTT(S), HTTP(S) and UDP."
+    },
+    {
+      title: "Remote Firmware Updates",
+      description: "Firmware updates over the air (FOTA)."
+    }
+  ],
+  specifications: [],
+  applications: []
+};
+
+export const HARDWARE_PRODUCTS: ProductFamily[] = [DCN_HEAT_CONTROLLER, WIRELESS_DATA_GATEWAY];
 
 // Alias for backwards compatibility
 export const PRODUCTS = HARDWARE_PRODUCTS;

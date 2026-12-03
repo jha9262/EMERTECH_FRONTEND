@@ -8,7 +8,7 @@ interface ContactFormProps {
   initialProduct?: string;
 }
 
-export function ContactForm({ initialProduct = 'DCN & Heat Controller' }: ContactFormProps) {
+export function ContactForm({ initialProduct = 'DCN & Process Controller' }: ContactFormProps) {
   const [formValues, setFormValues] = useState<ContactFormValues>({
     fullName: '',
     email: '',
@@ -384,7 +384,7 @@ export function ContactForm({ initialProduct = 'DCN & Heat Controller' }: Contac
                 onChange={handleChange}
                 className="w-full px-3.5 py-2 text-sm bg-[#050505] text-[#F5F5F7] border border-[#41434A] rounded-lg focus:outline-none focus:border-[#00E5E5] focus:ring-1 focus:ring-[#00E5E5]"
               >
-                <option value="DCN & Heat Controller">DCN &amp; Heat Controller</option>
+                <option value="DCN & Process Controller">DCN &amp; Process Controller</option>
                 <option value="Fluxora">Fluxora (Blade Heating System)</option>
                 <option value="Equipoise">Equipoise (Blade Balancing)</option>
                 <option value="Smolder">Smolder (Fire &amp; Siren Control)</option>

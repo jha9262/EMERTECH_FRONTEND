@@ -111,7 +111,7 @@ export const SOFTWARE_PRODUCTS: SoftwareProduct[] = [
       { label: "PID Compatibility", value: "Autonics TK4S, delta, and standard Modbus RTU controllers" }
     ],
     relatedProducts: [
-      { name: "DCN & Heat Controller", route: "/hardware/dcn-heat-controller/", type: "hardware", purpose: "Edge Hardware & Industrial Heating Controller" },
+      { name: "DCN & Process Controller", route: "/hardware/dcn-process-controller/", type: "hardware", purpose: "Edge Hardware & Industrial Heating Controller" },
       { name: "Equipoise", route: "/software/equipoise/", type: "software", purpose: "Blade Weight & Moment Balancing Software" },
       { name: "Clime", route: "/software/clime/", type: "software", purpose: "Energy Monitoring Solutions" }
     ],
@@ -185,7 +185,7 @@ export const SOFTWARE_PRODUCTS: SoftwareProduct[] = [
       { label: "Balancing Modes & Traceability", value: "Range Balancing (6-step single blade) & Set Balancing (3-blade group), role-based user rights" }
     ],
     relatedProducts: [
-      { name: "DCN & Heat Controller", route: "/hardware/dcn-heat-controller/", type: "hardware", purpose: "Data Collector Node (DCN) & Local SBC Server Platform" },
+      { name: "DCN & Process Controller", route: "/hardware/dcn-process-controller/", type: "hardware", purpose: "Data Collector Node (DCN) & Local SBC Server Platform" },
       { name: "Fluxora", route: "/software/fluxora/", type: "software", purpose: "Industrial IoT Blade Heating System" },
       { name: "Foundry", route: "/software/foundry/", type: "software", purpose: "Production ERP" }
     ],
@@ -409,7 +409,7 @@ export const SOFTWARE_PRODUCTS: SoftwareProduct[] = [
     relatedProducts: [
       { name: "Fluxora", route: "/software/fluxora/", type: "software", purpose: "Industrial IoT Blade Heating System" },
       { name: "Foundry", route: "/software/foundry/", type: "software", purpose: "Production ERP" },
-      { name: "DCN & Heat Controller", route: "/hardware/dcn-heat-controller/", type: "hardware", purpose: "Edge Hardware & Industrial Heating Controller" }
+      { name: "DCN & Process Controller", route: "/hardware/dcn-process-controller/", type: "hardware", purpose: "Edge Hardware & Industrial Heating Controller" }
     ],
     brochureReference: "Emertech Industrial Solutions Portfolio"
   },

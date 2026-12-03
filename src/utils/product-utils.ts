@@ -29,7 +29,8 @@ export function getAllProducts(): ProductFamily[] {
 export function getHardwareBySlug(slug: string): ProductFamily | undefined {
   if (!slug) return undefined;
   const cleanSlug = slug.replace(/^\/|\/$/g, '').replace(/^(hardware|products)\//, '');
-  return HARDWARE_PRODUCTS.find((p) => p.slug === cleanSlug);
+  const canonicalSlug = cleanSlug === 'dcn-heat-controller' ? 'dcn-process-controller' : cleanSlug;
+  return HARDWARE_PRODUCTS.find((p) => p.slug === canonicalSlug);
 }
 
 // Alias for compatibility

@@ -307,10 +307,10 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             </a>
 
             <a
-              href="/hardware/dcn-heat-controller/"
+              href="/hardware/dcn-process-controller/"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('/hardware/dcn-heat-controller/');
+                onNavigate('/hardware/dcn-process-controller/');
               }}
               className="inline-flex items-center justify-center px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-[#F5F5F7] hover:text-[#00E5E5] bg-[#050505] hover:bg-[#080D18] border border-[#41434A] rounded-lg transition-colors"
             >

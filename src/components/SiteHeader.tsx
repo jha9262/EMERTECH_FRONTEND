@@ -87,7 +87,7 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
     !currentPath.startsWith('/contact');
 
   return (
-    <header 
+    <header CZXCX
       ref={headerRef}
       className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm transition-all duration-200"
       onMouseLeave={handleMenuMouseLeave}
@@ -142,9 +142,8 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
                 type="button"
                 onClick={() => setActiveMegaMenu(activeMegaMenu === 'products' ? null : 'products')}
                 onMouseEnter={() => handleMenuMouseEnter('products')}
-                className={`nav-link flex items-center gap-1 whitespace-nowrap cursor-pointer focus:outline-none ${
-                  isProductsActive || activeMegaMenu === 'products' ? 'active' : ''
-                }`}
+                className={`nav-link flex items-center gap-1 whitespace-nowrap cursor-pointer focus:outline-none ${isProductsActive || activeMegaMenu === 'products' ? 'active' : ''
+                  }`}
                 aria-expanded={activeMegaMenu === 'products'}
                 aria-haspopup="true"
               >
@@ -159,9 +158,8 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
                 type="button"
                 onClick={() => setActiveMegaMenu(activeMegaMenu === 'services' ? null : 'services')}
                 onMouseEnter={() => handleMenuMouseEnter('services')}
-                className={`nav-link flex items-center gap-1 whitespace-nowrap cursor-pointer focus:outline-none ${
-                  isCurrent('/services') || activeMegaMenu === 'services' ? 'active' : ''
-                }`}
+                className={`nav-link flex items-center gap-1 whitespace-nowrap cursor-pointer focus:outline-none ${isCurrent('/services') || activeMegaMenu === 'services' ? 'active' : ''
+                  }`}
                 aria-expanded={activeMegaMenu === 'services'}
                 aria-haspopup="true"
               >
@@ -176,9 +174,8 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
                 type="button"
                 onClick={() => setActiveMegaMenu(activeMegaMenu === 'solutions' ? null : 'solutions')}
                 onMouseEnter={() => handleMenuMouseEnter('solutions')}
-                className={`nav-link flex items-center gap-1 whitespace-nowrap cursor-pointer focus:outline-none ${
-                  isCurrent('/solutions') || activeMegaMenu === 'solutions' ? 'active' : ''
-                }`}
+                className={`nav-link flex items-center gap-1 whitespace-nowrap cursor-pointer focus:outline-none ${isCurrent('/solutions') || activeMegaMenu === 'solutions' ? 'active' : ''
+                  }`}
                 aria-expanded={activeMegaMenu === 'solutions'}
                 aria-haspopup="true"
               >
@@ -203,9 +200,8 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
                 type="button"
                 onClick={() => setActiveMegaMenu(activeMegaMenu === 'industries' ? null : 'industries')}
                 onMouseEnter={() => handleMenuMouseEnter('industries')}
-                className={`nav-link flex items-center gap-1 whitespace-nowrap cursor-pointer focus:outline-none ${
-                  isCurrent('/industries') || activeMegaMenu === 'industries' ? 'active' : ''
-                }`}
+                className={`nav-link flex items-center gap-1 whitespace-nowrap cursor-pointer focus:outline-none ${isCurrent('/industries') || activeMegaMenu === 'industries' ? 'active' : ''
+                  }`}
                 aria-expanded={activeMegaMenu === 'industries'}
                 aria-haspopup="true"
               >
@@ -234,23 +230,12 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
               Contact
             </a>
           </nav>
-
-          {/* Right side actions: Primary CTA */}
-          <div className="flex items-center gap-3 shrink-0">
-            <a
-              href="/demo/"
-              onClick={(e) => handleLinkClick(e, '/demo/')}
-              className="nav-cta hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-[#F97316] hover:bg-[#ea580c] text-white text-sm font-medium rounded-lg transition shadow-sm whitespace-nowrap"
-            >
-              Request Demo
-            </a>
-          </div>
         </div>
       </div>
 
       {/* Full-Width Reusable Mega Menu Component */}
-      <MegaMenu 
-        activeMenu={activeMegaMenu} 
+      <MegaMenu
+        activeMenu={activeMegaMenu}
         onMouseEnter={() => {
           if (menuTimeoutRef.current) {
             clearTimeout(menuTimeoutRef.current);
@@ -258,7 +243,7 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
           }
         }}
         onMouseLeave={handleMenuMouseLeave}
-        onClose={() => setActiveMegaMenu(null)} 
+        onClose={() => setActiveMegaMenu(null)}
         onNavigate={(path) => {
           setActiveMegaMenu(null);
           setMobileMenuOpen(false);
@@ -278,9 +263,8 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
             <a
               href="/"
               onClick={(e) => handleLinkClick(e, '/')}
-              className={`block px-3 py-2 rounded-md text-sm font-medium ${
-                isCurrent('/') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-              }`}
+              className={`block px-3 py-2 rounded-md text-sm font-medium ${isCurrent('/') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
+                }`}
             >
               Home
             </a>
@@ -292,11 +276,25 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
               </div>
               <div className="pl-4 space-y-1.5 border-l border-[#292D36] ml-3 mt-1">
                 <a
-                  href="/hardware/dcn-heat-controller/"
-                  onClick={(e) => handleLinkClick(e, '/hardware/dcn-heat-controller/')}
+                  href="/hardware/dcn-process-controller/"
+                  onClick={(e) => handleLinkClick(e, '/hardware/dcn-process-controller/')}
                   className="block px-2 py-1 text-xs text-[#C2C6D0] hover:text-[#00E5E5]"
                 >
-                  · DCN &amp; Heat Controller
+                  · DCN &amp; Process Controller
+                </a>
+                <a
+                  href="/hardware/central-server/"
+                  onClick={(e) => handleLinkClick(e, '/hardware/central-server/')}
+                  className="block px-2 py-1 text-xs text-[#C2C6D0] hover:text-[#00E5E5]"
+                >
+                  · Central Server
+                </a>
+                <a
+                  href="/hardware/wireless-data-gateway/"
+                  onClick={(e) => handleLinkClick(e, '/hardware/wireless-data-gateway/')}
+                  className="block px-2 py-1 text-xs text-[#C2C6D0] hover:text-[#00E5E5]"
+                >
+                  · Wireless Data Gateway
                 </a>
                 <a
                   href="/hardware/specification/"
@@ -326,9 +324,8 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
             <a
               href="/services/"
               onClick={(e) => handleLinkClick(e, '/services/')}
-              className={`block px-3 py-2 rounded-md text-sm font-medium ${
-                isCurrent('/services') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-              }`}
+              className={`block px-3 py-2 rounded-md text-sm font-medium ${isCurrent('/services') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
+                }`}
             >
               Services
             </a>
@@ -337,9 +334,8 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
             <a
               href="/solutions/"
               onClick={(e) => handleLinkClick(e, '/solutions/')}
-              className={`block px-3 py-2 rounded-md text-sm font-medium ${
-                isCurrent('/solutions') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-              }`}
+              className={`block px-3 py-2 rounded-md text-sm font-medium ${isCurrent('/solutions') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
+                }`}
             >
               Solutions
             </a>
@@ -348,9 +344,8 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
             <a
               href="/demo/"
               onClick={(e) => handleLinkClick(e, '/demo/')}
-              className={`block px-3 py-2 rounded-md text-sm font-medium ${
-                isCurrent('/demo') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-              }`}
+              className={`block px-3 py-2 rounded-md text-sm font-medium ${isCurrent('/demo') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
+                }`}
             >
               Demo
             </a>
@@ -359,9 +354,8 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
             <a
               href="/industries/"
               onClick={(e) => handleLinkClick(e, '/industries/')}
-              className={`block px-3 py-2 rounded-md text-sm font-medium ${
-                isCurrent('/industries') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-              }`}
+              className={`block px-3 py-2 rounded-md text-sm font-medium ${isCurrent('/industries') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
+                }`}
             >
               Industries
             </a>
@@ -370,9 +364,8 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
             <a
               href="/about/"
               onClick={(e) => handleLinkClick(e, '/about/')}
-              className={`block px-3 py-2 rounded-md text-sm font-medium ${
-                isCurrent('/about') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-              }`}
+              className={`block px-3 py-2 rounded-md text-sm font-medium ${isCurrent('/about') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
+                }`}
             >
               About Us
             </a>
@@ -381,9 +374,8 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
             <a
               href="/contact/"
               onClick={(e) => handleLinkClick(e, '/contact/')}
-              className={`block px-3 py-2 rounded-md text-sm font-medium ${
-                isCurrent('/contact') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-              }`}
+              className={`block px-3 py-2 rounded-md text-sm font-medium ${isCurrent('/contact') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
+                }`}
             >
               Contact
             </a>

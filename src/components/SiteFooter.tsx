@@ -73,20 +73,20 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
                 <ul className="space-y-2">
                   <li>
                     <a
-                      href="/hardware/dcn-heat-controller/"
-                      onClick={(e) => handleLinkClick(e, '/hardware/dcn-heat-controller/')}
+                      href="/hardware/dcn-process-controller/"
+                      onClick={(e) => handleLinkClick(e, '/hardware/dcn-process-controller/')}
                       className="text-[#C2C6D0] hover:text-[#00E5E5] transition-colors"
                     >
-                      DCN &amp; Heat Controller
+                      DCN &amp; Process Controller
                     </a>
                   </li>
                   <li>
                     <a
-                      href="/hardware/specification/"
-                      onClick={(e) => handleLinkClick(e, '/hardware/specification/')}
-                      className="text-[#969DAA] hover:text-[#00E5E5] transition-colors"
+                      href="/hardware/wireless-data-gateway/"
+                      onClick={(e) => handleLinkClick(e, '/hardware/wireless-data-gateway/')}
+                      className="text-[#C2C6D0] hover:text-[#00E5E5] transition-colors"
                     >
-                      Datasheet &amp; Specs
+                      Wireless Data Gateway
                     </a>
                   </li>
                 </ul>
@@ -249,8 +249,8 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
           </div>
           <div className="flex items-center space-x-6 text-[11px]">
             <a
-              href="/hardware/dcn-heat-controller/"
-              onClick={(e) => handleLinkClick(e, '/hardware/dcn-heat-controller/')}
+              href="/hardware/dcn-process-controller/"
+              onClick={(e) => handleLinkClick(e, '/hardware/dcn-process-controller/')}
               className="hover:text-[#00E5E5] transition-colors"
             >
               Hardware Specification

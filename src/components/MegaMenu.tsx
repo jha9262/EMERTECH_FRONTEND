@@ -35,8 +35,9 @@ const MEGA_MENUS_DATA: Record<Exclude<MegaMenuType, null>, MenuData> = {
         {
           category: 'Hardware Products',
           items: [
-            { label: 'DCN & Heat Controller', route: '/hardware/dcn-heat-controller/' },
+            { label: 'DCN & Process Controller', route: '/hardware/dcn-process-controller/' },
             { label: 'Central Server', route: '/hardware/central-server/' },
+            { label: 'Wireless Data Gateway', route: '/hardware/wireless-data-gateway/' },
           ],
         },
       ],
@@ -118,7 +119,7 @@ const MEGA_MENUS_DATA: Record<Exclude<MegaMenuType, null>, MenuData> = {
           category: 'Heating & Process Control',
           items: [
             { label: 'Blade Heating & Thermal Uniformity (Fluxora)', route: '/solutions/fluxora/' },
-            { label: 'PID Multi-Zone Relay Control', route: '/hardware/dcn-heat-controller/' },
+            { label: 'PID Multi-Zone Relay Control', route: '/hardware/dcn-process-controller/' },
           ],
         },
         {
@@ -168,7 +169,7 @@ const MEGA_MENUS_DATA: Record<Exclude<MegaMenuType, null>, MenuData> = {
         {
           category: 'Thermal & Process Heating',
           items: [
-            { label: 'Autonics PID Telemetry Tap-In', route: '/hardware/dcn-heat-controller/' },
+            { label: 'Autonics PID Telemetry Tap-In', route: '/hardware/dcn-process-controller/' },
             { label: 'Heating Blanket Relay Control', route: '/hardware/specification/' },
           ],
         },

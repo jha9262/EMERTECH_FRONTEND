@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
 
 interface HeroSectionProps {
@@ -44,7 +44,7 @@ const SLIDES: SlideData[] = [
     ],
     cta: {
       label: 'Explore Products',
-      path: '/hardware/',
+      path: '/products/',
     },
   },
   {
@@ -94,10 +94,7 @@ const SLIDES: SlideData[] = [
 ];
 
 export function HeroSection({ onNavigate }: HeroSectionProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Respect reduced-motion accessibility preference
   useEffect(() => {
@@ -110,35 +107,13 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
     return () => mediaQuery.removeEventListener('change', handler);
   }, []);
 
-  const handleNext = useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % SLIDES.length);
-  }, []);
-
-  // Automatically advance every 5.5 seconds (pause on hover or reduced motion)
-  useEffect(() => {
-    if (isPaused || prefersReducedMotion) {
-      if (timerRef.current) clearInterval(timerRef.current);
-      return;
-    }
-
-    timerRef.current = setInterval(() => {
-      handleNext();
-    }, 5500);
-
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [isPaused, prefersReducedMotion, handleNext]);
-
+  const activeIndex = 0;
   const activeSlide = SLIDES[activeIndex];
 
   return (
     <section
       className="relative bg-[#020610] text-[#F5F5F7] overflow-hidden py-12 sm:py-16 lg:py-20"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
       role="region"
-      aria-roledescription="carousel"
       aria-label="Emertech Industrial Capabilities Showcase"
     >
       {/* Background ambient glows with industrial orange and cyan accents */}
@@ -187,7 +162,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl lg:max-w-xl xl:max-w-2xl space-y-6">
           {/* Breadcrumb */}
-          <div className="flex items-center space-x-2 text-xs font-mono text-[#969DAA]">
+          <div className="flex items-center space-x-2 text-sm font-mono text-[#969DAA]">
             <a
               href="/"
               onClick={(e) => {

@@ -32,7 +32,7 @@ export function IndustriesPage({ onNavigate }: IndustriesPageProps) {
         'Blade mass, center-of-gravity, and moment-weight balancing for 3-blade rotor sets'
       ],
       associatedProducts: [
-        { name: 'DCN & Heat Controller', type: 'Hardware', route: '/hardware/dcn-heat-controller/' },
+        { name: 'DCN & Process Controller', type: 'Hardware', route: '/hardware/dcn-process-controller/' },
         { name: 'Fluxora', type: 'Software', route: '/software/fluxora/' },
         { name: 'Equipoise', type: 'Software', route: '/software/equipoise/' }
       ]
@@ -50,7 +50,7 @@ export function IndustriesPage({ onNavigate }: IndustriesPageProps) {
         '100% offline-first local SBC architecture eliminating cloud downtime'
       ],
       associatedProducts: [
-        { name: 'DCN & Heat Controller', type: 'Hardware', route: '/hardware/dcn-heat-controller/' },
+        { name: 'DCN & Process Controller', type: 'Hardware', route: '/hardware/dcn-process-controller/' },
         { name: 'Fluxora', type: 'Software', route: '/software/fluxora/' }
       ]
     },

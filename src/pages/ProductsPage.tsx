@@ -1,7 +1,7 @@
 import React from 'react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SectionHeading } from '../components/SectionHeading';
-import { ProductCard } from '../components/ProductCard';
+import { ProductGrid } from '../components/ProductGrid';
 import { CallToAction } from '../components/CallToAction';
 import { HARDWARE_PRODUCTS } from '../data/products';
 import { Cpu, ShieldCheck } from 'lucide-react';
@@ -11,8 +11,6 @@ interface ProductsPageProps {
 }
 
 export function ProductsPage({ onNavigate }: ProductsPageProps) {
-  const dcnProduct = HARDWARE_PRODUCTS[0];
-
   return (
     <div className="space-y-12 pb-16 bg-[#050505] text-[#F5F5F7]">
       {/* Top Header & Breadcrumbs */}
@@ -37,17 +35,17 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
         </div>
       </section>
 
-      {/* Main Grid: Exactly One Hardware Family */}
+      {/* Main Grid: Hardware Product Families */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         <div>
           <SectionHeading
-            kicker="Edge Hardware &amp; Controller"
+            kicker="Edge Hardware &amp; Gateways"
             title="Featured Industrial Hardware"
-            description="Our documented hardware platform engineered for precision thermal curing and multi-zone mould tooling."
+            description="Production-tested gateways and control hardware engineered for industrial telemetry and thermal curing."
           />
-          
-          <div className="max-w-2xl mt-6">
-            <ProductCard product={dcnProduct} onNavigate={onNavigate} />
+
+          <div className="mt-6">
+            <ProductGrid products={HARDWARE_PRODUCTS} onNavigate={onNavigate} />
           </div>
         </div>
 
@@ -60,7 +58,7 @@ export function ProductsPage({ onNavigate }: ProductsPageProps) {
             <span>Hardware Engineering Highlights</span>
           </div>
           <p className="text-sm text-[#C2C6D0] leading-relaxed">
-            The DCN &amp; Heat Controller platform combines shop-floor edge nodes with an on-premises Single Board Computer (SBC). Built on the ESP32 microcontroller, DCN units loop multiple PID controllers over RS485 Modbus RTU, providing encrypted wireless data transmission and standalone offline buffer storage.
+            The DCN &amp; Process Controller platform combines shop-floor edge nodes with an on-premises Single Board Computer (SBC). Built on the ESP32 microcontroller, DCN units loop multiple PID controllers over RS485 Modbus RTU, providing encrypted wireless data transmission and standalone offline buffer storage.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">

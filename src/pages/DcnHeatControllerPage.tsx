@@ -13,7 +13,7 @@ interface DcnHeatControllerPageProps {
 }
 
 export function DcnHeatControllerPage({ onNavigate }: DcnHeatControllerPageProps) {
-  const product = PRODUCTS.find((p) => p.slug === 'dcn-heat-controller')!;
+  const product = PRODUCTS.find((p) => p.slug === 'dcn-process-controller')!;
 
   return (
     <div className="space-y-16 pb-16 bg-[#050505] text-[#F5F5F7]">
@@ -24,7 +24,7 @@ export function DcnHeatControllerPage({ onNavigate }: DcnHeatControllerPageProps
             dark={true}
             items={[
               { label: 'Hardware', path: '/hardware/' },
-              { label: 'DCN & Heat Controller' },
+              { label: 'DCN & Process Controller' },
             ]}
             onNavigate={onNavigate}
           />
@@ -284,7 +284,7 @@ export function DcnHeatControllerPage({ onNavigate }: DcnHeatControllerPageProps
               Fluxora — Industrial IoT Blade Heating System
             </h3>
             <p className="text-xs sm:text-sm text-[#C2C6D0] leading-relaxed max-w-2xl font-light">
-              Fluxora is the official software console for the DCN &amp; Heat Controller hardware. It monitors, controls, and records blade-heating cycles with SOP-locked profiles, real-time temperature curves, active current protection, and audit-ready PDF/Excel report exports.
+              Fluxora is the official software console for the DCN &amp; Process Controller hardware. It monitors, controls, and records blade-heating cycles with SOP-locked profiles, real-time temperature curves, active current protection, and audit-ready PDF/Excel report exports.
             </p>
           </div>
           <a

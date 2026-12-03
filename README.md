@@ -25,8 +25,8 @@ A professional, responsive static corporate website for **Emertech Electrical Sy
 ### Hardware Routes
 | Route | Page | Description |
 |---|---|---|
-| `/hardware/` | **Hardware Catalogue** | Catalogue featuring Emertech's industrial hardware platform: DCN & Heat Controller. |
-| `/hardware/dcn-heat-controller/` | **DCN & Heat Controller** | Industrial IoT blade heating system detailed directly from the official manufacturer brochure: ESP32 edge DCN hardware, local SBC server, SOP-locked keypad security, per-blanket current monitoring for active overheat shut-off, and automated PDF/Excel batch report generator. |
+| `/hardware/` | **Hardware Catalogue** | Catalogue featuring Emertech's industrial hardware platform: DCN & Process Controller. |
+| `/hardware/dcn-process-controller/` | **DCN & Process Controller** | Industrial IoT blade heating system detailed directly from the official manufacturer brochure: ESP32 edge DCN hardware, local SBC server, SOP-locked keypad security, per-blanket current monitoring for active overheat shut-off, and automated PDF/Excel batch report generator. |
 
 ### Software Routes (All 9 Solutions in Exact Order)
 | Route | Solution | Purpose | Description |
@@ -48,7 +48,7 @@ A professional, responsive static corporate website for **Emertech Electrical Sy
 | `/` | **Home** | Hero with company positioning, two CTAs (`Explore Products` & `Discover Our Solutions`), featured hardware, 9 software solutions, hardware/software synergy matrix, 9 industrial applications, and final RFQ call to action. |
 | `/solutions/` | **Solutions & Applications** | Comprehensive mapping of all 9 operational engineering applications to their corresponding software and hardware products. |
 | `/about/` | **About Us** | Emertech corporate narrative, Vadodara manufacturing operations, engineering philosophy, and verifiable quality standards. |
-| `/contact/` | **Contact & Enquiries** | Validated enquiry form supporting DCN & Heat Controller, all 9 software solutions, and General Enquiry with direct mailto generation and configurable CRM webhook. |
+| `/contact/` | **Contact & Enquiries** | Validated enquiry form supporting DCN & Process Controller, all 9 software solutions, and General Enquiry with direct mailto generation and configurable CRM webhook. |
 | `/404` | **Custom 404** | Accessible fallback page with direct navigation back to core catalogue routes. |
 
 ---

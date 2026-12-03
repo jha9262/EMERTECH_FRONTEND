@@ -16,19 +16,19 @@ import { COMPANY_INFO } from '../data/products';
 import { TEAM_MEMBERS, TOTAL_TEAM_SIZE } from '../data/team';
 
 test('getHardwareBySlug returns correct hardware family for valid slug', () => {
-  const dcnProduct = getHardwareBySlug('dcn-heat-controller');
+  const dcnProduct = getHardwareBySlug('dcn-process-controller');
   assert.ok(dcnProduct);
-  assert.equal(dcnProduct?.name, 'DCN & Heat Controller');
-  assert.equal(dcnProduct?.slug, 'dcn-heat-controller');
+  assert.equal(dcnProduct?.name, 'DCN & Process Controller');
+  assert.equal(dcnProduct?.slug, 'dcn-process-controller');
 
   const unknown = getHardwareBySlug('non-existent');
   assert.equal(unknown, undefined);
 });
 
-test('hardware catalogue contains only DCN & Heat Controller', () => {
+test('hardware catalogue contains only DCN & Process Controller', () => {
   const hardware = getPublishedHardware();
   assert.equal(hardware.length, 1);
-  assert.equal(hardware[0].slug, 'dcn-heat-controller');
+  assert.equal(hardware[0].slug, 'dcn-process-controller');
 });
 
 test('getAllSoftwareProducts returns all 9 software solutions in exact order', () => {
@@ -119,7 +119,7 @@ test('validateContactForm rejects invalid inputs and accepts valid data', () => 
     email: 'rajesh@windblade-mfg.com',
     phone: '+91 9876543210',
     companyName: 'Apex Wind Composites',
-    productInterest: 'DCN & Heat Controller',
+    productInterest: 'DCN & Process Controller',
     inquiryType: 'Quotation',
     message: 'Requesting quotation for 80m blade mould heating system retrofit with DCN edge units.'
   });
