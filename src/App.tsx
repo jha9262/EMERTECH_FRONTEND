@@ -4,6 +4,7 @@ import { SiteFooter } from './components/SiteFooter';
 import { HomePage } from './pages/HomePage';
 import { ProductsPage } from './pages/ProductsPage';
 import { DcnHeatControllerPage } from './pages/DcnHeatControllerPage';
+import { CentralServerPage } from './pages/CentralServerPage';
 import { WirelessDataGatewayPage } from './pages/WirelessDataGatewayPage';
 import { HardwareSpecPage } from './pages/HardwareSpecPage';
 import { DemoPage } from './pages/DemoPage';
@@ -55,11 +56,6 @@ function readNonRouteHashFromLocation(): string | undefined {
   const hash = window.location.hash;
   if (!hash || hash.startsWith('#/')) return undefined;
   return hash.slice(1) || undefined;
-}
-
-function isCentralServerPath(path: string): boolean {
-  const clean = path.replace(/\/$/, '') || '/';
-  return clean === '/hardware/central-server' || clean === '/products/central-server';
 }
 
 function isHomeRoutePath(path: string): boolean {
@@ -513,8 +509,6 @@ export default function App() {
           // Keep raw hash if malformed URI sequence.
         }
         document.getElementById(decodedHash)?.scrollIntoView({ behavior: 'instant' });
-      } else if (isCentralServerPath(currentPathRef.current)) {
-        document.getElementById('central-server')?.scrollIntoView({ behavior: 'instant' });
       } else {
         window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
       }
@@ -669,12 +663,8 @@ export default function App() {
             anchorElem = document.getElementById(navCommand.hash);
           }
         }
-        const centralServerElem = isCentralServerPath(currentPathRef.current)
-          ? document.getElementById('central-server')
-          : null;
-        const targetElem = anchorElem ?? centralServerElem;
-        if (targetElem) {
-          targetElem.scrollIntoView({ behavior: 'instant' });
+        if (anchorElem) {
+          anchorElem.scrollIntoView({ behavior: 'instant' });
         }
 
         const snapshot = readScrollSnapshot();
@@ -791,14 +781,20 @@ export default function App() {
       return <WirelessDataGatewayPage onNavigate={handleNavigate} />;
     }
 
-    // DCN & Process Controller Detail & Central Server (also alias /products/...)
+    // Central Server Detail Page
+    if (
+      normalized === '/hardware/central-server' ||
+      normalized === '/products/central-server'
+    ) {
+      return <CentralServerPage onNavigate={handleNavigate} />;
+    }
+
+    // DCN & Process Controller Detail Page (with legacy alias routes)
     if (
       normalized === '/hardware/dcn-process-controller' ||
       normalized === '/products/dcn-process-controller' ||
       normalized === '/hardware/dcn-heat-controller' ||
-      normalized === '/products/dcn-heat-controller' ||
-      normalized === '/hardware/central-server' ||
-      normalized === '/products/central-server'
+      normalized === '/products/dcn-heat-controller'
     ) {
       return <DcnHeatControllerPage onNavigate={handleNavigate} />;
     }
