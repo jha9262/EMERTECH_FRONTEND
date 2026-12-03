@@ -22,8 +22,6 @@ import { motion, useReducedMotion } from 'motion/react';
 import { HeroSection } from '../components/HeroSection';
 import { SectionHeading } from '../components/SectionHeading';
 import { SiteFooter } from '../components/SiteFooter';
-import { DcnHardwareVisual } from '../components/hardware/DcnHardwareVisual';
-import { HARDWARE_PRODUCTS_DATA } from '../data/hardware-specs';
 import { WIRELESS_DATA_GATEWAY } from '../data/products';
 
 const AERO_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -40,7 +38,7 @@ const SECTION_INTRO_VARIANTS = {
 const HARDWARE_CARDS = {
   dcnProcessController: {
     id: 'dcn-process-controller',
-    category: 'Industrial Controllers',
+    category: 'Industrial Process Controllers',
     badge: 'Industrial Hardware',
     name: 'DCN & Process Controller',
     description:
@@ -56,21 +54,6 @@ const HARDWARE_CARDS = {
     imageAlt: 'DCN & Process Controller industrial blade heating installation',
     imagePosition: 'object-center',
   },
-  dcnEdgeNode: {
-    id: 'dcn-edge-node',
-    category: 'Industrial Edge Gateways',
-    badge: HARDWARE_PRODUCTS_DATA.dcn.modelCode,
-    name: HARDWARE_PRODUCTS_DATA.dcn.name,
-    description:
-      'Industrial edge gateway that collects telemetry from PID controllers and energy meters over RS-485 Modbus RTU, caching data locally for continuous operation.',
-    highlights: [
-      'RS-485 Modbus RTU communication',
-      'Multi-drop connectivity (up to 32 devices)',
-      'Industrial 2.4 GHz Wi-Fi connectivity',
-      '48h local telemetry buffer · 24V DC power',
-    ],
-    route: '/hardware/specification/',
-  },
   wirelessDataGateway: {
     id: 'wireless-data-gateway',
     category: 'Industrial Edge Gateways',
@@ -84,7 +67,7 @@ const HARDWARE_CARDS = {
       'TLS & AES-256 Security · OTA Updates',
     ],
     route: '/hardware/wireless-data-gateway/',
-    imageUrl: WIRELESS_DATA_GATEWAY.imageUrl,
+    imageUrl: WIRELESS_DATA_GATEWAY.imageUrl || '/assets/industrial-iot-factory-background.png',
     imageAlt: WIRELESS_DATA_GATEWAY.imageAlt || 'Wireless Data Gateway – DCN Series',
     imagePosition: 'object-[88%_center]',
   },
@@ -344,97 +327,86 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       case 2: {
         const renderHardwareCard = (
-          card: typeof HARDWARE_CARDS.dcnProcessController | typeof HARDWARE_CARDS.dcnEdgeNode,
+          card: typeof HARDWARE_CARDS.dcnProcessController | typeof HARDWARE_CARDS.wirelessDataGateway,
           delayIndex: number,
           desktopGridPosClass: string,
-        ) => {
-          const hasImage = 'imageUrl' in card && Boolean(card.imageUrl);
-          return (
-            <motion.a
-              key={card.id}
-              href={card.route}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate(card.route);
-              }}
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.58,
-                delay: 0.1 + delayIndex * 0.1,
-                ease: AERO_EASE,
-              }}
-              whileHover={
-                shouldReduceMotion
-                  ? undefined
-                  : { y: -5, transition: { duration: 0.22, ease: AERO_EASE } }
-              }
-              className={`${desktopGridPosClass} bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_6px_24px_rgba(15,23,42,0.05)] hover:border-[#F97316]/45 hover:shadow-[0_18px_40px_rgba(15,23,42,0.10)] transition-[border-color,box-shadow] duration-200 overflow-hidden flex flex-col h-full group cursor-pointer`}
-            >
-              {/* Product Photograph or Actual Hardware Render */}
-              <div className="relative h-48 sm:h-52 w-full overflow-hidden border-b border-[#E2E8F0] bg-gradient-to-br from-[#0F172A] via-[#172542] to-[#0B1120] shrink-0 flex items-center justify-center">
-                {hasImage ? (
-                  <img
-                    src={(card as typeof HARDWARE_CARDS.dcnProcessController).imageUrl}
-                    alt={(card as typeof HARDWARE_CARDS.dcnProcessController).imageAlt}
-                    className={`w-full h-full object-cover ${
-                      (card as typeof HARDWARE_CARDS.dcnProcessController).imagePosition
-                    } group-hover:scale-[1.04] transition-transform duration-500 ease-out`}
-                  />
-                ) : (
-                  <div className="scale-[0.38] sm:scale-[0.41] origin-center shrink-0 pointer-events-none group-hover:scale-[0.40] sm:group-hover:scale-[0.43] transition-transform duration-500 ease-out">
-                    <DcnHardwareVisual />
-                  </div>
-                )}
+        ) => (
+          <motion.a
+            key={card.id}
+            href={card.route}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(card.route);
+            }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={
+              shouldReduceMotion
+                ? { duration: 0 }
+                : { duration: 0.55, delay: 0.08 + delayIndex * 0.1, ease: AERO_EASE }
+            }
+            whileHover={
+              shouldReduceMotion
+                ? undefined
+                : { y: -4, transition: { duration: 0.22, ease: AERO_EASE } }
+            }
+            className={`${desktopGridPosClass} bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_6px_24px_rgba(15,23,42,0.05)] hover:border-[#F97316]/50 hover:shadow-[0_18px_40px_rgba(15,23,42,0.10)] transition-[border-color,box-shadow] duration-200 overflow-hidden flex flex-col h-full group cursor-pointer`}
+          >
+            {/* Preserved Product Photograph */}
+            <div className="relative h-52 sm:h-60 w-full overflow-hidden border-b border-[#E2E8F0] bg-[#0F172A] shrink-0">
+              <img
+                src={card.imageUrl}
+                alt={card.imageAlt}
+                className={`w-full h-full object-cover ${card.imagePosition} group-hover:scale-[1.04] transition-transform duration-500 ease-out`}
+              />
+            </div>
+
+            {/* Card Body */}
+            <div className="p-6 sm:p-8 flex flex-col flex-1">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#64748B]">
+                  {card.category}
+                </span>
+                <span className="inline-flex items-center text-[11px] font-mono font-bold tracking-wide text-[#EA580C] bg-[#FFF7ED] border border-[#FED7AA] rounded-md px-2.5 py-0.5 uppercase">
+                  {card.badge}
+                </span>
               </div>
 
-              {/* Card Body */}
-              <div className="p-6 sm:p-7 flex flex-col flex-1">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#64748B]">
-                    {card.category}
-                  </span>
-                  <span className="inline-flex items-center text-[11px] font-mono font-bold tracking-wide text-[#EA580C] bg-[#FFF7ED] border border-[#FED7AA] rounded-md px-2.5 py-0.5 uppercase">
-                    {card.badge}
-                  </span>
-                </div>
+              <h4 className="text-xl sm:text-[22px] font-bold tracking-tight text-[#0F172A] leading-snug">
+                {card.name}
+              </h4>
 
-                <h4 className="text-lg sm:text-xl font-bold tracking-tight text-[#0F172A] leading-snug">
-                  {card.name}
-                </h4>
+              <p className="mt-2.5 text-sm sm:text-[15px] text-[#475569] leading-relaxed">
+                {card.description}
+              </p>
 
-                <p className="mt-2.5 text-sm text-[#475569] leading-relaxed">
-                  {card.description}
+              {/* Verified Specifications */}
+              <div className="mt-5 pt-4 border-t border-[#E2E8F0]">
+                <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#64748B] mb-3">
+                  Key Specifications
                 </p>
-
-                {/* Four Specification Highlights */}
-                <div className="mt-5 pt-4 border-t border-[#E2E8F0]">
-                  <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#64748B] mb-2.5">
-                    Key Specifications
-                  </p>
-                  <ul className="space-y-2">
-                    {card.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-xs sm:text-[13px] font-medium text-[#334155] leading-snug"
-                      >
-                        <Check className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Action Link */}
-                <div className="mt-auto pt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#EA580C]">
-                  <span>View Full Specifications</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
-                </div>
+                <ul className="space-y-2.5">
+                  {card.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-xs sm:text-[13.5px] font-medium text-[#334155] leading-snug"
+                    >
+                      <Check className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </motion.a>
-          );
-        };
+
+              {/* Action Link */}
+              <div className="mt-auto pt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#EA580C]">
+                <span>View Full Specifications</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
+              </div>
+            </div>
+          </motion.a>
+        );
 
         return (
           <section
@@ -464,45 +436,66 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </p>
               </motion.header>
 
-              {/* Category-Grouped Responsive Grid: 3 Columns on Desktop, Category Blocks on Tablet/Mobile */}
-              <div className="lg:grid lg:grid-cols-3 lg:gap-x-6 lg:gap-y-4 lg:items-stretch">
-                {/* Category A: Industrial Controllers */}
+              {/* Balanced Two-Category Layout: Equal-Width Columns on Desktop, Grouped Per Category on Mobile/Tablet */}
+              <div className="lg:grid lg:grid-cols-2 lg:gap-x-8 lg:gap-y-5 lg:items-stretch">
+                {/* Category 1: INDUSTRIAL PROCESS CONTROLLERS */}
                 <div className="space-y-4 lg:contents">
                   <motion.div
-                    className="lg:col-start-1 lg:row-start-1 flex items-center gap-2.5 pb-1"
+                    className="lg:col-start-1 lg:row-start-1 pb-3 border-b border-[#CBD5E1]/80 space-y-1.5 flex flex-col justify-end"
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.5, ease: AERO_EASE }}
+                    transition={
+                      shouldReduceMotion ? { duration: 0 } : { duration: 0.5, ease: AERO_EASE }
+                    }
                   >
-                    <span className="w-1 h-5 rounded-full bg-[#F97316] shrink-0" aria-hidden="true" />
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-[#0F172A]">
-                      Category A · Industrial Controllers
-                    </h3>
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-1 h-5 rounded-full bg-[#F97316] shrink-0" aria-hidden="true" />
+                      <h3 className="text-xs sm:text-[13px] font-mono font-bold uppercase tracking-widest text-[#0F172A]">
+                        INDUSTRIAL PROCESS CONTROLLERS
+                      </h3>
+                    </div>
+                    <p className="text-sm text-[#475569] pl-3.5 leading-relaxed">
+                      Closed-loop PID integration, SOP recipe management, and equipment protection for thermal processes.
+                    </p>
                   </motion.div>
 
-                  {renderHardwareCard(HARDWARE_CARDS.dcnProcessController, 0, 'lg:col-start-1 lg:row-start-2')}
+                  {renderHardwareCard(
+                    HARDWARE_CARDS.dcnProcessController,
+                    0,
+                    'lg:col-start-1 lg:row-start-2',
+                  )}
                 </div>
 
-                {/* Category B: Industrial Edge Gateways */}
+                {/* Category 2: INDUSTRIAL EDGE GATEWAYS */}
                 <div className="space-y-4 mt-10 lg:mt-0 lg:contents">
                   <motion.div
-                    className="lg:col-start-2 lg:col-span-2 lg:row-start-1 flex items-center gap-2.5 pb-1"
+                    className="lg:col-start-2 lg:row-start-1 pb-3 border-b border-[#CBD5E1]/80 space-y-1.5 flex flex-col justify-end"
                     initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.5, delay: 0.08, ease: AERO_EASE }}
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { duration: 0.5, delay: 0.08, ease: AERO_EASE }
+                    }
                   >
-                    <span className="w-1 h-5 rounded-full bg-[#F97316] shrink-0" aria-hidden="true" />
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-[#0F172A]">
-                      Category B · Industrial Edge Gateways
-                    </h3>
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-1 h-5 rounded-full bg-[#F97316] shrink-0" aria-hidden="true" />
+                      <h3 className="text-xs sm:text-[13px] font-mono font-bold uppercase tracking-widest text-[#0F172A]">
+                        INDUSTRIAL EDGE GATEWAYS
+                      </h3>
+                    </div>
+                    <p className="text-sm text-[#475569] pl-3.5 leading-relaxed">
+                      Multi-interface field data acquisition, local storage, and secure delivery to cloud or SCADA platforms.
+                    </p>
                   </motion.div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:contents">
-                    {renderHardwareCard(HARDWARE_CARDS.dcnEdgeNode, 1, 'lg:col-start-2 lg:row-start-2')}
-                    {renderHardwareCard(HARDWARE_CARDS.wirelessDataGateway, 2, 'lg:col-start-3 lg:row-start-2')}
-                  </div>
+                  {renderHardwareCard(
+                    HARDWARE_CARDS.wirelessDataGateway,
+                    1,
+                    'lg:col-start-2 lg:row-start-2',
+                  )}
                 </div>
               </div>
             </div>
@@ -705,9 +698,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     return (
                       <li
                         key={stage.number}
-                        className={`relative flex flex-row items-start gap-5 lg:flex-col lg:items-center lg:text-center lg:px-5 ${
-                          isLast ? 'pb-0' : 'pb-9 lg:pb-0'
-                        }`}
+                        className={`relative flex flex-row items-start gap-5 lg:flex-col lg:items-center lg:text-center lg:px-5 ${isLast ? 'pb-0' : 'pb-9 lg:pb-0'
+                          }`}
                       >
                         {/* Mobile: Vertical Connecting Line Segment between current and next marker */}
                         {!isLast && (
@@ -830,9 +822,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {Array.from({ length: 7 }, (_, realIndex) => (
         <div
           key={realIndex}
-          className={`w-full min-h-[calc(100vh-64px)] min-h-[calc(100dvh-64px)] flex flex-col justify-center py-6 sm:py-10 ${
-            realIndex === 0 ? 'home-hero-background' : ''
-          }`}
+          className={`w-full min-h-[calc(100vh-64px)] min-h-[calc(100dvh-64px)] flex flex-col justify-center py-6 sm:py-10 ${realIndex === 0 ? 'home-hero-background' : ''
+            }`}
         >
           {renderSlideContent(realIndex)}
         </div>

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight } from 'lucide-react';
 
 interface HeroSectionProps {
   onNavigate: (path: string) => void;
@@ -15,10 +14,6 @@ interface SlideData {
     title: string;
     color: string;
   }[];
-  cta?: {
-    label: string;
-    path: string;
-  };
 }
 
 const SLIDES: SlideData[] = [
@@ -42,10 +37,6 @@ const SLIDES: SlideData[] = [
       { title: 'Process Monitoring & Control', color: '#087BFF' },
       { title: 'Localized Industrial Software', color: '#FF6B00' },
     ],
-    cta: {
-      label: 'Explore Products',
-      path: '/products/',
-    },
   },
   {
     id: 'process-monitoring-control',
@@ -67,10 +58,6 @@ const SLIDES: SlideData[] = [
       { title: 'Monitoring & Control', color: '#FF6B00' },
       { title: 'Operational Information', color: '#087BFF' },
     ],
-    cta: {
-      label: 'Explore Solutions',
-      path: '/solutions/',
-    },
   },
   {
     id: 'localized-industrial-software',
@@ -206,26 +193,6 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
               );
             })}
           </div>
-
-          {/* Action Row: Primary CTA Button */}
-          {activeSlide.cta && (
-            <div className="pt-1">
-              <a
-                href={activeSlide.cta.path}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(activeSlide.cta!.path);
-                }}
-                className="group relative inline-flex items-center justify-center p-[1px] rounded-full overflow-hidden transition-all duration-300 shadow-md hover:shadow-[#00E5E5]/20"
-              >
-                <span className="absolute inset-0 bg-gradient-to-r from-[#00E5E5] via-[#087BFF] to-[#FF6B00] transition-all duration-300 group-hover:opacity-90" />
-                <span className="relative flex items-center justify-center px-7 py-3 rounded-full bg-[#050505] group-hover:bg-[#050505]/60 text-xs font-medium uppercase tracking-wider text-white transition-colors duration-200">
-                  <span>{activeSlide.cta.label}</span>
-                  <ArrowRight className="w-3.5 h-3.5 ml-2 text-[#00E5E5] group-hover:translate-x-1 transition-transform" />
-                </span>
-              </a>
-            </div>
-          )}
 
           {/* Supporting Text Pillars with Colored Industrial Dots */}
           <div className="pt-6 border-t border-[#292D36]/70 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
