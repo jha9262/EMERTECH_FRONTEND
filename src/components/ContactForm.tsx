@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, CheckCircle2, HelpCircle, Settings, AlertCircle, Loader2, Mail } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle, Loader2, Mail } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import { COMPANY_INFO } from '../data/products';
 import { validateContactForm, generateMailtoLink, ContactFormValues } from '../utils/product-utils';
@@ -23,7 +23,6 @@ export function ContactForm({ initialProduct = 'DCN & Process Controller' }: Con
   const [submittedData, setSubmittedData] = useState<ContactFormValues | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [showConfigGuide, setShowConfigGuide] = useState(false);
 
   // Sanitize environment variables to strip accidental quotes or whitespace
   const cleanEnv = (val?: string) => (val || '').trim().replace(/^["']|["']$/g, '');
@@ -77,7 +76,7 @@ export function ContactForm({ initialProduct = 'DCN & Process Controller' }: Con
 
     if (!isEmailJsConfigured) {
       setErrorMessage(
-        'EmailJS environment variables are not yet configured. Please set VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, and VITE_EMAILJS_PUBLIC_KEY in your .env or hosting settings.'
+        `Direct web enquiry transmission is currently unavailable. Please use your email client below or reach us directly at ${COMPANY_INFO.email}.`
       );
       return;
     }
@@ -162,62 +161,14 @@ export function ContactForm({ initialProduct = 'DCN & Process Controller' }: Con
 
   return (
     <div className="bg-[#0B101B] rounded-2xl border border-[#292D36] shadow-xl p-6 sm:p-8">
-      <div className="mb-6 pb-4 border-b border-[#292D36] flex items-center justify-between">
-        <div>
-          <h3 className="text-base sm:text-lg font-bold text-[#F5F5F7]">
-            Send an Enquiry
-          </h3>
-          <p className="text-xs text-[#969DAA] mt-0.5">
-            Directly transmitted to Emertech Electronics Systems engineering desk in Vadodara.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setShowConfigGuide(!showConfigGuide)}
-          className="text-xs text-[#969DAA] hover:text-[#00E5E5] flex items-center space-x-1 p-1.5 rounded hover:bg-[#050505] transition-colors cursor-pointer"
-          title="EmailJS Integration Status"
-        >
-          <Settings className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">Status</span>
-        </button>
+      <div className="mb-6 pb-4 border-b border-[#292D36]">
+        <h3 className="text-base sm:text-lg font-bold text-[#F5F5F7]">
+          Send an Enquiry
+        </h3>
+        <p className="text-xs text-[#969DAA] mt-0.5">
+          Directly transmitted to Emertech Electronics Systems engineering desk in Vadodara.
+        </p>
       </div>
-
-      {showConfigGuide && (
-        <div className="mb-6 p-4 bg-[#050505] border border-[#292D36] rounded-xl text-xs space-y-3">
-          <div className="font-semibold text-[#F5F5F7] flex items-center space-x-1.5">
-            <HelpCircle className="w-4 h-4 text-[#00E5E5]" />
-            <span>EmailJS Integration Status &amp; Configuration</span>
-          </div>
-          <p className="text-[#C2C6D0] leading-relaxed">
-            Inquiries are automatically delivered to <code className="font-mono bg-[#0B101B] text-[#00E5E5] px-1 py-0.5 border border-[#292D36] rounded">{COMPANY_INFO.email}</code> using EmailJS.
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-[11px] pt-1">
-            <div className="p-2 rounded bg-[#080D18] border border-[#292D36]">
-              <span className="text-[#969DAA] block text-[10px]">SERVICE ID:</span>
-              <span className={serviceId ? 'text-[#00E5E5]' : 'text-amber-400'}>
-                {serviceId ? '✓ Configured' : 'Missing in .env'}
-              </span>
-            </div>
-            <div className="p-2 rounded bg-[#080D18] border border-[#292D36]">
-              <span className="text-[#969DAA] block text-[10px]">TEMPLATE ID:</span>
-              <span className={templateId ? 'text-[#00E5E5]' : 'text-amber-400'}>
-                {templateId ? '✓ Configured' : 'Missing in .env'}
-              </span>
-            </div>
-            <div className="p-2 rounded bg-[#080D18] border border-[#292D36]">
-              <span className="text-[#969DAA] block text-[10px]">PUBLIC KEY:</span>
-              <span className={publicKey ? 'text-[#00E5E5]' : 'text-amber-400'}>
-                {publicKey ? '✓ Configured' : 'Missing in .env'}
-              </span>
-            </div>
-          </div>
-
-          <p className="text-[11px] text-[#969DAA] leading-relaxed pt-1">
-            Configure these in your <code className="text-[#00E5E5]">.env</code> or hosting environment as <code className="text-[#00E5E5]">VITE_EMAILJS_SERVICE_ID</code>, <code className="text-[#00E5E5]">VITE_EMAILJS_TEMPLATE_ID</code>, and <code className="text-[#00E5E5]">VITE_EMAILJS_PUBLIC_KEY</code>.
-          </p>
-        </div>
-      )}
 
       {submittedData ? (
         <div className="py-8 text-center space-y-4">

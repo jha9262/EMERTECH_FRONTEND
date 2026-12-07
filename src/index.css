@@ -11,9 +11,11 @@
     --ui-copy: #475569;
     --ui-muted: #64748b;
     --ui-border: #e2e8f0;
-    --ui-orange: #f97316;
+    --ui-orange: #ff6b00;
+    --ui-orange-hover: #e55f00;
     --ui-orange-soft: #fff7ed;
-    --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --ui-navy: #0b172a;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Segoe UI', Roboto, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
@@ -63,8 +65,8 @@ html [class~="bg-[#0B101B]/95"] { background-color: rgb(255 255 255 / 96%) !impo
 html [class~="bg-[#080D18]/80"],
 html [class~="bg-[#080D18]/70"] { background-color: rgb(231 240 244 / 88%) !important; }
 
-html [class~="text-[#F5F5F7]"],
-html [class~="text-white"] { color: var(--ui-ink) !important; }
+html [class~="text-[#F5F5F7]"]:not(.preserve-white):not(.preserve-white *),
+html [class~="text-white"]:not(.preserve-white):not(.preserve-white *) { color: var(--ui-ink) !important; }
 html [class~="text-[#C2C6D0]"] { color: var(--ui-copy) !important; }
 html [class~="text-[#969DAA]"] { color: var(--ui-muted) !important; }
 html [class~="text-[#00E5E5]"] { color: var(--ui-orange) !important; }
@@ -129,57 +131,10 @@ html .group:hover [class*="group-hover:bg-[#050505]/70"] { background-color: rgb
   background-image: linear-gradient(110deg, #fff, #f2f7f9) !important;
 }
 
-/* Home carousel cover uses a pale blue field and a restrained orange highlight. */
-[aria-label="Emertech Industrial Capabilities Showcase"] {
-  color: var(--ui-ink) !important;
-  background-color: #eaf3f7 !important;
-  background-image:
-    radial-gradient(ellipse at 82% 48%, rgb(255 119 44 / 5%), transparent 42%),
-    linear-gradient(115deg, #eaf3f7 0%, #f4f8f9 58%, #e8f2f6 100%) !important;
-  border-color: var(--ui-border) !important;
-}
-[aria-label="Emertech Industrial Capabilities Showcase"] > div.hero-ambient-glow { display: none !important; }
+/* Home hero styling is handled directly inside HeroSection.tsx for dark-to-transparent gradient contrast. */
 .hero-media-wrapper { display: block !important; }
-.home-hero-title { color: var(--ui-ink) !important; font-weight: 700 !important; line-height: 1.08 !important; }
 
-/* White navigation and menu surfaces. */
-header.sticky {
-  background: rgb(255 255 255 / 95%) !important;
-  backdrop-filter: blur(8px);
-  border-color: rgb(226 232 240 / 80%) !important;
-  box-shadow: 0 1px 3px rgb(15 23 42 / 5%);
-}
-header.sticky nav a,
-header.sticky nav button { color: #475569 !important; }
-header.sticky nav a:hover,
-header.sticky nav button:hover { color: #0f172a !important; background-color: #f1f5f9 !important; }
-header.sticky nav .nav-link.active { color: #ea580c !important; }
-header.sticky nav svg { color: #64748b !important; }
-header.sticky nav .nav-link.active svg { color: #ea580c !important; }
-header.sticky .brand-wordmark { color: var(--ui-ink) !important; }
-header.sticky .brand-caption { color: #64748b !important; }
-[aria-label$="Mega Menu"] { background-color: #fff !important; border-color: #e2e8f0 !important; }
-
-.nav-link {
-  position: relative;
-  padding: 0.5rem 0.875rem;
-  font-size: 14px;
-  font-weight: 500;
-  color: #475569;
-  border-radius: 0.5rem;
-  transition: color 150ms ease, background-color 150ms ease;
-}
-
-.nav-link.active::after {
-  content: '';
-  position: absolute;
-  left: 0.875rem;
-  right: 0.875rem;
-  bottom: -13px;
-  height: 2px;
-  background-color: #f97316;
-  border-radius: 9999px;
-}
+/* Floating navigation pill + mega menu surfaces are styled directly in SiteHeader & MegaMenu. */
 
 .brand-mark {
   background: #f05a18 !important;
@@ -215,12 +170,8 @@ svg [class~="stroke-[#00E5E5]"] { stroke: var(--ui-orange) !important; }
 svg text[fill="#00E5E5"] { fill: var(--ui-orange) !important; }
 [style*="background-color: rgb(0, 229, 229)"] { background-color: var(--ui-orange) !important; }
 
-main h1,
-main h2,
-main h3,
-main h4 { letter-spacing: -0.02em; font-weight: 600 !important; }
+:where(main h1, main h2, main h3, main h4) { letter-spacing: -0.02em; font-weight: 600; }
 main p { line-height: 1.65; }
-main .home-hero-title { font-weight: 700 !important; line-height: 1.08 !important; }
 main [class~="bg-[#0B101B]"][class*="border-[#292D36]"] {
   box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
 }
@@ -240,24 +191,10 @@ main.flex-1 [class*="bg-gradient-to-r"][class*="from-[#050505]"] {
 main.flex-1 .dark-section { background-color: #fff !important; background-image: none !important; }
 main.flex-1 [class~="bg-[#087BFF]"][class~="text-white"] { color: #fff !important; }
 
-/* Keep the industrial image fixed in the static Home page hero. */
+/* Dark cinema canvas behind the full-bleed Home hero section (no flat wash). */
 .home-hero-background {
-  background-color: #eaf3f7;
-  background-image:
-    linear-gradient(105deg, rgb(234 243 247 / 82%), rgb(244 248 249 / 72%) 58%, rgb(232 242 246 / 78%)),
-    url('/assets/hero-industrial-heating.png');
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+  background-color: #060d1a;
 }
-.home-hero-background > section {
-  background-color: transparent !important;
-  background-image: none !important;
-}
-.home-hero-background [aria-label="Emertech Industrial Capabilities Showcase"] {
-  background: transparent !important;
-}
-.home-hero-background .hero-media-wrapper { display: none !important; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

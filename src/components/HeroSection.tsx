@@ -1,211 +1,144 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface HeroSectionProps {
   onNavigate: (path: string) => void;
 }
 
-interface SlideData {
-  id: string;
-  category: string;
-  badge: string;
-  headline: React.ReactNode;
-  description: string;
-  supporting: {
-    title: string;
-    color: string;
-  }[];
-}
+const HERO_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-const SLIDES: SlideData[] = [
-  {
-    id: 'industrial-connectivity',
-    category: 'Industrial Connectivity',
-    badge: 'Slide 1 — Industrial Connectivity',
-    headline: (
-      <>
-        Precision Hardware.
-        <br />
-        <span className="font-normal epam-gradient-text">Intelligent Software.</span>
-        <br />
-        Engineered for Industry.
-      </>
-    ),
-    description:
-      'We build industrial connectivity and process control systems that turn complex operations into clear, actionable intelligence.',
-    supporting: [
-      { title: 'Industrial Connectivity', color: '#00E5E5' },
-      { title: 'Process Monitoring & Control', color: '#087BFF' },
-      { title: 'Localized Industrial Software', color: '#FF6B00' },
-    ],
-  },
-  {
-    id: 'process-monitoring-control',
-    category: 'Process Monitoring & Control',
-    badge: 'Slide 2 — Process Monitoring & Control',
-    headline: (
-      <>
-        Connect.
-        <br />
-        <span className="font-normal epam-gradient-text">Monitor.</span>
-        <br />
-        Control.
-      </>
-    ),
-    description:
-      'Connect industrial equipment, monitor real-time process data, and manage operations through integrated hardware and software.',
-    supporting: [
-      { title: 'Industrial Connectivity', color: '#00E5E5' },
-      { title: 'Monitoring & Control', color: '#FF6B00' },
-      { title: 'Operational Information', color: '#087BFF' },
-    ],
-  },
-  {
-    id: 'localized-industrial-software',
-    category: 'Localized Industrial Software',
-    badge: 'Slide 3 — Localized Industrial Software',
-    headline: (
-      <>
-        Intelligent Operations.
-        <br />
-        <span className="font-normal epam-gradient-text">Built for Industry.</span>
-      </>
-    ),
-    description:
-      'Turn plant-floor telemetry into actionable insights, operational visibility, and traceable production records.',
-    supporting: [
-      { title: 'Edge Processing', color: '#00E5E5' },
-      { title: 'Process Visibility', color: '#087BFF' },
-      { title: 'Digital Traceability', color: '#FF6B00' },
-    ],
-  },
-];
+const HERO_PILLARS = [
+  { title: 'Industrial Connectivity', color: '#00E5E5', glow: 'rgba(0, 229, 229, 0.65)' },
+  { title: 'Process Monitoring & Control', color: '#38BDF8', glow: 'rgba(56, 189, 248, 0.65)' },
+  { title: 'Localized Industrial Software', color: '#FF6B00', glow: 'rgba(255, 107, 0, 0.75)' },
+] as const;
 
 export function HeroSection({ onNavigate }: HeroSectionProps) {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-
-  // Respect reduced-motion accessibility preference
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(mediaQuery.matches);
-
-    const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
-    mediaQuery.addEventListener('change', handler);
-    return () => mediaQuery.removeEventListener('change', handler);
-  }, []);
-
-  const activeIndex = 0;
-  const activeSlide = SLIDES[activeIndex];
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <section
-      className="relative bg-[#020610] text-[#F5F5F7] overflow-hidden py-12 sm:py-16 lg:py-20"
+      className="preserve-white relative w-full min-h-screen min-h-[100dvh] flex items-center bg-[#060D1A] text-[#FFFFFF] overflow-hidden"
       role="region"
       aria-label="Emertech Industrial Capabilities Showcase"
     >
-      {/* Background ambient glows with industrial orange and cyan accents */}
-      <div
-        className="hero-ambient-glow absolute top-1/2 right-1/4 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-[#00E5E5]/15 via-[#087BFF]/15 to-[#FF6B00]/10 rounded-full blur-[130px] pointer-events-none"
-        aria-hidden="true"
-      />
-      <div
-        className="hero-ambient-glow absolute top-0 right-0 w-[400px] h-[400px] bg-[#00E5E5]/10 rounded-full blur-[110px] pointer-events-none"
-        aria-hidden="true"
-      />
-
-      {/* Right 50% Hero Background Image (Industrial Heating Blanket) */}
-      <div
-        className="hero-media-wrapper absolute inset-y-0 right-0 w-full lg:w-1/2 pointer-events-none overflow-hidden z-0"
-      >
+      {/* Full-Bleed 16:9 Industrial Background Photo (High-Contrast Orange Thermal Jackets) */}
+      <div className="absolute inset-0 z-0 pointer-events-none select-none">
         <img
-          src="/assets/hero-industrial-heating.png"
+          src="/assets/hero-industrial-pipes.jpg"
           alt=""
           role="presentation"
-          className="w-full h-full object-cover transition-opacity duration-300 opacity-20 sm:opacity-30 lg:opacity-100"
-          style={{
-            objectPosition: 'center 60%',
-            maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 12%, black 28%, black 100%)',
-            WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 12%, black 28%, black 100%)',
-          }}
-        />
-
-        {/* Desktop Left-Edge Blend: Soft gradient dissolving image into the left pale blue-gray panel */}
-        <div
-          className="hidden lg:block absolute inset-y-0 left-0 w-32 xl:w-48 pointer-events-none"
-          style={{
-            background: 'linear-gradient(to right, #eaf3f7 0%, rgba(234, 243, 247, 0.5) 45%, rgba(234, 243, 247, 0) 100%)',
-          }}
-        />
-
-        {/* Mobile / Tablet Overlay: Ensures 100% text readability and prevents visual collision */}
-        <div
-          className="lg:hidden absolute inset-0 pointer-events-none"
-          style={{
-            background: 'linear-gradient(to right, #eaf3f7 35%, rgba(234, 243, 247, 0.85) 75%, rgba(234, 243, 247, 0.55) 100%)',
-          }}
+          className="w-full h-full object-cover object-[72%_center] lg:object-center scale-[1.01] contrast-[1.12] saturate-[1.18] brightness-[0.96]"
         />
       </div>
 
-      <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl lg:max-w-xl xl:max-w-2xl space-y-6">
-          {/* Breadcrumb */}
-          <div className="flex items-center space-x-2 text-sm font-mono text-[#969DAA]">
+      {/* Smooth Dark-to-Transparent Left-to-Right Gradient (Dark Left for Text, Clear Vibrant Right) */}
+      <div
+        className="absolute inset-0 z-[1] pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(90deg, rgba(5, 11, 22, 0.94) 0%, rgba(5, 11, 22, 0.84) 30%, rgba(5, 11, 22, 0.52) 52%, rgba(5, 11, 22, 0.18) 72%, rgba(5, 11, 22, 0.03) 100%)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Soft Cinematic Vignette & Top Scrim Behind Floating Pill Navbar */}
+      <div
+        className="absolute inset-0 z-[2] pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse at 68% 52%, transparent 42%, rgba(3, 8, 16, 0.58) 100%), linear-gradient(180deg, rgba(4, 9, 19, 0.55) 0%, transparent 24%, transparent 82%, rgba(4, 9, 19, 0.45) 100%)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Subtle Natural Warm Glow on the Orange Thermal Jackets */}
+      <div
+        className="absolute inset-0 z-[2] pointer-events-none mix-blend-screen"
+        style={{
+          background:
+            'radial-gradient(circle at 78% 54%, rgba(255, 107, 0, 0.14), transparent 50%)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Left-Side Typography & Supporting Pillars */}
+      <div className="relative z-10 max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 w-full pt-28 pb-16 sm:pt-32 sm:pb-20">
+        <div className="max-w-xl xl:max-w-[640px] space-y-6">
+          {/* Small Breadcrumb */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.4, ease: HERO_EASE }}
+            className="flex items-center space-x-2 text-xs sm:text-[13px] font-mono text-slate-300"
+          >
             <a
               href="/"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/');
               }}
-              className="hover:text-[#00E5E5] transition-colors"
+              className="text-slate-300 hover:text-[#FF6B00] transition-colors"
             >
               Home
             </a>
-            <span className="text-[#41434A]">/</span>
-            <span className="text-[#C2C6D0]">Industrial Solutions</span>
-          </div>
+            <span className="text-slate-500" aria-hidden="true">
+              /
+            </span>
+            <span className="text-slate-200 font-medium">Industrial Solutions</span>
+          </motion.div>
 
-          {/* Roller Content Container: Single CSS Grid cell prevents any layout shift */}
-          <div className="grid grid-cols-1 grid-rows-1 items-start">
-            {SLIDES.map((slide, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <div
-                  key={slide.id}
-                  className={`col-start-1 row-start-1 space-y-4 transition-all duration-500 ease-in-out ${
-                    isActive
-                      ? 'opacity-100 translate-x-0 pointer-events-auto z-10'
-                      : 'opacity-0 pointer-events-none z-0 ' +
-                        (idx < activeIndex ? '-translate-x-6' : 'translate-x-6')
-                  } ${prefersReducedMotion ? '!translate-x-0 !transition-none' : ''}`}
-                  aria-hidden={!isActive}
-                >
-                  <h1
-                    className="home-hero-title text-4xl sm:text-5xl lg:text-[54px] font-light tracking-tight text-white leading-[1.12] min-h-[120px] sm:min-h-[150px] lg:min-h-[175px] flex flex-col justify-start"
-                    style={{ textWrap: 'balance' }}
-                  >
-                    {slide.headline}
-                  </h1>
+          {/* Large Bold Headline */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={
+              shouldReduceMotion ? { duration: 0 } : { duration: 0.5, delay: 0.05, ease: HERO_EASE }
+            }
+            className="space-y-4"
+          >
+            <h1
+              className="text-4xl sm:text-5xl lg:text-[54px] xl:text-[58px] font-bold tracking-[-0.025em] text-[#FFFFFF] leading-[1.08]"
+              style={{ textWrap: 'balance' }}
+            >
+              <span className="block text-[#FFFFFF]">Precision Hardware.</span>
+              <span className="block bg-gradient-to-r from-[#FF6B00] via-[#FF7E21] to-[#FF9B42] bg-clip-text text-transparent">
+                Intelligent Software.
+              </span>
+              <span className="block text-[#FFFFFF]">Engineered for Industry.</span>
+            </h1>
 
-                  <p className="text-base sm:text-[17px] text-[#C2C6D0] leading-relaxed font-normal max-w-2xl min-h-[48px]">
-                    {slide.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+            {/* Short Description Paragraph (Muted Slate-Gray for Contrast on Dark Left Gradient) */}
+            <p className="text-base sm:text-[17px] text-[#B8C4D4] leading-relaxed font-normal max-w-lg">
+              We build industrial connectivity and process control systems that turn complex operations into clear, actionable intelligence.
+            </p>
+          </motion.div>
 
-          {/* Supporting Text Pillars with Colored Industrial Dots */}
-          <div className="pt-6 border-t border-[#292D36]/70 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-            {activeSlide.supporting.map((item, itemIdx) => (
-              <div key={itemIdx} className="flex items-center space-x-2.5 transition-opacity duration-300">
+          {/* Three Small Colored Dots with Labels */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={
+              shouldReduceMotion ? { duration: 0 } : { duration: 0.5, delay: 0.12, ease: HERO_EASE }
+            }
+            className="pt-6 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs sm:text-[12.5px]"
+          >
+            {HERO_PILLARS.map((item) => (
+              <div key={item.title} className="flex items-center space-x-2.5">
                 <span
-                  className="w-2 h-2 rounded-full shrink-0 transition-colors duration-300 shadow-xs"
-                  style={{ backgroundColor: item.color }}
+                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  style={{
+                    backgroundColor: item.color,
+                    boxShadow: `0 0 10px ${item.glow}`,
+                  }}
+                  aria-hidden="true"
                 />
-                <span className="font-medium text-[#F5F5F7] tracking-tight">{item.title}</span>
+                <span className="font-medium text-[#F8FAFC] tracking-tight">
+                  {item.title}
+                </span>
               </div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

@@ -13,34 +13,41 @@ interface BreadcrumbsProps {
 }
 
 export function Breadcrumbs({ items, onNavigate, dark = true }: BreadcrumbsProps) {
+  const linkClass = dark
+    ? 'transition-colors flex items-center space-x-1 text-[#969DAA] hover:text-[#D9531E]'
+    : 'transition-colors flex items-center space-x-1.5 text-[#64748B] hover:text-[#D9531E]';
+
+  const separatorClass = dark ? 'text-[#41434A]' : 'text-[#CBD5E1]';
+  const currentClass = dark
+    ? 'font-semibold text-[#F5F5F7]'
+    : 'font-semibold text-[#0F172A]';
+  const navTextClass = dark ? 'text-[#969DAA]' : 'text-[#64748B]';
+
   return (
-    <nav aria-label="Breadcrumb" className="py-2 text-xs text-[#969DAA]">
-      <ol className="flex items-center space-x-2 flex-wrap">
-        <li className="flex items-center space-x-2">
+    <nav aria-label="Breadcrumb" className={`py-1.5 text-xs ${navTextClass}`}>
+      <ol className="flex items-center gap-2 flex-wrap">
+        <li className="flex items-center">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/');
             }}
-            className="transition-colors flex items-center space-x-1 text-[#969DAA] hover:text-[#00E5E5]"
+            className={linkClass}
           >
-            <Home className="w-3.5 h-3.5 mr-1" />
+            <Home className="w-3.5 h-3.5" />
             <span>Home</span>
           </a>
         </li>
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           return (
-            <li key={idx} className="flex items-center space-x-2">
-              <span className="text-[#41434A]" aria-hidden="true">
+            <li key={idx} className="flex items-center gap-2">
+              <span className={separatorClass} aria-hidden="true">
                 /
               </span>
               {isLast || !item.path ? (
-                <span
-                  className="font-semibold text-[#F5F5F7]"
-                  aria-current="page"
-                >
+                <span className={currentClass} aria-current="page">
                   {item.label}
                 </span>
               ) : (
@@ -50,7 +57,11 @@ export function Breadcrumbs({ items, onNavigate, dark = true }: BreadcrumbsProps
                     e.preventDefault();
                     if (item.path) onNavigate(item.path);
                   }}
-                  className="transition-colors text-[#969DAA] hover:text-[#00E5E5]"
+                  className={
+                    dark
+                      ? 'transition-colors text-[#969DAA] hover:text-[#D9531E]'
+                      : 'transition-colors text-[#64748B] hover:text-[#D9531E]'
+                  }
                 >
                   {item.label}
                 </a>

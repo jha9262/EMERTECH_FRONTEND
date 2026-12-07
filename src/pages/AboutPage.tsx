@@ -5,8 +5,7 @@ import { SectionHeading } from '../components/SectionHeading';
 import { CallToAction } from '../components/CallToAction';
 import { SimplifiedEcosystemDiagram } from '../components/IndustrialVisuals';
 import { COMPANY_INFO } from '../data/products';
-import { TEAM_MEMBERS, TOTAL_TEAM_SIZE } from '../data/team';
-import { ShieldCheck, Cpu, Factory, MapPin, Mail, Phone, Server, Layers, Users, ExternalLink } from 'lucide-react';
+import { MapPin, Mail, Phone } from 'lucide-react';
 
 interface AboutPageProps {
   onNavigate: (path: string) => void;
@@ -109,102 +108,6 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 Every specification is backed by tested shop-floor performance—no vendor lock-in, just reliable hardware and software ready for production.
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* MEET OUR TEAM SECTION */}
-      <section className="bg-[#080D18] border-y border-[#292D36] py-18">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-3 max-w-2xl">
-              <div className="flex items-center space-x-3">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#00E5E5] font-bold block">
-                  Our People
-                </span>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#0B101B] text-[#C2C6D0] border border-[#292D36]">
-                  <Users className="w-3 h-3 mr-1.5 text-[#00E5E5]" />
-                  {TOTAL_TEAM_SIZE} Team Members
-                </span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-[#F5F5F7]">
-                Meet Our Team
-              </h2>
-              <p className="text-sm text-[#C2C6D0] leading-relaxed font-light">
-                Our team brings together expertise in software development, embedded systems, hardware engineering, and IoT development to build industrial technology solutions.
-              </p>
-            </div>
-          </div>
-
-          {/* Clean Grid of 6 Profile Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {TEAM_MEMBERS.map((member) => (
-              <div
-                key={member.name}
-                className="bg-[#0B101B] rounded-xl border border-[#292D36] p-6 shadow-sm hover:border-[#00E5E5]/60 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-start justify-between mb-4">
-                    {/* Tasteful Initials-Based Avatar */}
-                    <div className="w-12 h-12 rounded-xl bg-[#050505] text-[#00E5E5] flex items-center justify-center font-bold text-base tracking-wider border border-[#292D36] shadow-sm">
-                      <span className="font-mono">{member.initials}</span>
-                    </div>
-
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-[#00E5E5] bg-[#00E5E5]/10 px-2 py-0.5 rounded border border-[#00E5E5]/20">
-                      {member.discipline}
-                    </span>
-                  </div>
-
-                  <h3 className="text-base font-bold text-[#F5F5F7] tracking-tight">
-                    {member.name}
-                  </h3>
-                  <p className="text-xs font-medium text-[#969DAA] mt-1">
-                    {member.designation}
-                  </p>
-                </div>
-
-                {/* Email link for CTO Dishant Shah */}
-                {member.email ? (
-                  <div className="mt-5 pt-4 border-t border-[#292D36]">
-                    <a
-                      href={`mailto:${member.email}`}
-                      className="inline-flex items-center text-xs font-medium text-[#00E5E5] hover:underline transition-colors group"
-                      title={`Send email to ${member.name}`}
-                    >
-                      <Mail className="w-3.5 h-3.5 mr-1.5 text-[#00E5E5] shrink-0" />
-                      <span className="truncate font-mono text-[11px]">
-                        {member.email}
-                      </span>
-                    </a>
-                  </div>
-                ) : (
-                  <div className="mt-5 pt-4 border-t border-[#292D36] flex items-center text-[11px] text-[#969DAA] font-mono">
-                    <span>Emertech Electronics Systems</span>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-
-          {/* Note on overall team strength */}
-          <div className="bg-[#0B101B] rounded-xl p-5 border border-[#292D36] text-xs text-[#C2C6D0] flex items-center justify-between flex-wrap gap-3">
-            <div className="flex items-center space-x-2">
-              <span className="w-2 h-2 rounded-full bg-[#00E5E5] shrink-0" />
-              <span>
-                Backed by a dedicated <strong className="text-[#F5F5F7]">15-member team</strong> across core engineering, firmware, shop-floor fabrication, and quality assurance in Vadodara.
-              </span>
-            </div>
-            <a
-              href="/contact/"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/contact/');
-              }}
-              className="text-xs font-semibold text-[#00E5E5] hover:underline inline-flex items-center"
-            >
-              <span>Get in Touch with Our Team</span>
-              <ExternalLink className="w-3.5 h-3.5 ml-1" />
-            </a>
           </div>
         </div>
       </section>

@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, X } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { MegaMenu, MegaMenuType } from './MegaMenu';
 import { BrandLogo } from './BrandLogo';
 
@@ -8,17 +9,50 @@ interface SiteHeaderProps {
   onNavigate?: (path: string) => void;
 }
 
+type NavKey =
+  | 'home'
+  | 'products'
+  | 'services'
+  | 'solutions'
+  | 'demo'
+  | 'industries'
+  | 'about'
+  | 'contact';
+
+function resolveActiveNav(currentPath: string): NavKey | null {
+  const clean = currentPath.replace(/\/$/, '') || '/';
+  if (clean === '/') return 'home';
+  if (
+    clean.startsWith('/hardware') ||
+    clean.startsWith('/products') ||
+    clean.startsWith('/software')
+  ) {
+    return 'products';
+  }
+  if (clean.startsWith('/services')) return 'services';
+  if (clean.startsWith('/solutions')) return 'solutions';
+  if (clean.startsWith('/demo')) return 'demo';
+  if (clean.startsWith('/industries')) return 'industries';
+  if (clean.startsWith('/about')) return 'about';
+  if (clean.startsWith('/contact')) return 'contact';
+  return null;
+}
+
 export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
   const [activeMegaMenu, setActiveMegaMenu] = useState<MegaMenuType>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-  const menuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const menuTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const activeNav = resolveActiveNav(currentPath);
 
   // Close mega menu when clicking outside or pressing Escape
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
         setActiveMegaMenu(null);
+        setMobileMenuOpen(false);
       }
     }
 
@@ -60,56 +94,58 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
   const handleMenuMouseLeave = () => {
     menuTimeoutRef.current = setTimeout(() => {
       setActiveMegaMenu(null);
-    }, 250);
+    }, 220);
   };
 
-  const isCurrent = (path: string) => {
-    if (path === '/' && (currentPath === '/' || currentPath === '')) return true;
-    if (path !== '/' && currentPath.startsWith(path)) return true;
-    return false;
+  const renderActiveUnderline = (key: NavKey) => {
+    if (activeNav !== key) return null;
+    return (
+      <motion.span
+        layoutId="site-nav-active-underline"
+        transition={
+          shouldReduceMotion
+            ? { duration: 0 }
+            : { type: 'spring', stiffness: 420, damping: 32 }
+        }
+        className="absolute left-2.5 right-2.5 bottom-1 h-[2.5px] rounded-full bg-[#FF6B00] shadow-[0_0_10px_rgba(255,107,0,0.85)]"
+        aria-hidden="true"
+      />
+    );
   };
 
-  const isProductsActive =
-    currentPath.startsWith('/hardware') ||
-    currentPath.startsWith('/software') ||
-    currentPath.startsWith('/products');
-
-  const isHomeActive =
-    isCurrent('/') &&
-    !currentPath.startsWith('/solutions') &&
-    !currentPath.startsWith('/hardware') &&
-    !currentPath.startsWith('/software') &&
-    !currentPath.startsWith('/products') &&
-    !currentPath.startsWith('/demo') &&
-    !currentPath.startsWith('/services') &&
-    !currentPath.startsWith('/industries') &&
-    !currentPath.startsWith('/about') &&
-    !currentPath.startsWith('/contact');
+  const navItemClass = (isActive: boolean, isMenuOpen = false) =>
+    `relative px-2.5 xl:px-3.5 py-2 rounded-full text-[13px] xl:text-[13.5px] font-medium whitespace-nowrap transition-all duration-200 flex items-center gap-1 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00] ${
+      isActive
+        ? 'text-[#FFFFFF] font-semibold'
+        : isMenuOpen
+          ? 'text-[#FFFFFF] bg-white/[0.12]'
+          : 'text-slate-200/90 hover:text-[#FFFFFF] hover:bg-white/[0.08]'
+    }`;
 
   return (
-    <header CZXCX
+    <header
       ref={headerRef}
-      className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm transition-all duration-200"
+      className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 pb-2 pointer-events-none"
       onMouseLeave={handleMenuMouseLeave}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-16 gap-4">
-          {/* Left: Mobile/Drawer Toggle & Emertech Brand Logo */}
-          <div className="flex items-center space-x-3 sm:space-x-4">
-            {/* Minimal two-bar hamburger */}
+      <div className="relative max-w-[1260px] mx-auto pointer-events-auto">
+        {/* DoorPay-inspired Floating Dark Navy Pill Navbar */}
+        <div className="preserve-white flex items-center justify-between gap-3 pl-3.5 pr-4 sm:pl-4 sm:pr-5 lg:pl-2 lg:pr-6 h-[62px] rounded-full bg-[#0A1628]/94 backdrop-blur-xl border border-white/12 ring-1 ring-inset ring-white/[0.05] shadow-[0_14px_38px_-10px_rgba(8,15,35,0.45),0_4px_14px_-4px_rgba(15,23,42,0.22)]">
+          {/* Left: Mobile Drawer Toggle & Emertech Brand Logo */}
+          <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors focus:outline-none focus:ring-1 focus:ring-orange-500"
+              className="lg:hidden p-2 text-slate-200 hover:text-white hover:bg-white/10 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]"
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? (
-                <X className="w-5 h-5 text-slate-800" />
+                <X className="w-5 h-5 text-white" />
               ) : (
-                <div className="w-5 flex flex-col space-y-1.5 py-1">
-                  <span className="block h-[2px] w-5 bg-slate-800" />
-                  <span className="block h-[2px] w-3.5 bg-slate-800" />
+                <div className="w-5 flex flex-col space-y-1.5 py-0.5">
+                  <span className="block h-[2px] w-5 bg-white rounded-full" />
+                  <span className="block h-[2px] w-3.5 bg-[#FF6B00] rounded-full" />
                 </div>
               )}
             </button>
@@ -117,38 +153,55 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
             <a
               href="/"
               onClick={(e) => handleLinkClick(e, '/')}
-              className="flex items-center gap-2.5 group shrink-0"
+              className="flex items-center group shrink-0"
               aria-label="Emertech Electronics Systems Home"
             >
-              <BrandLogo />
+              <BrandLogo variant="navbar" />
             </a>
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex items-center gap-0.5 xl:gap-1"
+          >
             {/* 1. Home */}
             <a
               href="/"
               onClick={(e) => handleLinkClick(e, '/')}
               onMouseEnter={() => setActiveMegaMenu(null)}
-              className={`nav-link whitespace-nowrap ${isHomeActive ? 'active' : ''}`}
+              className={navItemClass(activeNav === 'home')}
             >
-              Home
+              <span>Home</span>
+              {renderActiveUnderline('home')}
             </a>
 
             {/* 2. Products (Mega Menu Trigger) */}
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setActiveMegaMenu(activeMegaMenu === 'products' ? null : 'products')}
+                onClick={() =>
+                  setActiveMegaMenu(activeMegaMenu === 'products' ? null : 'products')
+                }
                 onMouseEnter={() => handleMenuMouseEnter('products')}
-                className={`nav-link flex items-center gap-1 whitespace-nowrap cursor-pointer focus:outline-none ${isProductsActive || activeMegaMenu === 'products' ? 'active' : ''
-                  }`}
+                className={navItemClass(
+                  activeNav === 'products',
+                  activeMegaMenu === 'products',
+                )}
                 aria-expanded={activeMegaMenu === 'products'}
                 aria-haspopup="true"
               >
                 <span>Products</span>
-                <ChevronDown className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${activeMegaMenu === 'products' ? 'rotate-180' : ''}`} />
+                <ChevronDown
+                  className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${
+                    activeMegaMenu === 'products'
+                      ? 'rotate-180 text-[#FF6B00]'
+                      : activeNav === 'products'
+                        ? 'text-[#FF6B00]'
+                        : 'text-slate-300'
+                  }`}
+                />
+                {renderActiveUnderline('products')}
               </button>
             </div>
 
@@ -156,15 +209,28 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setActiveMegaMenu(activeMegaMenu === 'services' ? null : 'services')}
+                onClick={() =>
+                  setActiveMegaMenu(activeMegaMenu === 'services' ? null : 'services')
+                }
                 onMouseEnter={() => handleMenuMouseEnter('services')}
-                className={`nav-link flex items-center gap-1 whitespace-nowrap cursor-pointer focus:outline-none ${isCurrent('/services') || activeMegaMenu === 'services' ? 'active' : ''
-                  }`}
+                className={navItemClass(
+                  activeNav === 'services',
+                  activeMegaMenu === 'services',
+                )}
                 aria-expanded={activeMegaMenu === 'services'}
                 aria-haspopup="true"
               >
                 <span>Services</span>
-                <ChevronDown className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${activeMegaMenu === 'services' ? 'rotate-180' : ''}`} />
+                <ChevronDown
+                  className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${
+                    activeMegaMenu === 'services'
+                      ? 'rotate-180 text-[#FF6B00]'
+                      : activeNav === 'services'
+                        ? 'text-[#FF6B00]'
+                        : 'text-slate-300'
+                  }`}
+                />
+                {renderActiveUnderline('services')}
               </button>
             </div>
 
@@ -172,15 +238,28 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setActiveMegaMenu(activeMegaMenu === 'solutions' ? null : 'solutions')}
+                onClick={() =>
+                  setActiveMegaMenu(activeMegaMenu === 'solutions' ? null : 'solutions')
+                }
                 onMouseEnter={() => handleMenuMouseEnter('solutions')}
-                className={`nav-link flex items-center gap-1 whitespace-nowrap cursor-pointer focus:outline-none ${isCurrent('/solutions') || activeMegaMenu === 'solutions' ? 'active' : ''
-                  }`}
+                className={navItemClass(
+                  activeNav === 'solutions',
+                  activeMegaMenu === 'solutions',
+                )}
                 aria-expanded={activeMegaMenu === 'solutions'}
                 aria-haspopup="true"
               >
                 <span>Solutions</span>
-                <ChevronDown className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${activeMegaMenu === 'solutions' ? 'rotate-180' : ''}`} />
+                <ChevronDown
+                  className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${
+                    activeMegaMenu === 'solutions'
+                      ? 'rotate-180 text-[#FF6B00]'
+                      : activeNav === 'solutions'
+                        ? 'text-[#FF6B00]'
+                        : 'text-slate-300'
+                  }`}
+                />
+                {renderActiveUnderline('solutions')}
               </button>
             </div>
 
@@ -189,24 +268,38 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
               href="/demo/"
               onClick={(e) => handleLinkClick(e, '/demo/')}
               onMouseEnter={() => setActiveMegaMenu(null)}
-              className={`nav-link whitespace-nowrap ${isCurrent('/demo') ? 'active' : ''}`}
+              className={navItemClass(activeNav === 'demo')}
             >
-              Demo
+              <span>Demo</span>
+              {renderActiveUnderline('demo')}
             </a>
 
             {/* 6. Industries (Mega Menu Trigger) */}
             <div className="relative">
               <button
                 type="button"
-                onClick={() => setActiveMegaMenu(activeMegaMenu === 'industries' ? null : 'industries')}
+                onClick={() =>
+                  setActiveMegaMenu(activeMegaMenu === 'industries' ? null : 'industries')
+                }
                 onMouseEnter={() => handleMenuMouseEnter('industries')}
-                className={`nav-link flex items-center gap-1 whitespace-nowrap cursor-pointer focus:outline-none ${isCurrent('/industries') || activeMegaMenu === 'industries' ? 'active' : ''
-                  }`}
+                className={navItemClass(
+                  activeNav === 'industries',
+                  activeMegaMenu === 'industries',
+                )}
                 aria-expanded={activeMegaMenu === 'industries'}
                 aria-haspopup="true"
               >
                 <span>Industries</span>
-                <ChevronDown className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${activeMegaMenu === 'industries' ? 'rotate-180' : ''}`} />
+                <ChevronDown
+                  className={`w-3.5 h-3.5 mt-0.5 transition-transform duration-200 ${
+                    activeMegaMenu === 'industries'
+                      ? 'rotate-180 text-[#FF6B00]'
+                      : activeNav === 'industries'
+                        ? 'text-[#FF6B00]'
+                        : 'text-slate-300'
+                  }`}
+                />
+                {renderActiveUnderline('industries')}
               </button>
             </div>
 
@@ -215,9 +308,10 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
               href="/about/"
               onClick={(e) => handleLinkClick(e, '/about/')}
               onMouseEnter={() => setActiveMegaMenu(null)}
-              className={`nav-link whitespace-nowrap ${isCurrent('/about') ? 'active' : ''}`}
+              className={navItemClass(activeNav === 'about')}
             >
-              About Us
+              <span>About Us</span>
+              {renderActiveUnderline('about')}
             </a>
 
             {/* 8. Contact */}
@@ -225,163 +319,189 @@ export function SiteHeader({ currentPath = '/', onNavigate }: SiteHeaderProps) {
               href="/contact/"
               onClick={(e) => handleLinkClick(e, '/contact/')}
               onMouseEnter={() => setActiveMegaMenu(null)}
-              className={`nav-link whitespace-nowrap ${isCurrent('/contact') ? 'active' : ''}`}
+              className={navItemClass(activeNav === 'contact')}
             >
-              Contact
+              <span>Contact</span>
+              {renderActiveUnderline('contact')}
             </a>
           </nav>
         </div>
-      </div>
 
-      {/* Full-Width Reusable Mega Menu Component */}
-      <MegaMenu
-        activeMenu={activeMegaMenu}
-        onMouseEnter={() => {
-          if (menuTimeoutRef.current) {
-            clearTimeout(menuTimeoutRef.current);
-            menuTimeoutRef.current = null;
-          }
-        }}
-        onMouseLeave={handleMenuMouseLeave}
-        onClose={() => setActiveMegaMenu(null)}
-        onNavigate={(path) => {
-          setActiveMegaMenu(null);
-          setMobileMenuOpen(false);
-          if (onNavigate) {
-            onNavigate(path);
-          } else {
-            window.location.href = path;
-          }
-        }}
-      />
+        {/* Full-Width Reusable Mega Menu Component */}
+        <MegaMenu
+          activeMenu={activeMegaMenu}
+          onMouseEnter={() => {
+            if (menuTimeoutRef.current) {
+              clearTimeout(menuTimeoutRef.current);
+              menuTimeoutRef.current = null;
+            }
+          }}
+          onMouseLeave={handleMenuMouseLeave}
+          onClose={() => setActiveMegaMenu(null)}
+          onNavigate={(path) => {
+            setActiveMegaMenu(null);
+            setMobileMenuOpen(false);
+            if (onNavigate) {
+              onNavigate(path);
+            } else {
+              window.location.href = path;
+            }
+          }}
+        />
 
-      {/* Mobile Responsive Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#41434A] bg-[#050505] px-4 pt-3 pb-8 space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl">
-          <div className="space-y-2">
-            {/* 1. Home */}
-            <a
-              href="/"
-              onClick={(e) => handleLinkClick(e, '/')}
-              className={`block px-3 py-2 rounded-md text-sm font-medium ${isCurrent('/') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
+        {/* Mobile Responsive Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div className="preserve-white lg:hidden mt-2.5 rounded-2xl border border-white/12 bg-[#0A1628]/96 backdrop-blur-xl px-4 pt-3 pb-6 space-y-3 max-h-[82vh] overflow-y-auto shadow-2xl">
+            <div className="space-y-1.5">
+              {/* 1. Home */}
+              <a
+                href="/"
+                onClick={(e) => handleLinkClick(e, '/')}
+                className={`block px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                  activeNav === 'home'
+                    ? 'text-white bg-white/10 border-l-2 border-[#FF6B00]'
+                    : 'text-slate-200 hover:text-white hover:bg-white/[0.06]'
                 }`}
-            >
-              Home
-            </a>
+              >
+                Home
+              </a>
 
-            {/* 2. Products Accordion */}
-            <div className="pt-1">
-              <div className="px-3 py-1.5 text-xs font-mono uppercase tracking-wider text-[#00E5E5] font-bold">
-                Products
+              {/* 2. Products Accordion */}
+              <div className="pt-1">
+                <div className="px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-[#FF6B00] font-bold">
+                  Products
+                </div>
+                <div className="pl-3.5 space-y-1 border-l border-white/15 ml-3.5 mt-1">
+                  <a
+                    href="/hardware/dcn-process-controller/"
+                    onClick={(e) =>
+                      handleLinkClick(e, '/hardware/dcn-process-controller/')
+                    }
+                    className="block px-2.5 py-1.5 rounded-lg text-xs text-slate-200 hover:text-[#FF6B00] hover:bg-white/[0.05] transition-colors"
+                  >
+                    · DCN &amp; Process Controller
+                  </a>
+                  <a
+                    href="/hardware/central-server/"
+                    onClick={(e) => handleLinkClick(e, '/hardware/central-server/')}
+                    className="block px-2.5 py-1.5 rounded-lg text-xs text-slate-200 hover:text-[#FF6B00] hover:bg-white/[0.05] transition-colors"
+                  >
+                    · Central Server
+                  </a>
+                  <a
+                    href="/hardware/wireless-data-gateway/"
+                    onClick={(e) =>
+                      handleLinkClick(e, '/hardware/wireless-data-gateway/')
+                    }
+                    className="block px-2.5 py-1.5 rounded-lg text-xs text-slate-200 hover:text-[#FF6B00] hover:bg-white/[0.05] transition-colors"
+                  >
+                    · Wireless Data Gateway
+                  </a>
+                  <a
+                    href="/hardware/specification/"
+                    onClick={(e) => handleLinkClick(e, '/hardware/specification/')}
+                    className="block px-2.5 py-1.5 rounded-lg text-xs text-slate-200 hover:text-[#FF6B00] hover:bg-white/[0.05] transition-colors"
+                  >
+                    · Hardware Specifications &amp; Datasheet
+                  </a>
+                  <a
+                    href="/software/fluxora/"
+                    onClick={(e) => handleLinkClick(e, '/software/fluxora/')}
+                    className="block px-2.5 py-1.5 rounded-lg text-xs text-slate-200 hover:text-[#FF6B00] hover:bg-white/[0.05] transition-colors"
+                  >
+                    · Fluxora PID Monitor
+                  </a>
+                  <a
+                    href="/software/"
+                    onClick={(e) => handleLinkClick(e, '/software/')}
+                    className="block px-2.5 py-1.5 rounded-lg text-xs text-[#FF6B00] font-semibold"
+                  >
+                    · All Software Platforms (9) →
+                  </a>
+                </div>
               </div>
-              <div className="pl-4 space-y-1.5 border-l border-[#292D36] ml-3 mt-1">
-                <a
-                  href="/hardware/dcn-process-controller/"
-                  onClick={(e) => handleLinkClick(e, '/hardware/dcn-process-controller/')}
-                  className="block px-2 py-1 text-xs text-[#C2C6D0] hover:text-[#00E5E5]"
-                >
-                  · DCN &amp; Process Controller
-                </a>
-                <a
-                  href="/hardware/central-server/"
-                  onClick={(e) => handleLinkClick(e, '/hardware/central-server/')}
-                  className="block px-2 py-1 text-xs text-[#C2C6D0] hover:text-[#00E5E5]"
-                >
-                  · Central Server
-                </a>
-                <a
-                  href="/hardware/wireless-data-gateway/"
-                  onClick={(e) => handleLinkClick(e, '/hardware/wireless-data-gateway/')}
-                  className="block px-2 py-1 text-xs text-[#C2C6D0] hover:text-[#00E5E5]"
-                >
-                  · Wireless Data Gateway
-                </a>
-                <a
-                  href="/hardware/specification/"
-                  onClick={(e) => handleLinkClick(e, '/hardware/specification/')}
-                  className="block px-2 py-1 text-xs text-[#C2C6D0] hover:text-[#00E5E5]"
-                >
-                  · Hardware Specifications &amp; Datasheet
-                </a>
-                <a
-                  href="/software/fluxora/"
-                  onClick={(e) => handleLinkClick(e, '/software/fluxora/')}
-                  className="block px-2 py-1 text-xs text-[#C2C6D0] hover:text-[#00E5E5]"
-                >
-                  · Fluxora PID Monitor
-                </a>
-                <a
-                  href="/software/"
-                  onClick={(e) => handleLinkClick(e, '/software/')}
-                  className="block px-2 py-1 text-xs text-[#00E5E5] font-medium"
-                >
-                  · All Software Platforms (9) →
-                </a>
-              </div>
+
+              {/* 3. Services */}
+              <a
+                href="/services/"
+                onClick={(e) => handleLinkClick(e, '/services/')}
+                className={`block px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                  activeNav === 'services'
+                    ? 'text-white bg-white/10 border-l-2 border-[#FF6B00]'
+                    : 'text-slate-200 hover:text-white hover:bg-white/[0.06]'
+                }`}
+              >
+                Services
+              </a>
+
+              {/* 4. Solutions */}
+              <a
+                href="/solutions/"
+                onClick={(e) => handleLinkClick(e, '/solutions/')}
+                className={`block px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                  activeNav === 'solutions'
+                    ? 'text-white bg-white/10 border-l-2 border-[#FF6B00]'
+                    : 'text-slate-200 hover:text-white hover:bg-white/[0.06]'
+                }`}
+              >
+                Solutions
+              </a>
+
+              {/* 5. Demo */}
+              <a
+                href="/demo/"
+                onClick={(e) => handleLinkClick(e, '/demo/')}
+                className={`block px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                  activeNav === 'demo'
+                    ? 'text-white bg-white/10 border-l-2 border-[#FF6B00]'
+                    : 'text-slate-200 hover:text-white hover:bg-white/[0.06]'
+                }`}
+              >
+                Demo
+              </a>
+
+              {/* 6. Industries */}
+              <a
+                href="/industries/"
+                onClick={(e) => handleLinkClick(e, '/industries/')}
+                className={`block px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                  activeNav === 'industries'
+                    ? 'text-white bg-white/10 border-l-2 border-[#FF6B00]'
+                    : 'text-slate-200 hover:text-white hover:bg-white/[0.06]'
+                }`}
+              >
+                Industries
+              </a>
+
+              {/* 7. About Us */}
+              <a
+                href="/about/"
+                onClick={(e) => handleLinkClick(e, '/about/')}
+                className={`block px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                  activeNav === 'about'
+                    ? 'text-white bg-white/10 border-l-2 border-[#FF6B00]'
+                    : 'text-slate-200 hover:text-white hover:bg-white/[0.06]'
+                }`}
+              >
+                About Us
+              </a>
+
+              {/* 8. Contact */}
+              <a
+                href="/contact/"
+                onClick={(e) => handleLinkClick(e, '/contact/')}
+                className={`block px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
+                  activeNav === 'contact'
+                    ? 'text-white bg-white/10 border-l-2 border-[#FF6B00]'
+                    : 'text-slate-200 hover:text-white hover:bg-white/[0.06]'
+                }`}
+              >
+                Contact
+              </a>
             </div>
-
-            {/* 3. Services */}
-            <a
-              href="/services/"
-              onClick={(e) => handleLinkClick(e, '/services/')}
-              className={`block px-3 py-2 rounded-md text-sm font-medium ${isCurrent('/services') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-                }`}
-            >
-              Services
-            </a>
-
-            {/* 4. Solutions */}
-            <a
-              href="/solutions/"
-              onClick={(e) => handleLinkClick(e, '/solutions/')}
-              className={`block px-3 py-2 rounded-md text-sm font-medium ${isCurrent('/solutions') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-                }`}
-            >
-              Solutions
-            </a>
-
-            {/* 5. Demo */}
-            <a
-              href="/demo/"
-              onClick={(e) => handleLinkClick(e, '/demo/')}
-              className={`block px-3 py-2 rounded-md text-sm font-medium ${isCurrent('/demo') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-                }`}
-            >
-              Demo
-            </a>
-
-            {/* 6. Industries */}
-            <a
-              href="/industries/"
-              onClick={(e) => handleLinkClick(e, '/industries/')}
-              className={`block px-3 py-2 rounded-md text-sm font-medium ${isCurrent('/industries') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-                }`}
-            >
-              Industries
-            </a>
-
-            {/* 7. About Us */}
-            <a
-              href="/about/"
-              onClick={(e) => handleLinkClick(e, '/about/')}
-              className={`block px-3 py-2 rounded-md text-sm font-medium ${isCurrent('/about') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-                }`}
-            >
-              About Us
-            </a>
-
-            {/* 8. Contact */}
-            <a
-              href="/contact/"
-              onClick={(e) => handleLinkClick(e, '/contact/')}
-              className={`block px-3 py-2 rounded-md text-sm font-medium ${isCurrent('/contact') ? 'text-[#00E5E5] bg-[#0B101B]' : 'text-[#F5F5F7] hover:text-[#00E5E5]'
-                }`}
-            >
-              Contact
-            </a>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </header>
   );
 }

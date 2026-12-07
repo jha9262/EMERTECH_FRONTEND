@@ -822,8 +822,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {Array.from({ length: 7 }, (_, realIndex) => (
         <div
           key={realIndex}
-          className={`w-full min-h-[calc(100vh-64px)] min-h-[calc(100dvh-64px)] flex flex-col justify-center py-6 sm:py-10 ${realIndex === 0 ? 'home-hero-background' : ''
-            }`}
+          className={`w-full flex flex-col justify-center ${
+            realIndex === 0
+              ? 'home-hero-background min-h-screen min-h-[100dvh]'
+              : 'min-h-[calc(100vh-64px)] min-h-[calc(100dvh-64px)] py-6 sm:py-10'
+          }`}
         >
           {renderSlideContent(realIndex)}
         </div>

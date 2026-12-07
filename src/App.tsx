@@ -879,12 +879,16 @@ export default function App() {
   const isHomePage = isHomeRoutePath(currentPath);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#050505] text-[#F5F5F7] font-sans selection:bg-[#00E5E5] selection:text-black">
-      {/* Redesigned Clean Header */}
+    <div
+      className={`min-h-screen flex flex-col font-sans selection:bg-[#FF6B00] selection:text-white ${
+        isHomePage ? 'bg-[#060D1A] text-[#0F172A]' : 'bg-white text-[#0F172A]'
+      }`}
+    >
+      {/* Floating DoorPay-style Navy Pill Header */}
       <SiteHeader currentPath={currentPath} onNavigate={handleNavigate} />
 
       {/* Main Page Content */}
-      <main className={isHomePage ? 'relative' : 'flex-1'}>
+      <main className={isHomePage ? 'relative' : 'flex-1 pt-20 sm:pt-[84px]'}>
         {renderCurrentPage()}
       </main>
 

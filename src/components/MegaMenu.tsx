@@ -228,35 +228,36 @@ export function MegaMenu({ activeMenu, onClose, onNavigate, onMouseEnter, onMous
   };
 
   return (
-    <div 
-      className="absolute top-full left-0 w-full bg-[#050505] border-b border-[#41434A] z-50 shadow-2xl transition-all duration-200 animate-fadeIn"
+    <div
+      className="absolute top-full left-0 right-0 mt-2.5 rounded-2xl bg-white/98 backdrop-blur-xl border border-slate-200/90 z-50 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22)] transition-all duration-200"
       role="region"
       aria-label={`${data.heading} Mega Menu`}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10 py-10 lg:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Column: Heading with EPAM Gradient */}
+          {/* Left Column: Heading with Orange Accent */}
           <div className="lg:col-span-3">
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-normal tracking-tight text-white leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight text-[#0F172A] leading-tight">
               <span className="epam-gradient-text">{data.heading}</span>
             </h2>
+            <p className="mt-2 text-xs font-mono uppercase tracking-wider text-slate-500">
+              Emertech Industrial Platform
+            </p>
           </div>
 
-          {/* Content Columns with Cyan Categories and Clean Text List */}
-          <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+          {/* Content Columns with Clean Charcoal & Orange Hierarchy */}
+          <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
             {data.columns.map((columnGroups, colIdx) => (
-              <div key={colIdx} className="space-y-8 sm:space-y-10">
+              <div key={colIdx} className="space-y-7 sm:space-y-8">
                 {columnGroups.map((group, grpIdx) => (
-                  <div key={grpIdx} className="space-y-3.5">
-                    {/* Category Title in Electric Cyan */}
-                    <h3 className="text-[17px] sm:text-[19px] font-medium text-[#00E5E5] tracking-tight">
+                  <div key={grpIdx} className="space-y-3">
+                    <h3 className="text-[15px] sm:text-[16px] font-semibold text-[#FF6B00] tracking-tight">
                       {group.category}
                     </h3>
 
-                    {/* Subcategory Links List */}
-                    <ul className="space-y-2.5">
+                    <ul className="space-y-2">
                       {group.items.map((item, itemIdx) => (
                         <li key={itemIdx}>
                           <a
@@ -264,7 +265,7 @@ export function MegaMenu({ activeMenu, onClose, onNavigate, onMouseEnter, onMous
                             onClick={(e) => handleLinkClick(e, item.route, item.isExternal)}
                             target={item.isExternal ? '_blank' : undefined}
                             rel={item.isExternal ? 'noopener noreferrer' : undefined}
-                            className="text-[14px] text-[#C2C6D0] hover:text-[#00E5E5] transition-colors duration-150 inline-flex items-center group leading-snug"
+                            className="text-[13.5px] text-slate-600 hover:text-[#FF6B00] transition-colors duration-150 inline-flex items-center group leading-snug"
                           >
                             <span>{item.label}</span>
                             {item.isExternal && (

@@ -1,22 +1,36 @@
-export type HardwareDiagramVariant = 'process-controller' | 'central-server';
+export type HardwareDiagramVariant =
+  | 'process-controller'
+  | 'central-server'
+  | 'wireless-gateway';
+
+export type HardwareIconName =
+  | 'sliders'
+  | 'lock'
+  | 'shield'
+  | 'shieldAlert'
+  | 'flame'
+  | 'database'
+  | 'fileCheck'
+  | 'fileSpreadsheet'
+  | 'server'
+  | 'network'
+  | 'users'
+  | 'monitor'
+  | 'refresh'
+  | 'hardDrive'
+  | 'wifi';
 
 export interface CapabilityItem {
   id: string;
   title: string;
   description: string;
-  icon:
-    | 'sliders'
-    | 'lock'
-    | 'shield'
-    | 'flame'
-    | 'database'
-    | 'fileCheck'
-    | 'server'
-    | 'network'
-    | 'users'
-    | 'monitor'
-    | 'refresh'
-    | 'hardDrive';
+  icon: HardwareIconName;
+}
+
+export interface HeroCapabilityCard {
+  title: string;
+  subtitle: string;
+  icon: HardwareIconName;
 }
 
 export interface WorkflowStepItem {
@@ -46,6 +60,7 @@ export interface HardwareDetailPageData {
   slug: string;
   categoryLabel: string;
   name: string;
+  tagline: string;
   modelBadge: string;
   shortDescription: string;
   enquiryCtaLabel: string;
@@ -57,12 +72,17 @@ export interface HardwareDetailPageData {
     label: string;
     value: string;
   }[];
+  heroCapabilities: HeroCapabilityCard[];
   heroMedia: {
     type: 'image' | 'diagram';
     imageUrl?: string;
     imageAlt?: string;
-    captionTitle: string;
-    captionDetail: string;
+    imagePosition?: string;
+    aspectClass?: string;
+    hideOverlay?: boolean;
+    captionTitle?: string;
+    captionDetail?: string;
+    badge?: string;
   };
   overview: {
     heading: string;
@@ -101,22 +121,53 @@ export const DCN_PROCESS_CONTROLLER_PAGE: HardwareDetailPageData = {
   slug: 'dcn-process-controller',
   categoryLabel: 'Industrial Process Controllers',
   name: 'DCN & Process Controller',
-  modelBadge: 'Industrial Hardware · HC-4Z-230V-SOP / DCN Control',
+  tagline: 'Intelligent Control. Reliable Operations.',
+  modelBadge: 'HC-4Z-230V-SOP',
   shortDescription:
-    'Integrates existing shop-floor PID temperature controllers and heating blankets into a unified monitoring, SOP-locked control, and overheat protection system with no panel rewiring.',
+    'Bring existing industrial temperature controllers into a unified system for process monitoring, recipe management and equipment protection.',
   enquiryCtaLabel: 'Request Technical Enquiry',
+  secondaryCta: {
+    label: 'Explore Capabilities',
+    href: '#capabilities',
+  },
   heroHighlights: [
     { label: 'PID Integration', value: 'Autonics & Modbus RTU' },
     { label: 'Process Lock', value: 'SOP Keypad Enforcement' },
     { label: 'Thermal Safety', value: '< 50 ms Overheat Cutoff' },
     { label: 'Batch Records', value: 'Automated PDF & Excel' },
   ],
+  heroCapabilities: [
+    {
+      title: 'PID Integration',
+      subtitle: 'Autonics & Modbus RTU',
+      icon: 'sliders',
+    },
+    {
+      title: 'Process Management',
+      subtitle: 'SOP keypad enforcement',
+      icon: 'lock',
+    },
+    {
+      title: 'Thermal Protection',
+      subtitle: 'Overheat protection',
+      icon: 'shieldAlert',
+    },
+    {
+      title: 'Digital Records',
+      subtitle: 'Automated PDF & Excel reporting',
+      icon: 'fileSpreadsheet',
+    },
+  ],
   heroMedia: {
     type: 'image',
     imageUrl: '/assets/hero-industrial-heating.png',
-    imageAlt: 'DCN & Process Controller installed on industrial composite blade heating blankets',
+    imageAlt:
+      'DCN & Process Controller installed on multi-zone mould heating panels with orange thermal blankets',
+    imagePosition: 'object-center',
     captionTitle: 'Shop-Floor Thermal Control Retrofit',
-    captionDetail: 'Connects directly to existing RS485 PID terminals while guarding every heating blanket.',
+    captionDetail:
+      'Direct RS485 interface for multi-zone mould heating panels and active blanket protection.',
+    badge: 'Zero Rewiring',
   },
   overview: {
     heading: 'Centralized Control for Shop-Floor Heating & Process Panels',
@@ -341,13 +392,14 @@ export const CENTRAL_SERVER_PAGE: HardwareDetailPageData = {
   slug: 'central-server',
   categoryLabel: 'On-Premises Industrial Computing',
   name: 'Central Server',
-  modelBadge: 'Local Server · Industrial SBC / PC',
+  tagline: 'Centralized Intelligence. Uninterrupted Control.',
+  modelBadge: 'Industrial SBC / PC',
   shortDescription:
-    'On-premises industrial server (Single Board Computer or Industrial PC) that hosts Emertech applications locally, authenticates field nodes over SSL/TLS, stores historical records, and operates 100% offline inside your plant LAN.',
-  enquiryCtaLabel: 'Enquire About Deployment',
+    'High-performance industrial server that aggregates all DCN controllers, manages recipes, stores historical data and provides real-time plant-wide visibility.',
+  enquiryCtaLabel: 'Request Technical Enquiry',
   secondaryCta: {
-    label: 'View Server Specifications',
-    href: '#specifications',
+    label: 'Explore Capabilities',
+    href: '#capabilities',
   },
   heroHighlights: [
     { label: 'Operation Mode', value: '100% Offline On-Premise' },
@@ -355,11 +407,38 @@ export const CENTRAL_SERVER_PAGE: HardwareDetailPageData = {
     { label: 'Security', value: 'SSL/TLS Device Auth' },
     { label: 'Client Access', value: 'Multi-Device Browser UI' },
   ],
+  heroCapabilities: [
+    {
+      title: 'Multi-Controller Hub',
+      subtitle: 'Aggregates all plant DCN nodes',
+      icon: 'server',
+    },
+    {
+      title: 'Recipe & Batch Management',
+      subtitle: 'Central SOP profiles & locks',
+      icon: 'sliders',
+    },
+    {
+      title: 'Historical Data Logging',
+      subtitle: 'On-premises relational DB',
+      icon: 'database',
+    },
+    {
+      title: 'Redundant Power & Failover',
+      subtitle: '100% offline auto-recovery',
+      icon: 'refresh',
+    },
+  ],
   heroMedia: {
-    type: 'diagram',
+    type: 'image',
+    imageUrl: '/assets/central-server-control-room.jpg',
+    imageAlt:
+      'Clean industrial server rack with fanless edge compute host inside modern factory control room',
+    imagePosition: 'object-center',
     captionTitle: 'Self-Contained On-Premises Compute Host',
     captionDetail:
-      'Hosts the application runtime, relational history, and encryption keys inside your factory network with zero cloud dependency.',
+      'Hosts the application runtime, relational history, and encryption keys inside your factory network.',
+    badge: 'Zero Rewiring',
   },
   overview: {
     heading: 'Dedicated On-Premises Engine for Continuous Factory Operations',
@@ -572,5 +651,259 @@ export const CENTRAL_SERVER_PAGE: HardwareDetailPageData = {
     enquiryDescription:
       'Discuss your factory LAN layout, number of monitored stations, and software modules with our engineering team.',
     enquiryButtonLabel: 'Request Architecture Consultation',
+  },
+};
+
+export const WIRELESS_DATA_GATEWAY_PAGE: HardwareDetailPageData = {
+  slug: 'wireless-data-gateway',
+  categoryLabel: 'Industrial Edge Gateways',
+  name: 'Wireless Data Gateway',
+  tagline: 'Seamless Connectivity. Zero Downtime.',
+  modelBadge: 'DCN Series',
+  shortDescription:
+    'Industrial-grade wireless data gateway that bridges legacy RS485 devices to modern networks with secure, low-latency communication and automatic failover.',
+  enquiryCtaLabel: 'Request Technical Enquiry',
+  secondaryCta: {
+    label: 'Explore Capabilities',
+    href: '#capabilities',
+  },
+  heroHighlights: [
+    { label: 'Wireless Backhaul', value: 'Wi-Fi, GPRS, Ethernet & BLE 5.0' },
+    { label: 'Field Interfaces', value: 'Up to 4 RS-485, RS-232 & 16 DI/DO' },
+    { label: 'Edge Buffer', value: '64 GB Store-and-Forward' },
+    { label: 'Security', value: 'TLS, AES-256 & Secure Boot' },
+  ],
+  heroCapabilities: [
+    {
+      title: 'Dual-Band Industrial Wi-Fi + 4G',
+      subtitle: 'Wi-Fi, optional GPRS, Ethernet & BLE 5.0',
+      icon: 'wifi',
+    },
+    {
+      title: 'RS485 / Modbus Bridge',
+      subtitle: 'Up to 4 RS-485 ports, RS-232 & 16 I/O',
+      icon: 'network',
+    },
+    {
+      title: 'Edge Buffering & Store-Forward',
+      subtitle: '64 GB local outage storage',
+      icon: 'hardDrive',
+    },
+    {
+      title: 'Encrypted Secure Tunnel',
+      subtitle: 'TLS, AES-256 & secure boot',
+      icon: 'shield',
+    },
+  ],
+  heroMedia: {
+    type: 'image',
+    imageUrl: '/assets/industrial-iot-factory-background.png',
+    imageAlt:
+      'Emertech Wireless Data Gateway DCN Series mounted on an industrial factory panel connected to sensors',
+    imagePosition: 'object-center',
+    aspectClass: 'aspect-video',
+    hideOverlay: true,
+  },
+  overview: {
+    heading: 'Industrial Data Collection & Field-to-Network Bridge',
+    summary:
+      'Legacy factory machinery—energy meters, PLCs, field sensors, and relay switches—communicate over isolated serial RS-485 and RS-232 buses. The Emertech Wireless Data Gateway (DCN Series) gathers multi-protocol telemetry right at the equipment panel, buffers readings safely in 64 GB industrial storage during network outages, and streams encrypted telemetry over Wi-Fi, Ethernet, or cellular uplinks.',
+    challengeTitle: 'Connectivity Challenges on Legacy Shop Floors',
+    challenges: [
+      'Pulling long armored Ethernet runs across active manufacturing bays drives high downtime and cost.',
+      'Field serial devices (Modbus RTU / PROFIBUS) sit isolated without unified cloud or SCADA visibility.',
+      'Temporary wireless drops erase critical production meter and sensor samples.',
+      'Unsecured plaintext telemetry across shared plant networks exposes operational endpoints.',
+    ],
+    valueTitle: 'Why Engineering Teams Deploy DCN Wireless Gateways',
+    values: [
+      'Zero long-run cabling: connects directly at existing RS-485/RS-232 ports and digital I/O blocks.',
+      '64 GB industrial-grade store-and-forward memory ensures zero data loss across WAN or LAN drops.',
+      'Multi-protocol translation natively supports Modbus, PROFIBUS, MQTT(S), HTTP(S), and UDP.',
+      'End-to-end TLS & AES-256 encryption paired with secure boot and FOTA remote firmware updates.',
+    ],
+  },
+  capabilitiesHeading: 'Built for Field Connectivity',
+  capabilitiesSubtitle:
+    'Multi-interface industrial telemetry acquisition with hardened wireless backhaul and local outage resilience.',
+  capabilities: [
+    {
+      id: 'wireless-connectivity',
+      title: 'Wireless Connectivity & Failover',
+      description:
+        'Wi-Fi standard backhaul with optional GPRS cellular uplink, wired Ethernet, and BLE 5.0 support for continuous plant-floor reachability.',
+      icon: 'wifi',
+    },
+    {
+      id: 'industrial-interfaces',
+      title: 'Multi-Port Industrial Interfaces',
+      description:
+        'Supports up to 4 isolated RS-485 ports, 1 RS-232 port, and 16 digital I/O channels to aggregate meters, PLCs, and relays from one unit.',
+      icon: 'network',
+    },
+    {
+      id: 'local-data-storage',
+      title: '64 GB Store-and-Forward Buffering',
+      description:
+        'Industrial-grade 64 GB local storage buffers time-stamped readings during network dropouts and automatically replays them upon reconnect.',
+      icon: 'hardDrive',
+    },
+    {
+      id: 'secure-communication',
+      title: 'TLS, AES-256 & Secure Boot',
+      description:
+        'Protects field telemetry in transit and at rest with hardware secure boot, TLS certificate tunnels, and AES-256 payload encryption.',
+      icon: 'shield',
+    },
+    {
+      id: 'protocol-support',
+      title: 'Universal Industrial Protocol Bridge',
+      description:
+        'Bridges Modbus and PROFIBUS field buses directly to MQTT(S), HTTP(S), and UDP endpoints for seamless SCADA or Central Server ingestion.',
+      icon: 'sliders',
+    },
+    {
+      id: 'remote-fota',
+      title: 'Over-the-Air Firmware Updates (FOTA)',
+      description:
+        'Deploy verified security patches and protocol configuration updates remotely across distributed plant gateways without physical ladder visits.',
+      icon: 'refresh',
+    },
+  ],
+  howItWorks: {
+    heading: 'Edge-to-Platform Telemetry Pipeline',
+    subtitle:
+      'From serial RS485 equipment terminals to encrypted wireless delivery and automatic store-and-forward recovery.',
+    diagramVariant: 'wireless-gateway',
+    steps: [
+      {
+        step: '01',
+        title: 'Tap Field Buses & Digital I/O',
+        description:
+          'Connect up to 4 RS-485 loops, RS-232 serial equipment, and 16 digital I/O signals from meters, PLCs, and field switches.',
+      },
+      {
+        step: '02',
+        title: 'Translate Protocols & Encrypt',
+        description:
+          'Gateway normalizes Modbus and PROFIBUS telemetry into MQTT(S), HTTP(S), or UDP payloads wrapped in TLS and AES-256.',
+      },
+      {
+        step: '03',
+        title: 'Transmit or Store Locally (64 GB)',
+        description:
+          'Streams over Wi-Fi, Ethernet, or optional cellular GPRS; any link interruption buffers data into 64 GB industrial storage automatically.',
+      },
+      {
+        step: '04',
+        title: 'Deliver to SCADA / Central Server',
+        description:
+          'Reconciles buffered history seamlessly on reconnect while supporting zero-downtime FOTA firmware management.',
+      },
+    ],
+  },
+  specifications: {
+    heading: 'Verified DCN Series Gateway Specifications',
+    subtitle:
+      'Core interface, storage, security, and protocol specifications for the Emertech Wireless Data Gateway (DCN Series).',
+    notice:
+      'Specifications below reflect verified Emertech Wireless Data Gateway (DCN Series) engineering documentation.',
+    groups: [
+      {
+        groupTitle: 'Wireless & Network Uplink Interfaces',
+        items: [
+          {
+            parameter: 'Primary Wireless Connectivity',
+            value: 'Industrial Wi-Fi (standard), optional BLE 5.0',
+            notes: 'High-gain external antenna connection for plant bay coverage',
+          },
+          {
+            parameter: 'Failover & Wired Uplinks',
+            value: 'Optional Cellular GPRS + Wired Ethernet',
+            notes: 'Provides redundant backhaul paths for critical remote assets',
+          },
+          {
+            parameter: 'Supported Transport Protocols',
+            value: 'MQTT(S), HTTP(S), UDP',
+            notes: 'Low-latency telemetry streaming to Central Server, Cloud, or SCADA',
+          },
+        ],
+      },
+      {
+        groupTitle: 'Fieldbus Ports & Industrial I/O',
+        items: [
+          {
+            parameter: 'Serial Fieldbus Ports',
+            value: 'Up to 4 × RS-485 ports + 1 × RS-232 port',
+            notes: 'Connects multi-drop energy meters, PID panels, and legacy PLCs',
+          },
+          {
+            parameter: 'Digital Inputs / Outputs',
+            value: '16 Digital I/O channels',
+            notes: 'Monitors dry contacts, limit switches, alarm triggers, and relay states',
+          },
+          {
+            parameter: 'Field Protocol Support',
+            value: 'Modbus, PROFIBUS',
+            notes: 'Bridges industrial controllers without replacing existing hardware',
+          },
+        ],
+      },
+      {
+        groupTitle: 'Edge Storage, Security & Lifecycle',
+        items: [
+          {
+            parameter: 'Onboard Store-and-Forward Buffer',
+            value: '64 GB industrial-grade local storage',
+            notes: 'Retains complete field telemetry during extended network outages',
+          },
+          {
+            parameter: 'Cryptographic Security',
+            value: 'TLS, AES-256 encryption & hardware Secure Boot',
+            notes: 'Guards device firmware integrity and telemetry tunnels end to end',
+          },
+          {
+            parameter: 'Remote Lifecycle Management',
+            value: 'Firmware Updates Over the Air (FOTA)',
+            notes: 'Enables remote updates across plant-wide DCN Series gateways',
+          },
+        ],
+      },
+    ],
+  },
+  applications: {
+    heading: 'Industrial Gateway Applications',
+    subtitle:
+      'Engineered to connect legacy serial equipment across distributed plants without trenching or panel rewiring.',
+    items: [
+      {
+        title: 'Plant-Wide Energy Submetering (Clime)',
+        sector: 'Utilities & Heavy Manufacturing',
+        description:
+          'Aggregates RS-485 energy meters across substations and heavy induction feeders into live demand monitoring dashboards.',
+      },
+      {
+        title: 'Long-Range Equipment Telemetry (Herald)',
+        sector: 'Multi-Bay Factories & Yards',
+        description:
+          'Links distributed PLCs, sensors, and machinery switches across wide production floors where Ethernet drops are impractical.',
+      },
+      {
+        title: 'SCADA & Cloud Modernization',
+        sector: 'Industrial Process Automation',
+        description:
+          'Wraps legacy Modbus and PROFIBUS instrumentation in TLS + AES-256 encrypted MQTT(S) streams for modern monitoring platforms.',
+      },
+      {
+        title: 'Outage-Resilient Remote Asset Monitoring',
+        sector: 'Continuous Operations & Safety',
+        description:
+          'Maintains complete 64 GB historical telemetry continuity across Wi-Fi or cellular interruptions with automated store-and-forward sync.',
+      },
+    ],
+    enquiryHeading: 'Connecting Legacy RS485 or Modbus Assets Across Your Plant?',
+    enquiryDescription:
+      'Share your device count, bus protocols, and plant network layout with our engineering team in Vadodara.',
+    enquiryButtonLabel: 'Contact Engineering Team',
   },
 };
